@@ -1,0 +1,1457 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+<style>
+  .disabled {
+    opacity: 0.65; /* Reduce opacity to visually indicate disabled state */
+    cursor: not-allowed; /* Change cursor to indicate not clickable */
+    pointer-events: none; /* Disable pointer events */
+  }
+
+  .error {
+     background-color: rgb(247, 204, 204);
+ }
+ 
+  .profile-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;          /* center items */
+    justify-content: flex-start;
+  }
+
+  .profile-img-wrapper {
+    width: 180px;                 /* adjust width */
+    height: 230px;                /* adjust height */
+    overflow: hidden;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;           /* slight rounding, remove if needed */
+    background: #f8f8f8;
+  }
+
+  .profile-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;            /* fills frame neatly */
+  }
+
+  .info-column ul {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+  }
+
+  .info-column ul li {
+    margin-bottom: 12px;
+  }
+</style>
+<div class="row">
+    <div class="col-sm-12">
+       <div class="card">
+          <div class="card-body">
+             <form method="post" id="myForm"   action="{% url 'update_studentinfoadmission' admission.id %}" enctype="multipart/form-data" onsubmit="return validateForm()">
+                {% csrf_token %}
+                    <div class="content container-fluid">
+                    <div class="page-header">
+                    <div class="row">
+                    <div class="col-sm-12">
+                    <h3 class="page-title">Student Details</h3>
+                 
+                   
+
+                   {% include 'includes/messages.html' %}
+                   <div class="card">
+    <div class="card-body">
+    <div class="row">
+    <div class="col-md-12">
+    <div class="about-info">
+    <h4>About Me</h4>
+    <div class="row mt-3">
+  <!-- LEFT COLUMN: PROFILE PIC -->
+  <div class="col-md-3 profile-column">
+
+    <input type="text" hidden name="admission_id" value="{{ admission.id }}">
+
+    <div class="profile-img-wrapper">
+      {% if admission.student_id.profile_pic %}
+        <img src="{{ admission.student_id.profile_pic.url }}" alt="Profile Picture">
+      {% else %}
+        <img src="{% static 'assets/img/noimage.png' %}" alt="No Image">
+      {% endif %}
+    </div>
+
+    <div class="form-group mt-2 w-100">
+      <label>Change Photo</label>
+      <input type="file" name="profile_pic" class="form-control-file">
+    </div>
+
+  </div>
+
+  <!-- RIGHT COLUMN: INFORMATION -->
+  <div class="col-md-9 info-column">
+    <ul>
+      <li>
+        <label class="title-span">LRN : </label>
+        <input class="form-control" name="lrn" maxlength="12" pattern="\d{12}"
+               oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,12)"
+               value="{{ admission.student_id.student.lrn|default:'' }}">
+      </li>
+
+      <!-- Lastname / Firstname -->
+      <li class="row">
+        <div class="col-md-6">
+          <label class="title-span">Lastname : </label>
+          <input class="form-control" name="last_name" value="{{ admission.student_id.last_name }}" required>
+        </div>
+        <div class="col-md-6">
+          <label class="title-span">Firstname : </label>
+          <input class="form-control" name="first_name" value="{{ admission.student_id.first_name }}" required>
+        </div>
+      </li>
+
+      <!-- Middle Name / Ext Name -->
+      <li class="row">
+        <div class="col-md-6">
+          <label class="title-span">Middle Name : </label>
+          <input class="form-control" name="middlename" value="{{ admission.student_id.student.middlename|default:'' }}">
+        </div>
+        <div class="col-md-6">
+          <label class="title-span">Ext Name : </label>
+          <input class="form-control" name="extension_name" value="{{ admission.student_id.student.extension_name|default:'' }}">
+        </div>
+      </li>
+
+      <!-- Gender / Mobile / Email -->
+      <li class="row">
+        <div class="col-md-4">
+          <label class="title-span">Gender : </label>
+          <select class="form-control" name="gender" required>
+            {% if admission.student_id.student.gender %}
+              <option value="{{ admission.student_id.student.gender }}" selected>
+                {{ admission.student_id.student.gender }}
+              </option>
+            {% else %}
+              <option value="" selected>-- Select --</option>
+            {% endif %}
+            <option value="Female">Female</option>
+            <option value="Male">Male</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="title-span">Mobile : </label>
+          <input class="form-control" name="mobile_no"
+                 value="{{ admission.student_id.student.mobile_no|default:'' }}" required>
+        </div>
+        <div class="col-md-4">
+          <label class="title-span">Email : </label>
+          <input class="form-control" name="email" value="{{ admission.student_id.email|default:'' }}">
+        </div>
+      </li>
+
+      <!-- Civil Status / Date of Birth / Place of Birth -->
+      <li class="row">
+        <div class="col-12 col-sm-4">
+          <div class="form-group">
+            <label><strong>Civil Status</strong></label>
+            <select class="form-control" name="civil_status" required>
+              <option value="{{ admission.student_id.student.civil_status }}" selected>
+                {{ admission.student_id.student.civil_status|default:"-- Select --" }}
+              </option>
+              <option value="Single">Single</option>
+              <option value="Married">Married</option>
+              <option value="Separated">Separated</option>
+              <option value="Widowed">Widowed</option>
+              <option value="Solo Parent">Solo Parent</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <label class="title-span">Date of Birth : </label>
+          <input required type="date" class="form-control" id="dob" name="dob"
+                 value="{{ admission.student_id.student.dob|date:'Y-m-d' }}">
+        </div>
+        <div class="col-md-4">
+          <label class="title-span">Place of Birth : </label>
+          <input required type="text" class="form-control" id="placebirth" name="placebirth"
+                 value="{{ admission.student_id.student.placebirth|default:'' }}">
+        </div>
+      </li>
+
+      <!-- Mother Tongue / Religion -->
+      <li class="row">
+        <div class="col-md-6">
+          <label class="title-span">Mother Tongue</label>
+          <select class="form-control" name="mother_tongue">
+            <option value="{{ admission.student_id.student.mother_tongue }}" selected>
+              {{ admission.student_id.student.mother_tongue|default:"-- Select --" }}
+            </option>
+            <option value="Akeanon">Akeanon</option>
+            <option value="Bikol">Bikol</option>
+            <option value="Bisaya">Bisaya</option>
+            <option value="Boholano">Boholano</option>
+            <option value="Capizeno">Capizeno</option>
+            <option value="Cebuano">Cebuano</option>
+            <option value="Hiligaynon">Hiligaynon</option>
+            <option value="Ilocano">Ilocano</option>
+            <option value="Ivatan">Ivatan</option>
+            <option value="Kalinga">Kalinga</option>
+            <option value="Kankanaey">Kankanaey</option>
+            <option value="Kapampangan">Kapampangan</option>
+            <option value="Karay-a">Karay-a</option>
+            <option value="Maguindanao">Maguindanao</option>
+            <option value="Maranao">Maranao</option>
+            <option value="Masbateno">Masbateno</option>
+            <option value="Panggalatao">Panggalatao</option>
+            <option value="Surigaonon">Surigaonon</option>
+            <option value="Tagalog">Tagalog</option>
+            <option value="Tausug">Tausug</option>
+            <option value="Tuwali">Tuwali</option>
+            <option value="Waray">Waray</option>
+            <option value="Yakan">Yakan</option>
+            <option value="Other Local Dialects">Other Local Dialects</option>
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="title-span">Religion : </label>
+          <input type="text" class="form-control" name="religion"
+                 value="{{ admission.student_id.student.religion|default:'' }}">
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+ <div class="row">
+    <div class="col-12 col-sm-4">
+        <div class="form-group">
+         <label><strong>PWD</strong></label>
+                
+              <select class="form-control" name="pwd" id="pwdSelect">
+                {% if admission.student_id.student.pwd != None %}
+                  <option value="{{ admission.student_id.student.pwd }}" selected>
+                    {% if admission.student_id.student.pwd == 1 %}Yes{% else %}No{% endif %}
+                  </option>
+                {% else %}
+                  <option value="" selected>-- Select --</option>
+                {% endif %}
+
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+              </select>
+
+
+         </div>
+      </div>
+
+          <div class="col-12 col-sm-4">
+        <div class="form-group">
+         <label><strong>PWD Type</strong></label>
+                
+                    <select class="form-control" name="pwdtype" id="pwdType" >
+                        <option value="{{ admission.student_id.student.pwd_type }}" selected>
+                          {{ admission.student_id.student.pwd_type|default:"-- Select --" }}
+                        </option>
+
+                        <option value="Attention Deficit Hperactivity Disorder">Attention Deficit Hperactivity Disorder</option>
+                        <option value="Autism Spectrum Disorder">Autism Spectrum Disorder</option>
+                        <option value="Cerebral Palsy">Cerebral Palsy</option>
+                        <option value="Emotional-Behavior Disorder">Emotional-Behavior Disorder</option>
+                        <option value="Hearing Impairement">Hearing Impairement</option>
+                        <option value="Intellectual Disability">Intellectual Disability</option>
+                        <option value="Learning Disability">Learning Disability</option>
+                        <option value="Multiple Disabilities">Multiple Disabilities</option>
+                        <option value="Orthopedic/Physical Handicap">Orthopedic/Physical Handicap</option>
+                        <option value="Speech Language Disorder">Speech Language Disorder</option>
+                        <option value="Chronic Disease - Cancer">Chronic Disease - Cancer</option>
+                        <option value="Chronic Disease - NonCancer">Chronic Disease - NonCancer</option>
+                        <option value="Visual Impairement - Blind">Visual Impairement - Blind</option>
+                        <option value="Visual Impairement - Low Vision">Visual Impairement - Low Vision</option>
+                      </select>
+
+         </div>
+      </div>
+      
+        <div class="col-12 col-sm-4">
+        <div class="form-group">
+         <label><strong>PWD ID</strong></label>
+             
+                <select class="form-control" name="pwdid" id="pwdIdSelect" >
+                  {% if admission.student_id.student.pwd_id != None %}
+                      <option value="{{ admission.student_id.student.pwd_id }}" selected>
+                        {% if admission.student_id.student.pwd_id == 1 %}Yes{% else %}No{% endif %}
+                      </option>
+                    {% else %}
+                      <option value="" selected>-- Select --</option>
+                    {% endif %}
+
+
+                  <option value="1">Yes</option>
+                  <option value="0">No</option>
+                </select>
+
+         </div>
+      </div>
+
+      
+
+            <div class="col-12 col-sm-6">
+              <div class="form-group">
+                <label><strong>4Ps</strong></label>
+                  <select class="form-control" name="fourps" id="fourps" >
+                      {% if admission.student_id.student.fourps != None %}
+                        <option value="{{ admission.student_id.student.fourps }}" selected>
+                          {% if admission.student_id.student.fourps == 1 %}
+                            Yes
+                          {% else %}
+                            No
+                          {% endif %}
+                        </option>
+                      {% else %}
+                        <option value="" selected>-- Select --</option>
+                      {% endif %}
+
+                      <option value="1">Yes</option>
+                      <option value="0">No</option>
+
+                  </select>
+
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6">
+              <div class="form-group">
+                <label><strong>4Ps No</strong></label>
+                <input class="form-control" id="fourps_no" name="fourps_no" value="{{admission.student_id.student.fourps_no|default:''}}">
+              </div>
+            </div>
+
+
+ <div class="col-12 col-sm-6">
+  <div class="form-group">
+    <label><strong>IPs</strong></label>
+        <select class="form-control" name="indigenous" id="indigenous" >
+            {% if admission.student_id.student.indigenous != None %}
+              <option value="{{ admission.student_id.student.indigenous }}" selected>
+                {% if admission.student_id.student.indigenous == 1 %}
+                  Yes
+                {% else %}
+                  No
+                {% endif %}
+              </option>
+            {% else %}
+              <option value="" selected>-- Select --</option>
+            {% endif %}
+
+          <option value="1">Yes</option>
+          <option value="0">No</option>
+        </select>
+
+  </div>
+</div>
+
+<div class="col-12 col-sm-6">
+  <div class="form-group">
+    <label><strong>Specify Community/Indigenous Cultural Community</strong></label>
+    <input class="form-control" id="indigenous_name" name="indigenous_name" value="{{admission.student_id.student.indigenous_name|default:''}}">
+  </div>
+</div>
+
+
+  </div>
+                      
+                   <div class="row">
+                  
+
+                   <div class="col-12">
+                     <h5 class="form-title"><span>Address</span></h5>
+                     </div>
+           
+                     <div class="col-12 col-sm-6">
+                        <div class="form-group">
+                            <label>Region</label>
+                                             <select class="form-control" id="region" name="region_id"  required disabled>
+                                              {% for i in regions %}
+                                              <option value="{{i.id}}"{% if i.id == 5 %}selected{% endif %}>{{i.region_name}}</option>
+                                              {% endfor %}
+                                             </select>
+                        </div>
+                        </div>
+                        
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                               <label>Province</label>
+                                                <select class="form-control" id="province" name="province_id"  required disabled>
+                                                   <option value="">Select Province</option>
+                                                </select>
+                           </div>
+                           </div>
+           
+                     <div class="col-12 col-sm-6">
+                     <div class="form-group">
+                         <label>Municipality</label>
+                                          <select class="form-control" id="municipality" name="municipality_id" required>
+                                             <option value="">Select Municipality</option>
+                                          </select>
+                     </div>
+                     </div>
+           
+                     <div class="col-12 col-sm-6">
+                        <div class="form-group">
+                            <label>Barangay</label>
+                                             <select class="form-control" id="barangay" name="barangay_id" required>
+                                              <option value="">Select Barangay</option>
+                                             </select>
+                        </div>
+                        </div>
+                   </div>
+                  
+            <div class="row">
+              <div class="col-12">
+               <h5 class="form-title"><span>Parent/Guardin Information</span></h5>
+             </div>  
+                
+                <div class="col-12 col-sm-3">
+                  <div class="form-group">
+                    <label>Father Lastname</label>
+                    <input class="form-control" name = "f_lname" value="{{admission.student_id.student.f_lname|default:''}}">
+                  </div>
+                </div>
+                  <div class="col-12 col-sm-3">
+                  <div class="form-group">
+                    <label>Father Firstname</label>
+                    <input class="form-control" name = "f_fname" value="{{admission.student_id.student.f_fname|default:''}}">
+                  </div>
+                </div>
+                  <div class="col-12 col-sm-3">
+                  <div class="form-group">
+                    <label>Father Middle Name</label>
+                    <input class="form-control" name="f_mname" value="{{admission.student_id.student.f_mname|default:''}}">
+                  </div>
+                </div>
+
+                  <div class="col-12 col-sm-3">
+                  <div class="form-group">
+                    <label>Father Occupation</label>
+                    <input class="form-control" name="f_occupation" value="{{admission.student_id.student.f_occupation|default:''}}">
+                  </div>
+                </div>
+
+
+                  <div class="col-12 col-sm-3">
+                  <div class="form-group">
+                    <label>Mother Lastname</label>
+                    <input class="form-control" name="m_lname" value="{{admission.student_id.student.m_lname|default:''}}">
+                  </div>
+                </div>
+                  <div class="col-12 col-sm-3">
+                  <div class="form-group">
+                    <label>Mother Firstname</label>
+                    <input class="form-control" name="m_fname" value="{{admission.student_id.student.m_fname|default:''}}">
+                  </div>
+                </div>
+                  <div class="col-12 col-sm-3">
+                  <div class="form-group">
+                    <label>Mother Middle Name</label>
+                    <input class="form-control" name="m_mname" value="{{admission.student_id.student.m_mname|default:''}}">
+                  </div>
+                </div>
+
+                  <div class="col-12 col-sm-3">
+                  <div class="form-group">
+                    <label>Mother Occupation</label>
+                    <input class="form-control" name="m_occupation" value="{{admission.student_id.student.m_occupation|default:''}}">
+                  </div>
+                </div>
+
+                <div class="col-12 col-sm-3">
+                  <div class="form-group">
+                    <label>Guardian Lastname</label>
+                    <input class="form-control" name="g_lname" 
+                      value="{{ admission.student_id.student.g_lname|default:'' }}">
+
+                  </div>
+                </div>
+                  <div class="col-12 col-sm-3">
+                  <div class="form-group">
+                    <label>Guardian Firstname</label>
+                    <input class="form-control" name="g_fname" value="{{admission.student_id.student.g_fname|default:''}}">
+                  </div>
+                </div>
+                  <div class="col-12 col-sm-3">
+                  <div class="form-group">
+                    <label>Guardian Middle Name</label>
+                    <input class="form-control" name="g_mname" value="{{admission.student_id.student.g_mname|default:''}}">
+                  </div>
+                </div>
+
+                  <div class="col-12 col-sm-3">
+                  <div class="form-group">
+                    <label>Guardian Occupation</label>
+                    <input class="form-control" name="g_occupation" value="{{admission.student_id.student.g_occupation|default:''}}">
+                  </div>
+                </div>
+                
+
+             </div>         
+
+            <div class="row">
+                 <div class="col-12">
+        <h5 class="form-title"><span>Education Information</span></h5>
+    </div>
+
+                <div class="col-12 col-sm-4">
+                  <div class="form-group">
+                    <label>Elementary</label>
+                        <select class="form-control" name="elem_grade_level" required>
+                          {% if admission.elem_grade_level != None %}
+                            <option value="{{ admission.elem_grade_level }}" selected>
+                              {% if admission.elem_grade_level == 99 %}Did not attend{% endif %}
+                              {% if admission.elem_grade_level == 0 %}Kinder{% endif %}
+                              {% if admission.elem_grade_level == 1 %}Grade-1{% endif %}
+                              {% if admission.elem_grade_level == 2 %}Grade-2{% endif %}
+                              {% if admission.elem_grade_level == 3 %}Grade-3{% endif %}
+                              {% if admission.elem_grade_level == 4 %}Grade-4{% endif %}
+                              {% if admission.elem_grade_level == 5 %}Grade-5{% endif %}
+                              {% if admission.elem_grade_level == 6 %}Grade-6{% endif %}
+                            </option>
+                          {% else %}
+                            <option value="" selected>-- Select --</option>
+                          {% endif %}
+
+                          
+                          <option value="99">Did not attend</option>
+                          <option value="0">Kinder</option>
+                          <option value="1">Grade-1</option>
+                          <option value="2">Grade-2</option>
+                          <option value="3">Grade-3</option>
+                          <option value="4">Grade-4</option>
+                          <option value="5">Grade-5</option>
+                          <option value="6">Grade-6</option>
+                        </select>
+
+                  </div>
+                </div>
+                
+                       <div class="col-12 col-sm-4">
+                  <div class="form-group">
+                    <label>Junior HighSchool</label>
+                        <select class="form-control" name="jhs_grade_level" required>
+                          {% if admission.jhs_grade_level != None %}
+                              <option value="{{ admission.jhs_grade_level }}" selected>
+                                {% if admission.jhs_grade_level == 99 %}Did not attend{% endif %}
+                                {% if admission.jhs_grade_level == 7 %}Grade-7{% endif %}
+                                {% if admission.jhs_grade_level == 8 %}Grade-8{% endif %}
+                                {% if admission.jhs_grade_level == 9 %}Grade-9{% endif %}
+                                {% if admission.jhs_grade_level == 10 %}Grade-10{% endif %}
+                              </option>
+                            {% else %}
+                              <option value="" selected>-- Select --</option>
+                            {% endif %}
+
+                            <option value="99">Did not attend</option>
+                            <option value="7">Grade-7</option>
+                            <option value="8">Grade-8</option>
+                            <option value="9">Grade-9</option>
+                            <option value="10">Grade-10</option>
+
+                        </select>
+
+                  </div>
+                </div>
+                       <div class="col-12 col-sm-4">
+                  <div class="form-group">
+                    <label>Senior High School</label>
+                        <select class="form-control" name="shs_grade_level" required>
+                   {% if admission.shs_grade_level != None %}
+                      <option value="{{ admission.shs_grade_level }}" selected>
+                        {% if admission.shs_grade_level == 99 %}Did not attend{% endif %}
+                        {% if admission.shs_grade_level == 11 %}Grade-11{% endif %}
+                        
+                      </option>
+                    {% else %}
+                      <option value="" selected>-- Select --</option>
+                    {% endif %}
+
+                    
+                    <option value="99">Did not attend</option>
+                    <option value="11">Grade-11</option>
+                
+
+                  
+                        </select>
+
+                  </div>
+                </div>
+
+<div class="col-12 col-sm-4">
+  <div class="form-group">
+    <label>Reason why student stop schooling</label>
+        <select class="form-control" name="reason_not_attending" id="reason_not_attending" >
+            {% if admission.reason_not_attending %}
+              <option value="{{ admission.reason_not_attending }}" selected>
+                {{ admission.reason_not_attending }}
+              </option>
+            {% else %}
+              <option value="" selected>-- Select --</option>
+            {% endif %}
+
+          <option value="No School in barangay">No School in barangay</option>
+          <option value="School too far from home">School too far from home</option>
+          <option value="Needed to help family">Needed to help family</option>
+          <option value="Unable to pay for miscellaneous and other expenses">Unable to pay for miscellaneous and other expenses</option>
+          <option value="Others">Others</option>
+        </select>
+
+  </div>
+</div>
+
+<div class="col-12 col-sm-4">
+  <div class="form-group">
+    <label>Other Reason</label>
+    <input class="form-control" id="reason_not_attending_others" name="reason_not_attending_others" value="{{ admission.reason_not_attending_others|default:'' }}">
+  </div>
+</div>
+
+        <div class="col-12 col-sm-4">
+        <div class="form-group">
+          <label>Type of school attended</label>
+            <select class="form-control" name="type_school_attended">
+                {% if admission.type_school_attended != None %}
+                  <option value="{{ admission.type_school_attended }}" selected>
+                    {% if admission.type_school_attended == 1 %}Public{% endif %}
+                    {% if admission.type_school_attended == 2 %}Private{% endif %}
+                  </option>
+                {% else %}
+                  <option value="" selected>-- Select --</option>
+                {% endif %}
+
+              <option value="1">Public</option>
+              <option value="2">Private</option>
+            </select>
+
+         </div>
+      </div>
+
+<div class="col-12 col-sm-3">
+  <div class="form-group">
+    <label>Attended ALS program before?</label>
+          <select class="form-control" id="als_program_attended" name="als_program_attended" >
+              {% if admission.als_program_attended != None %}
+                <option value="{{ admission.als_program_attended }}" selected>
+                  {% if admission.als_program_attended == 1 %}Yes{% endif %}
+                  {% if admission.als_program_attended == 0 %}No{% endif %}
+                </option>
+              {% else %}
+                <option value="" selected>-- Select --</option>
+              {% endif %}
+
+              <option value="1">Yes</option>
+              <option value="0">No</option>
+
+          </select>
+
+  </div>
+</div>
+
+<div class="col-12 col-sm-3">
+  <div class="form-group">
+    <label>Program Attended</label>
+            <select class="form-control" id="als_programtype_attended" name="als_programtype_attended" >
+                  {% if admission.als_programtype_attended %}
+                    <option value="{{ admission.als_programtype_attended }}" selected>
+                      {{ admission.als_programtype_attended }}
+                    </option>
+                  {% else %}
+                    <option value="" selected>-- Select --</option>
+                  {% endif %}
+
+              <option value="Basic Literacy">Basic Literacy</option>
+              <option value="AE Elementary">AE Elementary</option>
+              <option value="AE Secondary">AE Secondary</option>
+              <option value="ALS SHS">ALS SHS</option>
+            </select>
+
+  </div>
+</div>
+
+<div class="col-12 col-sm-3">
+  <div class="form-group">
+    <label>Have you completed the Program</label>
+          <select class="form-control" id="als_program_completed" name="als_program_completed" >
+                {% if admission.als_program_completed != None %}
+                  <option value="{{ admission.als_program_completed }}" selected>
+                    {% if admission.als_program_completed == 1 %}Yes{% endif %}
+                    {% if admission.als_program_completed == 0 %}No{% endif %}
+                  </option>
+                {% else %}
+                  <option value="" selected>-- Select --</option>
+                {% endif %}
+
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+          </select>
+
+  </div>
+</div>
+
+<div class="col-12 col-sm-3">
+  <div class="form-group">
+    <label>If No, state the reason</label>
+    <input class="form-control" id="als_program_reason_uncompleted" name="als_program_reason_uncompleted" value="{{ admission.als_program_reason_uncompleted|default:''}}">
+  </div>
+</div>
+
+
+
+          <div class="row">
+              <div class="col-12">
+               <h5 class="form-title"><span>Accessability and Availability of CLC</span></h5>
+             </div>  
+
+        <div class="col-12 col-sm-4">
+        <div class="form-group">
+          <label>Distance from home to learning center</label>
+
+              <select class="form-control" id="distance_home_school" name="distance_home_school" >
+              {% if admission.distance_home_school %}
+                <option value="{{ admission.distance_home_school }}" selected>
+                  {% if admission.distance_home_school == 7 %}20.1 km and above{% endif %}
+                  {% if admission.distance_home_school == 6 %}18 - 20 km{% endif %}
+                  {% if admission.distance_home_school == 5 %}15 - 17.9 km{% endif %}
+                  {% if admission.distance_home_school == 4 %}10.1 - 14.9 km{% endif %}
+                  {% if admission.distance_home_school == 3 %}8 - 10 km{% endif %}
+                  {% if admission.distance_home_school == 2 %}4 - 7.9 km{% endif %}
+                  {% if admission.distance_home_school == 1 %}1 - 3.9 km{% endif %}
+                </option>
+              {% else %}
+                <option value="" selected>-- Select --</option>
+              {% endif %}
+
+              <option value="7">20.1 km and above</option>
+              <option value="6">18 - 20 km</option>
+              <option value="5">15 - 17.9 km</option>
+              <option value="4">10.1 - 14.9 km</option>
+              <option value="3">8 - 10 km</option>
+              <option value="2">4 - 7.9 km</option>
+              <option value="1">1 - 3.9 km</option>
+              </select>
+
+       
+        </div>
+      </div>
+
+        <div class="col-12 col-sm-4">
+        <div class="form-group">
+          <label>Travel Time from home to learning center</label>
+          
+              <select class="form-control" id="travel_time" name="travel_time" >
+                {% if admission.travel_time %}
+                  <option value="{{ admission.travel_time }}" selected>
+                    {% if admission.travel_time == 4 %}more than 1 hour{% endif %}
+                    {% if admission.travel_time == 3 %}30 minutes - 1 hour{% endif %}
+                    {% if admission.travel_time == 2 %}15 minutes - 30 minutes{% endif %}
+                    {% if admission.travel_time == 1 %}less than 15 minutes{% endif %}
+                  </option>
+                {% else %}
+                  <option value="" selected>-- Select --</option>
+                {% endif %}
+
+                <option value="4">more than 1 hour</option>
+                <option value="3">30 minutes - 1 hour</option>
+                <option value="2">15 minutes - 30 minutes</option>
+                <option value="1">less than 15 minutes</option>
+              </select>
+
+        </div>
+      </div>
+
+           <div class="col-12 col-sm-4">
+        <div class="form-group">
+          <label>Transportation Type</label>
+          
+                <select class="form-control" id="transportation_type" name="transportation_type" >
+                    {% if admission.transportation_type %}
+                      <option value="{{ admission.transportation_type }}" selected>
+                        {{ admission.transportation_type }}
+                      </option>
+                    {% else %}
+                      <option value="" selected>-- Select --</option>
+                    {% endif %}
+
+
+                  <option value="Walking">Walking</option>
+                  <option value="Motorcycle">Motorcycle</option>
+                  <option value="Bicycle">Bicycle</option>
+                  <option value="Commute">Commute</option>
+                </select>
+
+         </div>
+      </div>
+
+   
+   <div class="col-12">
+        
+    </div>  
+
+<div class="container mt-4">
+    <h7 class="form-title"><span>Weekly Availability</span></h7>
+       <div class="row text-center">
+      <!-- Monday -->
+            <div class="col">
+              <label>
+                <input type="checkbox" name="mon_available" onchange="toggleTimeInputs(this, 'mon')"
+                      {% if admission.mon_available == 1 %}checked{% endif %}> Mon
+              </label>
+              <div class="mt-2">
+                <input type="time" name="mon_start" id="mon_start" class="form-control form-control-sm mb-1"
+                      {% if admission.mon_available != 1 %}disabled{% endif %}
+                      value="{% if admission.mon_start %}{{ admission.mon_start|time:'H:i' }}{% endif %}">
+
+                <input type="time" name="mon_end" id="mon_end" class="form-control form-control-sm"
+                      {% if admission.mon_available != 1 %}disabled{% endif %}
+                      value="{% if admission.mon_end %}{{ admission.mon_end|time:'H:i' }}{% endif %}">
+              </div>
+            </div>
+
+              <!-- Tuesday -->
+              <div class="col">
+                <label>
+                  <input type="checkbox" name="tue_available" onchange="toggleTimeInputs(this, 'tue')"
+                        {% if admission.tue_available == 1 %}checked{% endif %}> Tue
+                </label>
+                <div class="mt-2">
+                  <input type="time" name="tue_start" id="tue_start" class="form-control form-control-sm mb-1"
+                        {% if admission.tue_available != 1 %}disabled{% endif %}
+                        value="{% if admission.tue_start %}{{ admission.tue_start|time:'H:i' }}{% endif %}">
+                  <input type="time" name="tue_end" id="tue_end" class="form-control form-control-sm"
+                        {% if admission.tue_available != 1 %}disabled{% endif %}
+                        value="{% if admission.tue_end %}{{ admission.tue_end|time:'H:i' }}{% endif %}">
+                </div>
+              </div>
+
+              <!-- Wednesday -->
+              <div class="col">
+                <label>
+                  <input type="checkbox" name="wed_available" onchange="toggleTimeInputs(this, 'wed')"
+                        {% if admission.wed_available == 1 %}checked{% endif %}> Wed
+                </label>
+                <div class="mt-2">
+                  <input type="time" name="wed_start" id="wed_start" class="form-control form-control-sm mb-1"
+                        {% if admission.wed_available != 1 %}disabled{% endif %}
+                        value="{% if admission.wed_start %}{{ admission.wed_start|time:'H:i' }}{% endif %}">
+                  <input type="time" name="wed_end" id="wed_end" class="form-control form-control-sm"
+                        {% if admission.wed_available != 1 %}disabled{% endif %}
+                        value="{% if admission.wed_end %}{{ admission.wed_end|time:'H:i' }}{% endif %}">
+                </div>
+              </div>
+
+
+            <!-- Thursday -->
+            <div class="col">
+              <label>
+                <input type="checkbox" name="thu_available" onchange="toggleTimeInputs(this, 'thu')"
+                      {% if admission.thu_available == 1 %}checked{% endif %}> Thu
+              </label>
+              <div class="mt-2">
+                <input type="time" name="thu_start" id="thu_start" class="form-control form-control-sm mb-1"
+                      {% if admission.thu_available != 1 %}disabled{% endif %}
+                      value="{% if admission.thu_start %}{{ admission.thu_start|time:'H:i' }}{% endif %}">
+                <input type="time" name="thu_end" id="thu_end" class="form-control form-control-sm"
+                      {% if admission.thu_available != 1 %}disabled{% endif %}
+                      value="{% if admission.thu_end %}{{ admission.thu_end|time:'H:i' }}{% endif %}">
+              </div>
+            </div>
+
+
+            <!-- Friday -->
+            <div class="col">
+              <label>
+                <input type="checkbox" name="fri_available" onchange="toggleTimeInputs(this, 'fri')"
+                      {% if admission.fri_available == 1 %}checked{% endif %}> Fri
+              </label>
+              <div class="mt-2">
+                <input type="time" name="fri_start" id="fri_start" class="form-control form-control-sm mb-1"
+                      {% if admission.fri_available != 1 %}disabled{% endif %}
+                      value="{% if admission.fri_start %}{{ admission.fri_start|time:'H:i' }}{% endif %}">
+                <input type="time" name="fri_end" id="fri_end" class="form-control form-control-sm"
+                      {% if admission.fri_available != 1 %}disabled{% endif %}
+                      value="{% if admission.fri_end %}{{ admission.fri_end|time:'H:i' }}{% endif %}">
+              </div>
+            </div>
+
+
+          <!-- Saturday -->
+          <div class="col">
+            <label>
+              <input type="checkbox" name="sat_available" onchange="toggleTimeInputs(this, 'sat')"
+                    {% if admission.sat_available == 1 %}checked{% endif %}> Sat
+            </label>
+            <div class="mt-2">
+              <input type="time" name="sat_start" id="sat_start" class="form-control form-control-sm mb-1"
+                    {% if admission.sat_available != 1 %}disabled{% endif %}
+                    value="{% if admission.sat_start %}{{ admission.sat_start|time:'H:i' }}{% endif %}">
+              <input type="time" name="sat_end" id="sat_end" class="form-control form-control-sm"
+                    {% if admission.sat_available != 1 %}disabled{% endif %}
+                    value="{% if admission.sat_end %}{{ admission.sat_end|time:'H:i' }}{% endif %}">
+            </div>
+          </div>
+
+        <!-- Sunday -->
+        <div class="col">
+          <label>
+            <input type="checkbox" name="sun_available" onchange="toggleTimeInputs(this, 'sun')"
+                  {% if admission.sun_available == 1 %}checked{% endif %}> Sun
+          </label>
+          <div class="mt-2">
+            <input type="time" name="sun_start" id="sun_start" class="form-control form-control-sm mb-1"
+                  {% if admission.sun_available != 1 %}disabled{% endif %}
+                  value="{% if admission.sun_start %}{{ admission.sun_start|time:'H:i' }}{% endif %}">
+            <input type="time" name="sun_end" id="sun_end" class="form-control form-control-sm"
+                  {% if admission.sun_available != 1 %}disabled{% endif %}
+                  value="{% if admission.sun_end %}{{ admission.sun_end|time:'H:i' }}{% endif %}">
+          </div>
+        </div>
+
+
+
+
+
+</div>
+  <h7 class="form-title"><span></span></h7>
+
+      <div class="col-12 col-sm-12">
+        <div class="form-group">
+          <label>Learning Modalities</label>
+<div style="display:flex; flex-wrap:wrap; gap:15px;">
+    <label>
+        <input type="checkbox" name="mode_blended" 
+               {% if admission.mode_blended == 1 %}checked{% endif %}> Blended
+    </label>
+    <label>
+        <input type="checkbox" name="mode_online" 
+               {% if admission.mode_online == 1 %}checked{% endif %}> Online
+    </label>
+    <label>
+        <input type="checkbox" name="mode_homeschooling" 
+               {% if admission.mode_homeschooling == 1 %}checked{% endif %}> Homeschooling
+    </label>
+    <label>
+        <input type="checkbox" name="mode_modular_print" 
+               {% if admission.mode_modular_print == 1 %}checked{% endif %}> Modular (Print)
+    </label>
+    <label>
+        <input type="checkbox" name="mode_modular_digital" 
+               {% if admission.mode_modular_digital == 1 %}checked{% endif %}> Modular (Digital)
+    </label>
+    <label>
+        <input type="checkbox" name="mode_rbt" 
+               {% if admission.mode_rbt == 1 %}checked{% endif %}> RBT
+    </label>
+    <label>
+        <input type="checkbox" name="mode_tv" 
+               {% if admission.mode_tv == 1 %}checked{% endif %}> TV
+    </label>
+</div>
+
+
+        </div>
+      </div>
+
+
+      <div class="col-12 col-sm-6">
+        <div class="form-group">
+          <label>Internet Access</label>
+         <select class="form-control" name="internet_access" id="internet_access" >
+            {% if admission.internet_access != None %}
+              <option value="{{ admission.internet_access }}" selected>
+                {% if admission.internet_access == 1 %}Yes{% endif %}
+                {% if admission.internet_access == 0 %}No{% endif %}
+              </option>
+            {% else %}
+              <option value="" selected>-- Select --</option>
+            {% endif %}
+
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+          </select>
+
+        </div>
+      </div>
+
+
+
+
+    </div>
+
+</div>  
+ 
+
+  
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-primary">Update Student Information</button>
+                   </div>
+                
+             </form>
+          </div>
+       </div>
+    </div>
+ </div>
+</div>
+</div>
+</div>
+ <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+ <script>
+   function maskPhoneNo() {
+      let el = document.getElementById("member_phone");
+      let pnum = el.value.replace(/\D*/g,"");
+      if (pnum.length >= 4) { pnum = "("+pnum.slice(0,4)+") "+pnum.slice(4); }
+      if (pnum.length >= 10) { pnum = pnum.slice(0,10)+"-"+pnum.slice(10); } 
+      el.value = pnum;
+    }
+
+    function validateForm() {
+        let requiredFields = document.querySelectorAll('input[required], select[required]');
+        for (let field of requiredFields) {
+            if (!field.value) {
+                alert('Please fill out all required fields.');
+                field.focus();
+                return false;
+            }
+        }
+        return true;
+    }
+</script>
+<script>
+   $(document).ready(function() {
+     function getCookie(name) {
+       var cookieValue = null;
+       if (document.cookie && document.cookie !== '') {
+         var cookies = document.cookie.split(';');
+         for (var i = 0; i < cookies.length; i++) {
+           var cookie = cookies[i].trim();
+           if (cookie.substring(0, name.length + 1) === (name + '=')) {
+             cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+             break;
+           }
+         }
+       }
+       return cookieValue;
+     }
+ 
+     var csrftoken = getCookie('csrftoken');
+ 
+     function csrfSafeMethod(method) {
+       return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+     }
+ 
+     $.ajaxSetup({
+       beforeSend: function(xhr, settings) {
+         if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+           xhr.setRequestHeader("X-CSRFToken", csrftoken);
+         }
+       }
+     });
+ 
+     function loadOptions(url, data, target, defaultValue, callback) {
+       $.ajax({
+         url: url,
+         type: 'GET',
+         data: data,
+         success: function(response) {
+           $(target).html(response.options);
+           if (defaultValue) {
+             $(target).val(defaultValue);
+           }
+           if (callback) {
+             callback($(target).val());
+           }
+         }
+       });
+     }
+ 
+     function loadProvinces(regionId) {
+       if (regionId) {
+         var provinceUrl = "{% url 'get_province' %}";
+         loadOptions(provinceUrl, { region_id: regionId }, '#province', '14', loadMunicipalities);
+       } else {
+         $('#province').html('<option value="">Select Province</option>');
+       }
+     }
+ 
+     function loadMunicipalities(provinceId) {
+      if (provinceId) {
+        var municipalityUrl = "{% url 'get_municipality' %}";
+        loadOptions(municipalityUrl, { province_id: provinceId }, '#municipality', '{{ selected_municipality_id }}', loadBarangays);
+      } else {
+        $('#municipality').html('<option value="">Select Municipality</option>');
+      }
+    }
+ 
+     function loadBarangays(municipalityId) {
+       if (municipalityId) {
+         var barangayUrl = "{% url 'get_barangay' %}";
+         loadOptions(barangayUrl, { municipality_id: municipalityId }, '#barangay', '{{ selected_barangay_id }}');
+       } else {
+         $('#barangay').html('<option value="">Select Barangay</option>');
+       }
+     }
+
+    
+     
+     var initialRegionId = $('#region').val();
+     loadProvinces(initialRegionId);
+ 
+     $('#region').change(function() {
+       loadProvinces($(this).val());
+     });
+ 
+     $('#province').change(function() {
+       loadMunicipalities($(this).val());
+     });
+ 
+     $('#municipality').change(function() {
+       loadBarangays($(this).val());
+
+     });
+   });
+ </script>
+  <script>
+    document.getElementById('myForm').addEventListener('submit', function() {
+        document.getElementById('region').disabled = false;
+        document.getElementById('province').disabled = false;
+    });
+
+    
+  </script>
+ 
+ 
+ <script>
+  // Validation Functions - Moved outside to be globally accessible
+function validateField(field, invalidValue, fieldName) {
+  if (!field.value || field.value === invalidValue) {
+      field.classList.add('error');
+      return `${fieldName} is required.`;
+  } else {
+      field.classList.remove('error');
+      return "";
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function(){
+//initial
+var clc_noField = document.querySelector('input[name="clc_no"]');
+var clc_typeField = document.querySelector('select[name="clc_type"]');
+var lc_nameField = document.querySelector('input[name="lc_name"]');
+var municipality_nameField = document.querySelector('select[name="municipality_id"]');
+var barangay_nameField = document.querySelector('select[name="barangay_id"]');
+
+
+
+
+//validatefieds
+validateField(clc_noField,"","CLCNo");
+validateField(clc_typeField,"Select Learning Center Type","CLCType");
+validateField(lc_nameField,"","Learning Center");
+validateField(municipality_nameField,"Select Municipality","Municipality");
+validateField(barangay_nameField,"Select Barangay","Barangay");
+
+
+
+ //Listener
+ clc_noField.addEventListener('input', function(){
+  validateField(clc_noField, "", "CLCNo");
+});
+clc_typeField.addEventListener('change', function(){
+  validateField(clc_typeField, "Select Learning Center Type", "CLCType");
+});
+lc_nameField.addEventListener('input', function(){
+  validateField(lc_nameField, "", "Learning Center");
+});
+municipality_nameField.addEventListener('change', function(){
+  validateField(municipality_nameField, "Select Municipality", "Municipality");
+});
+barangay_nameField.addEventListener('change', function(){
+  validateField(barangay_nameField, "Select Barangay","Barangay");
+});
+
+
+});
+</script>
+<script>
+  function updateTransportationValues() {
+      var selectElement = document.getElementById('transportation_vehicle');
+      var selectedValue = selectElement.value;
+      
+      if (selectedValue === "Commute") {
+          document.getElementById('transportation_commute').value = "1";
+          document.getElementById('transportation_private_vehicle').value = "0";
+      } else if (selectedValue === "Private") {
+          document.getElementById('transportation_commute').value = "0";
+          document.getElementById('transportation_private_vehicle').value = "1";
+      }
+  }
+
+  function updateMotherJobValues() {
+      var selectElement = document.getElementById('mother_job');
+      var selectedValue = selectElement.value;
+      
+      if (selectedValue === "Housewife") {
+          document.getElementById('mother_job_housewife').value = "1";
+          document.getElementById('mother_job_other_services').value = "0";
+      } else if (selectedValue === "Employed") {
+          document.getElementById('mother_job_housewife').value = "0";
+          document.getElementById('mother_job_other_services').value = "1";
+      } else if (selectedValue === "Deceased") {
+          document.getElementById('mother_job_housewife').value = "0";
+          document.getElementById('mother_job_other_services').value = "0";
+      }
+  }
+
+  function updateFatherJobValues() {
+    var selectElement = document.getElementById('father_job');
+    var selectedValue = selectElement.value;
+    
+    if (selectedValue === "None") {
+        document.getElementById('father_job_status').value = "0";
+    } else if (selectedValue === "Employed") {
+      document.getElementById('father_job_status').value = "1";
+    } else if (selectedValue === "Deceased") {
+      document.getElementById('father_job_status').value = "0";
+    }
+}
+
+  function updateParentCohabitationValues() {
+      var selectElement = document.getElementById('parent_cohabitation');
+      var selectedValue = selectElement.value;
+      
+      if (selectedValue === "Living Together") {
+          document.getElementById('parent_cohabitation_living_together').value = "1";
+          document.getElementById('parent_cohabitation_widowed').value = "0";
+      } else if (selectedValue === "Separated") {
+          document.getElementById('parent_cohabitation_living_together').value = "0";
+          document.getElementById('parent_cohabitation_widowed').value = "0";
+      } else if (selectedValue === "Widowed") {
+          document.getElementById('parent_cohabitation_living_together').value = "0";
+          document.getElementById('parent_cohabitation_widowed').value = "1";
+      } else if (selectedValue === "N/A") {
+          document.getElementById('parent_cohabitation_living_together').value = "0";
+          document.getElementById('parent_cohabitation_widowed').value = "0";
+      }
+  }
+
+  function updateReasonNotAttendingValues() {
+      var selectElement = document.getElementById('reason_not_attending');
+      var selectedValue = selectElement.value;
+      
+      if (selectedValue === "Schools are far") {
+          document.getElementById('reason_schools_far').value = "1";
+          document.getElementById('reason_cannot_cope').value = "0";
+          document.getElementById('reason_look_work').value = "0";
+      } else if (selectedValue === "Cannot cope to school work") {
+          document.getElementById('reason_schools_far').value = "0";
+          document.getElementById('reason_cannot_cope').value = "1";
+          document.getElementById('reason_look_work').value = "0";
+      } else if (selectedValue === "Financial Problem") {
+          document.getElementById('reason_schools_far').value = "0";
+          document.getElementById('reason_cannot_cope').value = "0";
+          document.getElementById('reason_look_work').value = "0";
+      } else if (selectedValue === "Looking for Work") {
+          document.getElementById('reason_schools_far').value = "0";
+          document.getElementById('reason_cannot_cope').value = "0";
+          document.getElementById('reason_look_work').value = "1";
+      } else if (selectedValue === "Other") {
+          document.getElementById('reason_schools_far').value = "0";
+          document.getElementById('reason_cannot_cope').value = "0";
+          document.getElementById('reason_look_work').value = "0";
+      }
+      
+  }
+
+  function updateSchoolAttendedValues() {
+      var selectElement = document.getElementById('school_attended');
+      var selectedValue = selectElement.value;
+      
+      if (selectedValue === "Private") {
+          document.getElementById('school_attended_public').value = "0";
+          document.getElementById('school_attended_private').value = "1";
+      } else if (selectedValue === "Public") {
+          document.getElementById('school_attended_public').value = "1";
+          document.getElementById('school_attended_private').value = "0";
+      }
+  }
+
+  function updateCommunityTypeValues() {
+      var selectElement = document.getElementById('community_type');
+      var selectedValue = selectElement.value;
+      
+      if (selectedValue === "Rural") {
+          document.getElementById('community_rural').value = "1";
+          document.getElementById('community_urban').value = "0";
+      } else if (selectedValue === "Urban") {
+        document.getElementById('community_rural').value = "0";
+          document.getElementById('community_urban').value = "1";
+      }
+  }
+  </script>
+<script>
+  // JavaScript code to set the value of gender_feature based on the gender
+  var gender = "{{student.gender}}"; 
+
+  if (gender.toLowerCase() === "female") {
+      document.getElementById("gender_feature").value = "0";
+  } else if (gender.toLowerCase() === "male") {
+      document.getElementById("gender_feature").value = "1";
+  } else {
+      console.error("Invalid gender value.");
+  }
+
+  
+
+</script>
+
+<script>
+  function togglePWDFields() {
+    const pwdSelect = document.getElementById("pwdSelect");
+    const pwdType = document.getElementById("pwdType");
+    const pwdIdSelect = document.getElementById("pwdIdSelect");
+
+    if (pwdSelect.value === "1") {
+      pwdType.disabled = false;
+      pwdIdSelect.disabled = false;
+    } else {
+      pwdType.disabled = true;
+      pwdIdSelect.disabled = true;
+      pwdType.value = "";  // reset
+      pwdIdSelect.value = ""; // reset
+    }
+  }
+
+  // Run on page load
+  document.addEventListener("DOMContentLoaded", function () {
+    togglePWDFields();
+  });
+
+  // Run on change
+  document.getElementById("pwdSelect").addEventListener("change", togglePWDFields);
+</script>
+
+
+<script>
+  function toggleTimeInputs(checkbox, day) {
+    let start = document.getElementById(day + "_start");
+    let end = document.getElementById(day + "_end");
+
+    if (checkbox.checked) {
+      start.disabled = false;
+      end.disabled = false;
+    } else {
+      start.disabled = true;
+      end.disabled = true;
+      start.value = "";
+      end.value = "";
+    }
+  }
+</script>
+
+<script>
+  function toggleFourPsNo() {
+    const fourps = document.getElementById("fourps").value;
+    const fourpsNo = document.getElementById("fourps_no");
+
+    if (fourps === "1") {
+      fourpsNo.disabled = false;
+    } else {
+      fourpsNo.disabled = true;
+      fourpsNo.value = ""; // clear value when disabled
+    }
+  }
+
+  // Run on page load
+  toggleFourPsNo();
+
+  // Run on change
+  document.getElementById("fourps").addEventListener("change", toggleFourPsNo);
+</script>
+
+<script>
+  function toggleIndigenous() {
+    const indigenous = document.getElementById("indigenous").value;
+    const indigenousName = document.getElementById("indigenous_name");
+
+    if (indigenous === "1") {
+      indigenousName.disabled = false;
+    } else {
+      indigenousName.disabled = true;
+      indigenousName.value = ""; // clear when disabled
+    }
+  }
+
+  // Run on page load
+  toggleIndigenous();
+
+  // Run on change
+  document.getElementById("indigenous").addEventListener("change", toggleIndigenous);
+</script>
+
+<script>
+  function toggleOtherReason() {
+    const reasonSelect = document.getElementById("reason_not_attending");
+    const otherInput = document.getElementById("reason_not_attending_others");
+
+    if (reasonSelect.value === "Others") {
+      otherInput.disabled = false;
+    } else {
+      otherInput.disabled = true;
+      otherInput.value = ""; // clear value if disabled
+    }
+  }
+
+  // Run on page load
+  toggleOtherReason();
+
+  // Run on change
+  document.getElementById("reason_not_attending").addEventListener("change", toggleOtherReason);
+</script>
+
+<script>
+  function toggleALSFields() {
+    const attended = document.getElementById("als_program_attended");
+    const programType = document.getElementById("als_programtype_attended");
+    const completed = document.getElementById("als_program_completed");
+    const reason = document.getElementById("als_program_reason_uncompleted");
+
+    // Default: disable all
+    programType.disabled = true;
+    completed.disabled = true;
+    reason.disabled = true;
+
+    // If Attended = Yes
+    if (attended.value === "1") {
+      programType.disabled = false;
+      completed.disabled = false;
+
+      // Only enable Reason if Completed = No
+      if (completed.value === "0") {
+        reason.disabled = false;
+      } else {
+        reason.disabled = true;
+        reason.value = "";
+      }
+    } else {
+      // Reset values when ALS not attended
+      programType.value = "";
+      completed.value = "";
+      reason.value = "";
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    toggleALSFields();
+  });
+
+  document.getElementById("als_program_attended").addEventListener("change", toggleALSFields);
+  document.getElementById("als_program_completed").addEventListener("change", toggleALSFields);
+</script>
+
+{% endblock %}

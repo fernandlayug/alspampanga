@@ -1,0 +1,503 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+
+
+{% comment %} <div class="page-wrapper"> {% endcomment %}
+
+  <style>
+    .progress-bar.low { background-color: green; }
+    .progress-bar.medium { background-color: orange; }
+    .progress-bar.high { background-color: red; }
+
+    .progress-bar.low_ret { background-color: red; }
+    .progress-bar.medium_ret { background-color: orange; }
+    .progress-bar.high_ret { background-color: green; }
+</style>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+     <form method="POST"  id="myForm" enctype="multipart/form-data" >
+    {% csrf_token %}
+
+    <div class="content container-fluid">
+    <div class="page-header">
+    <div class="row">
+    <div class="col-sm-12">
+    <h3 class="page-title">Student Details</h3>
+    <ul class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'view_allstudentadmission' %}">Student</a></li>
+    <li class="breadcrumb-item active">Student Details</li>
+    </ul>
+    </div>
+    </div>
+    </div>
+    <div class="card">
+    <div class="card-body">
+    <div class="row">
+    <div class="col-md-12">
+    <div class="about-info">
+    <h4>About Me</h4>
+    <div class="media mt-3">
+    {% for i in admission %}
+    {% if i.student_id.profile_pic == "" %}                                
+   <img class="mr-3" src="{% static 'assets/img/noimage.png' %}"></a>
+    {% else %}
+    <img class="mr-3" src="/{{i.student_id.profile_pi}}"></a>
+    {% endif %}
+    
+    <div class="media-body">
+    <ul>
+    <li>
+    <label class="title-span">Firstname : </label>
+    <!-- <input class="info-span">{{i.student_id.first_name|upper}}</span> -->
+     <input class="form-control" value="{{i.student_id.first_name|upper}}" >
+    </li>
+        <li>
+    <label class="title-span">Middle Name : </label>
+    <!-- <span class="info-span">{{i.student_id.middlename|upper}}</span> -->
+    <input class="form-control" value="{{i.student_id.student.middlename|upper}}" >
+    </li>
+        <li>
+    <label class="title-span">Lastname : </label>
+    <!-- <span class="info-span">{{i.student_id.last_name|upper}}</span> -->
+     <input class="form-control" value="{{i.student_id.last_name|upper}}" >
+    </li>
+        <li>
+    <label class="title-span">Ext Name : </label>
+    <!-- <span class="info-span">{{i.student_id.extension_name|upper}}</span> -->
+    <input class="form-control" value="{{i.student_id.extension_name|upper}}" >
+    </li>
+    <li>
+    <span class="title-span">Mobile : </span>
+    <!-- <span class="info-span">{{i.student_id.student.mobile_no}}</span> -->
+    <input class="form-control" value="{{i.student_id.student.mobile_no}}" >
+    
+    </li>
+    <li>
+    <span class="title-span">Email : </span>
+    <!-- <span class="info-span"><a href="{{i.student_id.email}}" class="__cf_email__" data-cfemail="7216131b010b32151f131b1e5c111d1f">{{i.student_id.email}}</a></span> -->
+    <input class="form-control" value="{{i.student_id.email}}" >
+    </li>
+    <li>
+    <span class="title-span">Gender : </span>
+    
+     <select class="form-control" name="gender" value="{{student.gender}}">
+                        <option>{{i.student_id.student.gender}}</option>
+                        <!-- <option>Select Gender</option> -->
+                        <option value="Female">Female</option>
+                        <option value="Male">Male</option>
+                     </select>
+    </li>
+       <li>
+    <span class="title-span">Date of Birth : </span>
+    <!-- <span class="info-span">{{i.student_id.student.dob}}</span> -->
+      <input required type="date" class="form-control" id="dob" name="dob" value="{{ i.student_id.student.dob|date:'Y-m-d' }}"  />
+    </li>
+  
+    </ul>
+    </div>
+    </div>
+      <div class="col-12">
+                      <h5 class="form-title"><span>Address</span></h5>
+                      </div>
+       
+                      
+
+                   
+    <div class="row">
+
+    <div class="col-12">
+        <h5 class="form-title"><span>Demographic Information</span></h5>
+    </div>
+
+    <div class="col-12 col-sm-6">
+        <div class="form-group">
+         <label><strong>Civil Status</strong></label>
+                 <input class="form-control" value="{{i.civil_status}}" readonly="trrue">
+         </div>
+      </div>
+
+      <div class="col-12 col-sm-6">
+        <div class="form-group">
+          <label><strong>Guardian</strong></label>
+          <input class="form-control" value="{% if i.guardian_mother == 1 %} Parent {% else %} Relatives {% endif %}" readonly="true">
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6">
+        <div class="form-group">
+          <label><strong>Father employment status</strong></label>
+          <input class="form-control" value="{{i.father_job}}" readonly="true">
+         </div>
+      </div>
+
+      <div class="col-12 col-sm-6">
+        <div class="form-group">
+          <label><strong>Mother employment status</strong></label>
+          <input class="form-control" value="{{i.mother_job}}" readonly="true">
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6">
+        <div class="form-group">
+          <label><strong>Parent Cohabitation Status</strong></label>
+          <input class="form-control" value="{{i.parent_cohabitation}}" readonly="true">
+         </div>
+      </div>
+
+      <div class="col-12 col-sm-6">
+        <div class="form-group">
+          <label><strong>Community Type</strong></label>
+          <input class="form-control" value="{{i.community_type}}" readonly="true">
+        </div>
+      </div>
+
+      <div class="col-12">
+        <h5 class="form-title"><span>Resources and Support</span></h5>
+      </div>
+
+      <div class="col-12 col-sm-6">
+        <div class="form-group">
+          <label><strong>Financial Support</strong></label>
+          <input class="form-control" value="{% if i.financial_support == 1 %} Yes {% else %} No {% endif %}" readonly="true">
+         </div>
+      </div>
+
+      <div class="col-12 col-sm-6">
+        <div class="form-group">
+          <label><strong>Internet Access</strong></label>
+          <input class="form-control" value="{% if i.internet_access == 1 %} Yes {% else %} No {% endif %}" readonly="true">
+        </div>
+      </div>
+
+      <div class="col-12">
+        <h5 class="form-title"><span>School Participation</span></h5>
+      </div>
+
+      <div class="col-12 col-sm-6">
+        <div class="form-group">
+          <label><strong>Attend the class regularly</strong></label>
+          <input class="form-control" value="{% if i.attend_class_regularly == 1 %} Yes {% else %} No {% endif %}" readonly="true">
+         </div>
+      </div>
+
+      <div class="col-12 col-sm-6">
+        <div class="form-group">
+          <label><strong>No of days can attend the class</strong></label>
+          <input class="form-control" value="{% if i.days_available > 1 %} {{ i.days_available|floatformat:0 }} Days {% else %} {{ i.days_available|floatformat:0 }} Day {% endif %}" readonly="true">
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6">
+        <div class="form-group">
+          <label><strong>Reason why student stop schooling</strong> </label>
+          <input class="form-control" value="{{i.reason_not_attending}}" readonly="true">
+         </div>
+      </div>
+
+      <div class="col-12 col-sm-6">
+        <div class="form-group">
+          <label><strong>Student currently working</strong></label>
+          <input class="form-control" value="{% if i.job_status == 1 %} Yes {% else %} No {% endif %}" readonly="true">
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6">
+        <div class="form-group">
+          <label><strong>Type of school attended</strong></label>
+          <input class="form-control" value="{{i.type_school}}" readonly="true">
+         </div>
+      </div>
+
+      <div class="col-12 col-sm-6">
+        <div class="form-group">
+          <label><strong>Distance from home to learning center</strong></label>
+          <input class="form-control" value="{% if i.distance_home_school == 0 %} 20.1 km and above {% elif i.distance_home_school == 1 %} 18 - 20 km
+          {% elif i.distance_home_school == 2 %} 15 - 17.9 km {% elif i.distance_home_school == 3 %} 10.1 - 14.9 km {% elif i.distance_home_school == 4 %} 8 - 10 km
+          {% elif i.distance_home_school == 5 %} 4 - 7.9 km {% elif i.distance_home_school == 6 %} 1 - 3.9 km {% endif %}" readonly="true">
+        </div>
+      </div>
+
+      <div class="col-12">
+        <h5 class="form-title"><span>Performance and Engagement</span></h5>
+      </div>
+
+      <div class="col-12 col-sm-6">
+        <div class="form-group">
+          <label><strong>Student performance scale</strong></label>
+          <input class="form-control" value="{% if i.performance_scale == 0 %} Very Poor {% elif i.performance_scale == 1 %} Poor
+          {% elif i.performance_scale == 2 %} Fair {% elif i.performance_scale == 3 %} Good {% elif i.performance_scale == 4 %} Very Good {% endif %}" readonly="true">
+         </div>
+      </div>
+
+      <div class="col-12 col-sm-6">
+        <div class="form-group">
+          <label><strong>Available time can spend in studying</strong></label>
+          <input class="form-control" value="{% if i.time_spent == 0 %} Minimal: Less than 1 hour per day {% elif i.time_spent == 1 %} Light: 1 hour per day
+          {% elif i.time_spent == 2 %} Moderate: 2-4 hours per day {% elif i.time_spent == 3 %} Significant: 3-4 hours per day {% elif i.time_spent == 4 %} Intensive: 5 + hours per day {% endif %}" readonly="true">
+        </div>
+      </div>
+
+      <div class="col-12">
+        <h5 class="form-title"><span>Transportation</span></h5>
+      </div>
+
+      <div class="col-12 col-sm-6">
+        <div class="form-group">
+          <label><strong>Transportation Vehicle</strong></label>
+          <input class="form-control" value="{{i.transportation_type}}" readonly="true">
+         </div>
+      </div>
+
+      <div class="col-12 col-sm-6">
+        <div class="form-group">
+          <label><strong>Travel Time from home to learning center</strong></label>
+          <input class="form-control" value="{% if i.travel_time == 0 %} more than 1 hour {% elif i.travel_time == 1 %} 30 minutes - 1 hour
+          {% elif i.travel_time == 2 %} 15 minutes - 30 minutes {% elif i.travel_time == 3 %} less than 15 minutes {% endif %}" readonly="true">
+        </div>
+      </div>
+
+
+      <div class="col-12">
+        <h5 class="form-title"><span>Assessment Level</span></h5>
+      </div>
+
+      <div class="col-12 col-sm-6">
+        <div class="form-group">
+          <label><strong>Program Level</strong></label>
+          <input class="form-control" value="{{i.program_id.name}}" readonly="true">
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6">
+        <div class="form-group">
+          <label><strong>Admission Status</strong></label>
+          <input class="form-control" value="{{i.admission_status}}" readonly="true">
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6">
+        <div class="form-group">
+            <label><strong>Transfer History</strong></label>
+            <textarea class="form-control" style="height: 170px;" readonly="True" name="transfer_history">{{i.transfer_history}}</textarea>
+        </div>
+    </div>
+    
+    <div class="col-12 col-sm-6">
+        <!-- Wrapper for Retention Rate, Dropout Risk, and Support Needed -->
+        <div class="form-group">
+            <label><strong>Retention Rate</strong></label>
+            <div class="progress" style="margin-top: 10px;">
+                <div class="progress-bar 
+                    {% if i.retention_rate < 30 %}low_ret{% elif i.retention_rate < 70 %}medium_ret{% else %}high_ret{% endif %}"
+                    role="progressbar" style="width: {{i.retention_rate}}%;" aria-valuenow="{{i.retention_rate}}" aria-valuemin="0" aria-valuemax="100">
+                    {{i.retention_rate}}%
+                </div>
+            </div>
+        </div>
+    
+        <div class="form-group">
+            <label><strong>Dropout Risk</strong></label>
+            <div class="progress" style="margin-top: 10px;">
+                <div class="progress-bar 
+                    {% if i.dropout_rate < 30 %}low{% elif i.dropout_rate < 70 %}medium{% else %}high{% endif %}"
+                    role="progressbar" style="width: {{i.dropout_rate}}%;" aria-valuenow="{{i.dropout_rate}}" aria-valuemin="0" aria-valuemax="100">
+                    {{i.dropout_rate}}%
+                </div>
+            </div>
+        </div>
+    
+        <div class="form-group">
+            <label><strong>Support Needed</strong></label>
+            <div class="progress" style="height: 30px; margin-top: 10px;">
+                <div class="progress-bar 
+                    {% if i.dropout_rate < 30 %}low{% elif i.dropout_rate < 70 %}medium{% else %}high{% endif %}"
+                    role="progressbar" style="width: {{i.dropout_rate}}%;" aria-valuenow="{{i.dropout_rate}}" aria-valuemin="0" aria-valuemax="100">
+                    {% if i.dropout_rate < 30 %}
+                        Low Support Needed
+                    {% elif i.dropout_rate < 70 %}
+                        Medium Support Needed
+                    {% else %}
+                        High Support Needed
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+
+    <!-- <div class="row">
+      <div class="col-12">
+          <label for="intervention_id">Intervention</label>
+      </div>
+  </div>
+  <div class="row">
+      <div class="col-12 col-sm-6">
+          <div class="form-group">
+              <select class="form-control" id="intervention_id" name="intervention_id" required>
+                  <option>Select Intervention</option>
+                  {% for a in admission %}
+                      {% for i in intervention %}
+                          {% if a.intervention_id_id == i.id %}
+                              <option value="{{i.id}}" selected>{{i.intervention_name}}</option>
+                          {% else %}
+                              <option value="{{i.id}}">{{i.intervention_name}}</option>
+                          {% endif %}
+                      {% endfor %}
+                  {% endfor %}
+              </select>
+          </div>
+      </div>
+  
+      <div class="col-12 col-sm-6">
+          <button type="submit" class="btn btn-primary btn-block">Assign Intervention Plan</button>
+      </div>
+  </div>
+   -->
+      {% endfor %}
+                     <div class="col-12 col-sm-6">
+                        <div class="form-group">
+                            <label>Region</label>
+                                             <select class="form-control" id="region" name="region_id"  required disabled>
+                                              {% for r in region %}
+                                              <option value="{{r.id}}"{% if r.id == 5 %}selected{% endif %}>{{r.region_name}}</option>
+                                              {% endfor %}
+                                             </select>
+                        </div>
+                        </div>
+                        
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                               <label>Province</label>
+                                                <select class="form-control" id="province" name="province_id"  required disabled>
+                                                   <option value="">Select Province</option>
+                                                </select>
+                           </div>
+                           </div>
+           
+                     <div class="col-12 col-sm-6">
+                     <div class="form-group">
+                         <label>Municipality</label>
+                                          <select class="form-control" id="municipality" name="municipality_id" required>
+                                             <option value="">Select Municipality</option>
+                                          </select>
+                     </div>
+                     </div>
+           
+                     <div class="col-12 col-sm-6">
+                        <div class="form-group">
+                            <label>Barangay</label>
+                                             <select class="form-control" id="barangay" name="barangay_id" required>
+                                              <option value="">Select Barangay</option>
+                                             </select>
+                        </div>
+                        </div>
+    </form>
+
+
+
+ <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+ <script>
+   $(document).ready(function() {
+     function getCookie(name) {
+       var cookieValue = null;
+       if (document.cookie && document.cookie !== '') {
+         var cookies = document.cookie.split(';');
+         for (var i = 0; i < cookies.length; i++) {
+           var cookie = cookies[i].trim();
+           if (cookie.substring(0, name.length + 1) === (name + '=')) {
+             cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+             break;
+           }
+         }
+       }
+       return cookieValue;
+     }
+ 
+     var csrftoken = getCookie('csrftoken');
+ 
+     function csrfSafeMethod(method) {
+       return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+     }
+ 
+     $.ajaxSetup({
+       beforeSend: function(xhr, settings) {
+         if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+           xhr.setRequestHeader("X-CSRFToken", csrftoken);
+         }
+       }
+     });
+ 
+     function loadOptions(url, data, target, defaultValue, callback) {
+       $.ajax({
+         url: url,
+         type: 'GET',
+         data: data,
+         success: function(response) {
+           $(target).html(response.options);
+           if (defaultValue) {
+             $(target).val(defaultValue);
+           }
+           if (callback) {
+             callback($(target).val());
+           }
+         }
+       });
+     }
+ 
+     function loadProvinces(regionId) {
+       if (regionId) {
+         var provinceUrl = "{% url 'get_province' %}";
+         loadOptions(provinceUrl, { region_id: regionId }, '#province', '14', loadMunicipalities);
+         
+       } else {
+         $('#province').html('<option value="">Select Province</option>');
+       }
+     }
+ 
+     function loadMunicipalities(provinceId) {
+       if (provinceId) {
+         var municipalityUrl = "{% url 'get_municipality' %}";
+         loadOptions(municipalityUrl, { province_id: provinceId }, '#municipality','{{ selected_municipality }}',loadBarangays);
+       } else {
+         $('#municipality').html('<option value="">Select Municipality</option>');
+       }
+     }
+ 
+     function loadBarangays(municipalityId) {
+       if (municipalityId) {
+         var barangayUrl = "{% url 'get_barangay' %}";
+         loadOptions(barangayUrl, { municipality_id: municipalityId }, '#barangay');
+       } else {
+         $('#barangay').html('<option value="">Select Barangay</option>');
+       }
+     }
+
+
+ 
+     var initialRegionId = $('#region').val();
+     loadProvinces(initialRegionId);
+ 
+     $('#region').change(function() {
+       loadProvinces($(this).val());
+     });
+ 
+     $('#province').change(function() {
+       loadMunicipalities($(this).val());
+     });
+ 
+     $('#municipality').change(function() {
+       loadBarangays($(this).val());
+     });
+   });
+ </script>
+  <script>
+    document.getElementById('myForm').addEventListener('submit', function() {
+        document.getElementById('region').disabled = false;
+        document.getElementById('province').disabled = false;
+    });
+  </script>
+
+  {% endblock %}

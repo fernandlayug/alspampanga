@@ -1,0 +1,370 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<style>
+   .custom-box-low {
+      background-color: #B5EAAA; /* Light cyan background */
+      padding: 20px; /* Padding inside the box */
+      border-radius: 8px; /* Slightly rounded corners */
+      text-align: center; /* Center text */
+      border: 1px solid #b2ebf2; /* Light cyan border */
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+      margin-bottom: 20px; /* Space below the box */
+  }
+
+  .custom-box-moderate {
+   background-color: #FFFACD; /* Light cyan background */
+   padding: 20px; /* Padding inside the box */
+   border-radius: 8px; /* Slightly rounded corners */
+   text-align: center; /* Center text */
+   border: 1px solid #b2ebf2; /* Light cyan border */
+   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+   margin-bottom: 20px; /* Space below the box */
+}
+
+.custom-box-high {
+   background-color: #F67280; /* Light cyan background */
+   padding: 20px; /* Padding inside the box */
+   border-radius: 8px; /* Slightly rounded corners */
+   text-align: center; /* Center text */
+   border: 1px solid #b2ebf2; /* Light cyan border */
+   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+   margin-bottom: 20px; /* Space below the box */
+}
+
+.custom-box-dropped {
+   background-color: #e0f7fa; /* Light cyan background */
+   padding: 20px; /* Padding inside the box */
+   border-radius: 8px; /* Slightly rounded corners */
+   text-align: center; /* Center text */
+   border: 1px solid #b2ebf2; /* Light cyan border */
+   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+   margin-bottom: 20px; /* Space below the box */
+}
+
+  .custom-box h2 {
+      margin: 0;
+      font-size: 2rem;
+      color: #00796b; /* Dark cyan text color */
+  }
+  .custom-box h5 {
+      margin-top: 10px;
+      font-size: 1.1rem;
+      color: #004d40; /* Darker cyan for the label */
+  }
+  .grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* exactly 5 equal columns */
+  gap: 1rem; /* spacing between cards */
+}
+@media (max-width: 992px) {  /* tablet */
+  .grid-5 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 576px) {  /* mobile */
+  .grid-5 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+</style>
+
+<div class="page-header">
+    <div class="row">
+       <div class="col-sm-12">
+          <h3 class="page-title">Welcome Admin!</h3>
+          <ul class="breadcrumb">
+             <li class="breadcrumb-item active">Dashboard</li>
+          </ul>
+       </div>
+    </div>
+ </div>
+ <div class="row">
+<!-- School Year Filter -->
+<div class="col-md-6" >
+  <form method="get" id="schoolYearForm" class="mb-3">
+    <label><strong>Filter Admissions by School Year:</strong></label>
+    <!-- <select name="school_year" class="form-control form-control-sm" onchange="this.form.submit()">
+      {% for sy in school_years %}
+        <option value="{{ sy.id }}" {% if sy.id == selected_school_year %}selected{% endif %}>
+          {{ sy.sy_start.year }} - {{ sy.sy_end.year }}
+        </option>
+      {% endfor %}
+
+
+
+    </select>  -->
+
+    <select name="school_year" class="form-control form-control-sm" onchange="this.form.submit()">
+        <!-- 'All' Option -->
+        <option value="all" {% if not selected_school_year_id or selected_school_year_id == "all" %}selected{% endif %}>
+          All School Years
+        </option>
+
+        <!-- Loop through School Years -->
+        {% for sy in school_years %}
+          <option value="{{ sy.id }}" 
+            {% if selected_school_year_id|stringformat:"s" == sy.id|stringformat:"s" %}selected{% endif %}>
+            {{ sy.sy_start.year }} - {{ sy.sy_end.year }}
+          </option>
+        {% endfor %}
+      </select>
+
+  </form>
+</div>
+
+<div class="grid-5">
+   <div class="card bg-one w-100">
+      <div class="card-body">
+         <div class="db-widgets d-flex justify-content-between align-items-center">
+            <div class="db-icon"><i class="fas fa-user-graduate"></i></div>
+            <div class="db-info">
+               <h3>{{student_count}}</h3>
+               <h6>Students</h6>
+            </div>
+         </div>
+      </div>
+   </div>
+
+   <div class="card bg-two w-100">
+      <div class="card-body">
+         <div class="db-widgets d-flex justify-content-between align-items-center">
+            <div class="db-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+            <div class="db-info">
+               <h3>{{student_count_potential}}</h3>
+               <h6>Potential</h6>
+            </div>
+         </div>
+      </div>
+   </div>
+
+   <div class="card bg-two w-100">
+      <div class="card-body">
+         <div class="db-widgets d-flex justify-content-between align-items-center">
+            <div class="db-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+            <div class="db-info">
+               <h3>{{student_count_registered}}</h3>
+               <h6>Registered</h6>
+            </div>
+         </div>
+      </div>
+   </div>
+
+   <div class="card bg-two w-100">
+      <div class="card-body">
+         <div class="db-widgets d-flex justify-content-between align-items-center">
+            <div class="db-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+            <div class="db-info">
+               <h3>{{student_count_enrolled_in_lis}}</h3>
+               <h6>Enrolled in LIS</h6>
+            </div>
+         </div>
+      </div>
+   </div>
+
+   <div class="card bg-three w-100">
+      <div class="card-body">
+         <div class="db-widgets d-flex justify-content-between align-items-center">
+            <div class="db-icon"><i class="fas fa-book"></i></div>
+            <div class="db-info">
+               <h3>{{student_count_completer}}</h3>
+               <h6>Completer</h6>
+            </div>
+         </div>
+      </div>
+   </div>
+
+   <div class="card bg-four w-100">
+      <div class="card-body">
+         <div class="db-widgets d-flex justify-content-between align-items-center">
+            <div class="db-icon"><i class="fas fa-building"></i></div>
+            <div class="db-info">
+               <h3>{{student_count_noncompleter}}</h3>
+               <h6>Non Completer</h6>
+            </div>
+         </div>
+      </div>
+   </div>
+
+   <div class="card bg-four w-100">
+      <div class="card-body">
+         <div class="db-widgets d-flex justify-content-between align-items-center">
+            <div class="db-icon"><i class="fas fa-building"></i></div>
+            <div class="db-info">
+               <h3>{{student_count_aeregistrants}}</h3>
+               <h6>A&E Registrants</h6>
+            </div>
+         </div>
+      </div>
+   </div>
+
+   <div class="card bg-four w-100">
+      <div class="card-body">
+         <div class="db-widgets d-flex justify-content-between align-items-center">
+            <div class="db-icon"><i class="fas fa-building"></i></div>
+            <div class="db-info">
+               <h3>{{student_count_aetakers}}</h3>
+               <h6>A&E Takers</h6>
+            </div>
+         </div>
+      </div>
+   </div>
+
+   <div class="card bg-four w-100">
+      <div class="card-body">
+         <div class="db-widgets d-flex justify-content-between align-items-center">
+            <div class="db-icon"><i class="fas fa-building"></i></div>
+            <div class="db-info">
+               <h3>{{student_count_passer}}</h3>
+               <h6>Passers</h6>
+            </div>
+         </div>
+      </div>
+   </div>
+
+   <div class="card bg-four w-100">
+      <div class="card-body">
+         <div class="db-widgets d-flex justify-content-between align-items-center">
+            <div class="db-icon"><i class="fas fa-building"></i></div>
+            <div class="db-info">
+               <h3>{{student_count_nonpasser}}</h3>
+               <h6>Non-Passer</h6>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+
+<div class="row">
+  <!-- Student Admission -->
+  <div class="col-md-12 col-lg-6">
+    <div class="card card-chart">
+      <div class="card-header">
+        <div class="row align-items-center">
+          <div class="col-6">
+            <h5 class="card-title">Student Admission</h5>
+          </div>
+          <div class="col-6">
+            <ul class="list-inline-group text-right mb-0 pl-0">
+              <li class="list-inline-item">
+                <div class="form-group mb-0 amount-spent-select">
+                  <select class="form-control form-control-sm">
+                    <!-- <option>Today</option>
+                    <option>Last Week</option>
+                    <option>Last Month</option> -->
+                  </select>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div id="apexcharts-area"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Students per Learning Center -->
+  <div class="col-md-12 col-lg-6">
+    <div class="card card-chart">
+      <div class="card-header">
+        <h5 class="card-title">Students per Learning Center</h5>
+      </div>
+      <div class="card-body">
+        <div id="apexcharts-center"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Livelihood Year Filter -->
+<div class="col-md-6">
+  <form method="get" id="livelihoodYearForm" class="mb-3">
+    <label><strong>Filter Livelihood Programs by Year:</strong></label>
+    <select name="livelihood_year" class="form-control form-control-sm" onchange="this.form.submit()">
+      <option value="" {% if not selected_livelihood_year %}selected{% endif %}>All</option>
+      {% for year in livelihood_years %}
+        <option value="{{ year }}" {% if year == selected_livelihood_year %}selected{% endif %}>
+          {{ year }}
+        </option>
+      {% endfor %}
+    </select>
+    {% if selected_school_year %}
+      <input type="hidden" name="school_year" value="{{ selected_school_year }}">
+    {% endif %}
+  </form>
+</div>
+
+
+<div class="row">
+  <!-- Livelihood Program -->
+  <div class="col-md-12 col-lg-6">
+    <div class="card card-chart">
+      <div class="card-header">
+        <div class="row align-items-center">
+          <div class="col-6">
+            <h5 class="card-title">ALS-EST (Education and Skills) Program</h5>
+          </div>
+          <div class="col-6">
+            <ul class="list-inline-group text-right mb-0 pl-0">
+              <li class="list-inline-item">
+                <div class="form-group mb-0 amount-spent-select">
+                  <!-- <select class="form-control form-control-sm">
+                    <option>Today</option>
+                    <option>Last Week</option>
+                    <option>Last Month</option>
+                  </select> -->
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div id="livelihood_gender_bar"></div>
+      </div>
+    </div>
+  </div>
+
+    <!-- Livelihood Program -->
+  <div class="col-md-12 col-lg-6">
+    <div class="card card-chart">
+      <div class="card-header">
+        <div class="row align-items-center">
+          <div class="col-6">
+            <h5 class="card-title">ALS Literacy Cum Livelihood Program</h5>
+          </div>
+          <div class="col-6">
+            <ul class="list-inline-group text-right mb-0 pl-0">
+              <li class="list-inline-item">
+                <div class="form-group mb-0 amount-spent-select">
+                  <!-- <select class="form-control form-control-sm">
+                    <option>Today</option>
+                    <option>Last Week</option>
+                    <option>Last Month</option>
+                  </select> -->
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div id="livelihood_gender_bar_lcl"></div>
+      </div>
+    </div>
+  </div>
+
+  </div> 
+
+
+ <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+ <!-- Include jQuery Library -->
+ <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+ 
+ {% include 'includes/chart_teacher.html' %}
+
+{% endblock %}
+
+

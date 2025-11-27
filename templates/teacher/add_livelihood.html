@@ -1,0 +1,295 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row">
+    <div class="col-sm-12">
+       <div class="card">
+          <div class="card-body">
+             <form method="post" id="myForm" action="{% url 'add_livelihoodprogram' %}" enctype="multipart/form-data" onsubmit="return validateForm()">
+                {% csrf_token %}
+                   <div class="col-12">
+                      <h5 class="form-title"><span>Add Program</span></h5>
+                   </div>
+
+                   {% include 'includes/messages.html' %}
+
+                    <div class="row">
+                      <div class="col-12 col-sm-6">
+                        <div class="form-group">
+                            <label>Skills & Livelihood Category</label>
+                            <select class="form-control" id="livelihoodcategory" name="livelihoodcategory_id" required>
+                                <option value="">Select Category</option>
+                                {% for l in livelihoodcategory %}
+                                <option value="{{ l.id }}">{{ l.livelihoodcategory_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6">
+                        <div class="form-group">
+                            <label>Program Name</label>
+                            <select class="form-control" id="livelihoodprogram" name="livelihoodprogram_id" required>
+                                <option value="">Select Program Name</option>
+                            </select>
+                        </div>
+                    </div>
+
+                               <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                   <label>Date Start</label>
+                                  <input type="date" class="form-control" name="program_start" required>
+                                </div>
+                             </div>
+
+                             <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                   <label>Date End</label>
+                                   <input type="date" class="form-control" name="program_end" required>
+                                </div>
+                             </div>
+
+                             <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                   <label>No. of Male Participant</label>
+                                   <input type="number" class="form-control" name="participant_male" required>
+                                </div>
+                             </div>
+
+                             <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                   <label>No. of Female Participant</label>
+                                   <input type="number" class="form-control" name="participant_female" required>
+                                </div>
+                             </div>
+
+                             <div class="col-12 col-sm-6">
+                             <div class="form-group">
+                                <label>Venue</label>
+                                <input type="text" class="form-control" name="venue" required>
+                             </div>
+                          </div>
+
+                          <div class="col-12 col-sm-6">
+                             <div class="form-group">
+                                <label>Benefactor</label>
+                                <input type="text" class="form-control" name="sponsor" required>
+                             </div>
+                          </div>
+
+                        <div class="mb-3">
+                            <div class="col-12">
+                           <label><strong>Proof of Activity (Link) </strong></label>
+                                <input type="url" class="form-control" name="storage_link" placeholder="Enter storage link">
+                           </div>
+                        </div>
+
+                          <div class="col-12">
+                           <h5 class="form-title"><span>Address</span></h5>
+                           </div>
+                 
+                           <div class="col-12 col-sm-6">
+                              <div class="form-group">
+                                  <label>Region</label>
+                                                   <select class="form-control" id="region" name="region_id"  required disabled>
+                                                    {% for i in region %}
+                                                    <option value="{{i.id}}"{% if i.id == 5 %}selected{% endif %}>{{i.region_name}}</option>
+                                                    {% endfor %}
+                                                   </select>
+                              </div>
+                              </div>
+                              
+                              <div class="col-12 col-sm-6">
+                                 <div class="form-group">
+                                     <label>Province</label>
+                                                      <select class="form-control" id="province" name="province_id"  required disabled>
+                                                         <option value="">Select Province</option>
+                                                      </select>
+                                 </div>
+                                 </div>
+                 
+                           <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                               <label>Municipality</label>
+                                                <select class="form-control" id="municipality" name="municipality_id" required>
+                                                   <option value="">Select Municipality</option>
+                                                </select>
+                           </div>
+                           </div>
+                 
+                           <div class="col-12 col-sm-6">
+                              <div class="form-group">
+                                  <label>Barangay</label>
+                                                   <select class="form-control" id="barangay" name="barangay_id" required>
+                                                    <option>Select Barangay</option>
+                                                   </select>
+                              </div>
+                              </div>
+
+                          <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                               <label>District</label>
+                               <select class="form-control" id="district" name="district_id" required>
+                                <option value="">Select District</option>
+                                {% for d in districts %}
+                                <option value="{{d.id}}">{{d.districtname}}</option>
+                                {% endfor %}
+                               </select>
+                            </div>
+                         </div>
+
+       
+
+
+                    </div>
+                  
+                    
+                   <div class="col-12">
+                      <button type="submit" class="btn btn-primary">Add Program</button>
+                   </div>
+                
+             </form>
+          </div>
+       </div>
+    </div>
+ </div>
+ <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+ <script>
+   function validateForm() {
+       let requiredFields = document.querySelectorAll('input[required], select[required]');
+       for (let field of requiredFields) {
+           if (!field.value) {
+               alert('Please fill out all required fields.');
+               field.focus();
+               return false;
+           }
+       }
+       return true;
+   }
+</script>
+ <script>
+   $(document).ready(function() {
+     function getCookie(name) {
+       var cookieValue = null;
+       if (document.cookie && document.cookie !== '') {
+         var cookies = document.cookie.split(';');
+         for (var i = 0; i < cookies.length; i++) {
+           var cookie = cookies[i].trim();
+           if (cookie.substring(0, name.length + 1) === (name + '=')) {
+             cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+             break;
+           }
+         }
+       }
+       return cookieValue;
+     }
+ 
+     var csrftoken = getCookie('csrftoken');
+ 
+     function csrfSafeMethod(method) {
+       return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+     }
+ 
+     $.ajaxSetup({
+       beforeSend: function(xhr, settings) {
+         if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+           xhr.setRequestHeader("X-CSRFToken", csrftoken);
+         }
+       }
+     });
+ 
+     function loadOptions(url, data, target, defaultValue, callback) {
+       $.ajax({
+         url: url,
+         type: 'GET',
+         data: data,
+         success: function(response) {
+           $(target).html(response.options);
+           if (defaultValue) {
+             $(target).val(defaultValue);
+           }
+           if (callback) {
+             callback($(target).val());
+           }
+         }
+       });
+     }
+ 
+     function loadProvinces(regionId) {
+       if (regionId) {
+         var provinceUrl = "{% url 'get_province' %}";
+         loadOptions(provinceUrl, { region_id: regionId }, '#province', '14', loadMunicipalities);
+       } else {
+         $('#province').html('<option value="">Select Province</option>');
+       }
+     }
+ 
+     function loadMunicipalities(provinceId) {
+       if (provinceId) {
+         var municipalityUrl = "{% url 'get_municipality' %}";
+         loadOptions(municipalityUrl, { province_id: provinceId }, '#municipality');
+       } else {
+         $('#municipality').html('<option value="">Select Municipality</option>');
+       }
+     }
+ 
+     function loadBarangays(municipalityId) {
+       if (municipalityId) {
+         var barangayUrl = "{% url 'get_barangay' %}";
+         loadOptions(barangayUrl, { municipality_id: municipalityId }, '#barangay');
+       } else {
+         $('#barangay').html('<option value="">Select Barangay</option>');
+       }
+     }
+ 
+     var initialRegionId = $('#region').val();
+     loadProvinces(initialRegionId);
+ 
+     $('#region').change(function() {
+       loadProvinces($(this).val());
+     });
+ 
+     $('#province').change(function() {
+       loadMunicipalities($(this).val());
+     });
+ 
+     $('#municipality').change(function() {
+       loadBarangays($(this).val());
+     });
+   });
+ </script>
+  <script>
+    document.getElementById('myForm').addEventListener('submit', function() {
+        document.getElementById('region').disabled = false;
+        document.getElementById('province').disabled = false;
+    });
+  </script>
+ 
+<script>
+  $(document).ready(function() {
+    $('#livelihoodcategory').change(function() {
+      var categoryId = $(this).val();
+      if (categoryId) {
+        var url = "{% url 'get_livelihood_programs' %}";
+        $.ajax({
+          url: url,
+          type: 'GET',
+          data: { category_id: categoryId },
+          success: function(data) {
+            $('#livelihoodprogram').html(data.options);
+          },
+          error: function(xhr, status, error) {
+            console.error('AJAX Error:', status, error);
+            $('#livelihoodprogram').html('<option value="">Error loading programs</option>');
+          }
+        });
+      } else {
+        $('#livelihoodprogram').html('<option value="">Select Program Name</option>');
+      }
+    });
+  });
+</script>
+
+
+
+{% endblock %}

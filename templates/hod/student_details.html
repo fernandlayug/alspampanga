@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+
+
+{% comment %} <div class="page-wrapper"> {% endcomment %}
+    <form>
+        {% csrf_token %}
+    <div class="content container-fluid">
+    <div class="page-header">
+    <div class="row">
+    <div class="col-sm-12">
+    <h3 class="page-title">Student Details</h3>
+    <ul class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'view_student' %}">Student</a></li>
+    <li class="breadcrumb-item active">Student Details</li>
+    </ul>
+    </div>
+    </div>
+    </div>
+    <div class="card">
+    <div class="card-body">
+    <div class="row">
+    <div class="col-md-12">
+    <div class="about-info">
+    <h4>About Me</h4>
+    <div class="media mt-3">
+    {% for i in student %}
+    {% if i.admin.profile_pic == "" %}                                
+   <img class="mr-3" src="{% static 'assets/img/noimage.png' %}"></a>
+    {% else %}
+    <img class="mr-3" src="/{{i.admin.profile_pic}}"></a>
+    {% endif %}
+    
+    <div class="media-body">
+    <ul>
+    <li>
+    <span class="title-span">Full Name : </span>
+    <span class="info-span">{{i.admin.first_name}} {{i.admin.last_name}}</span>
+    </li>
+    <li>
+    <span class="title-span">Mobile : </span>
+    <span class="info-span">{{i.mobile_no}}</span>
+    </li>
+    <li>
+    <span class="title-span">Email : </span>
+    <span class="info-span"><a href="{{i.admin.email}}" class="__cf_email__" data-cfemail="7216131b010b32151f131b1e5c111d1f">{{i.admin.email}}</a></span>
+    </li>
+    <li>
+    <span class="title-span">Gender : </span>
+    <span class="info-span">{{i.gender}}</span>
+    </li>
+    <li>
+        <span class="title-span">Municipality : </span>
+        <span class="info-span">{{i.municipality_id.municipality_name}}</span>
+        </li>
+
+        <li>
+            <span class="title-span">Barangay : </span>
+            <span class="info-span">{{i.address}}</span>
+            </li>
+    </ul>
+    </div>
+    </div>
+
+    </form>
+    {% endfor %}
+{% endblock %}

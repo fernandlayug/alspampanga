@@ -1,0 +1,558 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+  .big-badge {
+    font-size: 1.0rem;   /* text size */
+    padding: 0.6em 1em;  /* spacing inside badge */
+    border-radius: 0.5rem; /* rounded edges */
+  }
+
+.milestone-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin: 30px 0;
+  position: relative;
+}
+
+.milestone-row::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #ddd; /* horizontal line */
+  z-index: 0;
+}
+
+.milestone-step {
+  position: relative;
+  text-align: center;
+  flex: 1;
+}
+
+.milestone-step input[type="checkbox"] {
+  position: absolute;
+  opacity: 0; /* hide real checkbox */
+}
+
+.milestone-step .circle {
+  width: 25px;
+  height: 25px;
+  border: 2px solid #ccc;
+  border-radius: 50%;
+  background: #fff;
+  margin: 0 auto;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 1;
+  position: relative;
+}
+
+.milestone-step input[type="checkbox"]:checked + .circle {
+  background: #4caf50;
+  border-color: #4caf50;
+}
+
+.milestone-step label {
+  display: block;
+  margin-top: 8px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.date-field input {
+  font-size: 12px;
+  padding: 3px 6px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  width: 100px;
+  margin-top: 5px;
+  text-align: center;
+}
+
+
+</style>
+
+<div class="row">
+    <div class="col-sm-12">
+       <div class="card">
+          <div class="card-body">
+             <form method="post" action="{% url 'update_studentadmission' %}" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <input type="hidden" name="sy_id" value="{{ sy_id }}">
+
+                   <div class="col-12">
+                      <h5 class="form-title"><span>Update Student Admission</span></h5>
+                   </div>
+
+                   {% include 'includes/messages.html' %}
+
+                   <div class="col-12 col-sm-6">
+                      <div class="form-group">
+                         <!-- <label>Profile Picture</label>
+                         <input type="file" class="form-control" name="profile_pic"> -->
+
+                         <input type="text" hidden name="admission_id" value="{{ admission.id }}">
+                        <input type="text" hidden class="form-control" name="student_id" value="{{ admission.student_id_id }}">
+                      </div>
+                   </div>
+                   <div class="row">
+                   <div class="col-12 col-sm-6">
+                      <div class="form-group">
+                         <label>Firstname</label>
+                         <input type="text" readonly="True" class="form-control" name="first_name" value="{{admission.student_id.first_name}}">
+                      </div>
+                   </div>
+
+                   <div class="col-12 col-sm-6">
+                    <div class="form-group">
+                       <label>Lastname</label>
+                       <input type="text" readonly="True" class="form-control" name="last_name" value="{{admission.student_id.last_name}}">
+                    </div>
+                 </div>
+
+                 <div class="col-12 col-sm-6">
+                    <div class="form-group">
+                       <label>Gender</label>
+                       <input type="text" readonly="True" class="form-control" name="gender" value="{{admission.student_id.student.gender}}">
+                    </div>
+                 </div>
+
+                 <div class="col-12 col-sm-6">
+                  <div class="form-group">
+                     <label>Mobile No</label>
+                     <input type="text" readonly="True" class="form-control" name="mobile_no" value="{{admission.student_id.student.mobile_no}}">
+                  </div>
+               </div>
+
+
+           <h5 class="form-title"><span>Program</span></h5>
+
+
+         <div class="col-12 col-sm-6">
+            <div class="form-group">
+                <label>Program</label>
+                              <label>Program</label>
+                                 <select class="form-control" id="program" name="program_id" required>
+                                    <option>Select Program</option>
+                                    {% for p in program %}
+                                       {% if admission.program_id_id == p.id %}
+                                             <option value="{{ p.id }}" selected>{{ p.name }}</option>
+                                       {% else %}
+                                             {% if p.name == "Accreditation and Equivalency Programs" %}
+                                                <option value="{{ p.id }}" selected>{{ p.name }}</option>
+                                             {% else %}
+                                                <option value="{{ p.id }}">{{ p.name }}</option>
+                                             {% endif %}
+                                       {% endif %}
+                                    {% endfor %}
+                                 </select>
+            </div>
+         </div>
+
+                   <div class="col-12 col-sm-6">
+                    <div class="form-group">
+                        <label>Program Category</label>
+                    <select class="form-control" id="programcategory" name="programcategory_id" required>
+                        <option value="">Select Program Category</option>
+                        {% for p in programcategory %}
+                           {% if admission.programcategory_id_id == p.id %}
+                                 <option value="{{ p.id }}" selected>{{ p.programcategory_name }}</option>
+                           {% else %}
+                                 <option value="{{ p.id }}">{{ p.programcategory_name }}</option>
+                           {% endif %}
+                        {% endfor %}
+                     </select>
+
+                    </div>
+                 </div>
+
+                 <div class="col-12 col-sm-6">
+                    <div class="form-group">
+                        <label>Program Type</label>
+                       <select class="form-control" id="programtype" name="programtype_id" required>
+                           <option value="">Select Program Category</option>
+                           {% for p in programtype %}
+                              {% if admission.programtype_id_id == p.id %}
+                                    <option value="{{ p.id }}" selected>{{ p.programtype_name }}</option>
+                              {% else %}
+                                    <option value="{{ p.id }}">{{ p.programtype_name }}</option>
+                              {% endif %}
+                           {% endfor %}
+                        </select>
+                                                            
+                     </div>
+                    </div>
+
+                         <div class="col-12 col-sm-6">
+                    <div class="form-group">
+                        <label>Learning Center</label>
+                       <select class="form-control" id="learningcenter" name="learning_center_id" required>
+                           <option value="">Select Learning Center</option>
+                           {% for l in learningcenter %}
+                              {% if admission.learning_center_id_id == l.id %}
+                                    <option value="{{ l.id }}" selected>{{ l.lc_name }}</option>
+                              {% else %}
+                                    <option value="{{ l.id }}">{{ l.lc_name }}</option>
+                              {% endif %}
+                           {% endfor %}
+                        </select>
+                                                            
+                     </div>
+                    </div>
+<div class="col-12 col-sm-6">
+  <div class="form-group">
+    <label><h5>Status</h5></label>
+
+    <span id="status-label" class="badge badge-warning big-badge">
+      {{ admission.admission_status }}
+    </span>
+
+    <input type="hidden" name="status" id="status-input" value="{{ admission.admission_status }}">
+  </div>
+</div>
+
+
+
+               <div class="row">
+ 
+ <div class="milestone">
+
+<div class="milestone-container">
+  <div class="milestone-row">
+  <!-- Potential -->
+  <div class="milestone-step">
+    <input type="checkbox" id="potential_status" name="potential_status" value="1"
+           {% if admission.potential_status %}checked{% endif %}>
+    <span class="circle"></span>
+    <label for="potential_status">Potential</label>
+    <div class="date-field">
+      <input type="text" name="potential_date"
+             value="{{ admission.potential_date|date:'Y-m-d' }}" readonly>
+    </div>
+  </div>
+  <div class=""></div>
+
+
+  <!-- Registered to the system-->
+  <div class="milestone-step">
+    <input type="checkbox" id="registered_status" name="registered_status" value="1"
+           {% if admission.registered_status %}checked{% endif %}>
+    <span class="circle"></span>
+    <label for="registered_status">Registered</label>
+    <div class="date-field">
+      <input type="text" name="registered_date"
+             value="{{ admission.registered_date|date:'Y-m-d' }}" readonly>
+    </div>
+  </div>
+
+  <!-- Enrolled LIS-->
+  <div class="milestone-step">
+    <input type="checkbox" id="enrolledlis_status" name="enrolledlis_status" value="1"
+           {% if admission.enrolledlis_status %}checked{% endif %}>
+    <span class="circle"></span>
+    <label for="enrolledlis_status">Enrolled LIS</label>
+    <div class="date-field">
+      <input type="text" name="enrolledlis_date"
+             value="{{ admission.enrolledlis_date|date:'Y-m-d' }}" readonly>
+    </div>
+  </div>
+
+  <!-- Completed the Program -->
+  <div class="milestone-step">
+    <input type="checkbox" id="completer_status" name="completer_status" value="1"
+           {% if admission.completer_status %}checked{% endif %}>
+    <span class="circle"></span>
+    <label for="completer_status">Completer</label>
+    <div class="date-field">
+      <input type="text" name="completer_date"
+             value="{{ admission.completer_date|date:'Y-m-d' }}" readonly>
+    </div>
+  </div>
+
+  <!-- Non-Completer -->
+  <div class="milestone-step">
+    <input type="checkbox" id="noncompleter_status" name="noncompleter_status" value="1"
+           {% if admission.noncompleter_status %}checked{% endif %}>
+    <span class="circle"></span>
+    <label for="noncompleter_status">Non-Completer</label>
+    <div class="date-field">
+      <input type="text" name="noncompleter_date"
+             value="{{ admission.noncompleter_date|date:'Y-m-d' }}" readonly>
+    </div>
+  </div>
+</div>
+
+<!-- 2nd Row for remaining statuses -->
+<div class="milestone-row">
+  <!-- AE Registrants -->
+  <div class="milestone-step">
+    <input type="checkbox" id="aeregistrants_status" name="aeregistrants_status" value="1"
+           {% if admission.aeregistrants_status %}checked{% endif %}>
+    <span class="circle"></span>
+    <label for="aeregistrants_status">AE Registrants</label>
+    <div class="date-field">
+      <input type="text" name="aeregistrants_date"
+             value="{{ admission.aeregistrants_date|date:'Y-m-d' }}" readonly>
+    </div>
+  </div>
+
+  <!-- AE Test Taker Manipulated by checkbox -->
+  <div class="milestone-step">
+    <input type="checkbox" id="aetesttaker_status" name="aetesttaker_status" value="1"
+           {% if admission.aetesttaker_status %}checked{% endif %}>
+    <span class="circle"></span>
+    <label for="aetesttaker_status">AE Test Taker</label>
+    <div class="date-field">
+      <input type="text" name="aetesttaker_date"
+             value="{{ admission.aetesttaker_date|date:'Y-m-d' }}" readonly>
+    </div>
+  </div>
+
+  <!-- Passer -->
+  <div class="milestone-step">
+    <input type="checkbox" id="passer_status" name="passer_status" value="1"
+           {% if admission.passer_status %}checked{% endif %}>
+    <span class="circle"></span>
+    <label for="passer_status">Passer</label>
+    <div class="date-field">
+      <input type="text" name="passer_date"
+             value="{{ admission.passer_date|date:'Y-m-d' }}" readonly>
+    </div>
+  </div>
+
+  <!-- Non-Passer -->
+  <div class="milestone-step">
+    <input type="checkbox" id="nonpasser_status" name="nonpasser_status" value="1"
+           {% if admission.nonpasser_status %}checked{% endif %}>
+    <span class="circle"></span>
+    <label for="nonpasser_status">Non-Passer</label>
+    <div class="date-field">
+      <input type="text" name="nonpasser_date"
+             value="{{ admission.nonpasser_date|date:'Y-m-d' }}" readonly>
+    </div>
+  </div>
+</div>
+
+</div>
+
+
+</div>
+
+                </div>
+  
+                   <div class="col-12">
+                      <button type="submit" class="btn btn-primary">Update Admission</button>
+                   </div>
+                
+             </form>
+          </div>
+       </div>
+    </div>
+ </div>
+ <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+ <script>
+   $(document).ready(function() {
+      $('#program').change(function() {
+          var programId = $(this).val();
+          if (programId) {
+
+            var programcategoryUrl = "{% url 'get_programcategory' %}"
+              $.ajax({
+                  url: programcategoryUrl,
+                  type: 'GET',
+                  data: { program_id: programId },
+                  success: function(data) {
+                      $('#programcategory').html(data.options);
+                  }
+              });
+          } else {
+              $('#programcategory').html('<option value="">Select Program Category</option>');
+          }
+      });
+  });
+</script>
+
+<script>
+   $(document).ready(function() {
+      $('#programcategory').change(function() {
+          var programcategoryId = $(this).val();
+          if (programcategoryId) {
+             var programtypeUrl = "{% url 'get_programtype' %}"
+              $.ajax({
+                  url: programtypeUrl,
+                  type: 'GET',
+                  data: { programcategory_id: programcategoryId },
+                  success: function(data) {
+                      $('#programtype').html(data.options);
+                  }
+              });
+          } else {
+              $('#programtype').html('<option value="">Select Program Type</option>');
+          }
+      });
+  });
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const today = new Date().toISOString().split("T")[0]; // YYYY-MM-DD format
+
+    document.querySelectorAll(".milestone-step input[type=checkbox]").forEach(cb => {
+      cb.addEventListener("change", function () {
+        const dateInput = this.closest(".milestone-step").querySelector("input[type=text]");
+        if (this.checked) {
+          dateInput.value = today;
+        } else {
+          dateInput.value = "";
+        }
+      });
+    });
+  });
+
+  document.addEventListener("DOMContentLoaded", function () {
+  const today = new Date().toISOString().split("T")[0];
+
+  // Handle completer vs non-completer
+  const completer = document.getElementById("completer_status");
+  const nonCompleter = document.getElementById("noncompleter_status");
+
+  [completer, nonCompleter].forEach(cb => {
+    cb.addEventListener("change", function () {
+      if (this.checked) {
+        // uncheck the opposite one
+        if (this === completer) nonCompleter.checked = false;
+        if (this === nonCompleter) completer.checked = false;
+        this.closest(".milestone-step").querySelector(".date-field input").value = today;
+      } else {
+        this.closest(".milestone-step").querySelector(".date-field input").value = "";
+      }
+    });
+  });
+
+  // Handle passer vs non-passer
+  const passer = document.getElementById("passer_status");
+  const nonPasser = document.getElementById("nonpasser_status");
+
+  [passer, nonPasser].forEach(cb => {
+    cb.addEventListener("change", function () {
+      if (this.checked) {
+        if (this === passer) nonPasser.checked = false;
+        if (this === nonPasser) passer.checked = false;
+        this.closest(".milestone-step").querySelector(".date-field input").value = today;
+      } else {
+        this.closest(".milestone-step").querySelector(".date-field input").value = "";
+      }
+    });
+  });
+});
+
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const today = new Date().toISOString().split("T")[0]; // yyyy-mm-dd
+
+  function handlePair(id1, id2) {
+    const cb1 = document.getElementById(id1);
+    const cb2 = document.getElementById(id2);
+
+    [cb1, cb2].forEach(cb => {
+      cb.addEventListener("change", function () {
+        const dateInput = this.closest(".milestone-step").querySelector(".date-field input");
+
+        if (this.checked) {
+          // Uncheck the other one
+          if (this === cb1) {
+            cb2.checked = false;
+            cb2.closest(".milestone-step").querySelector(".date-field input").value = "";
+          }
+          if (this === cb2) {
+            cb1.checked = false;
+            cb1.closest(".milestone-step").querySelector(".date-field input").value = "";
+          }
+          dateInput.value = today;
+        } else {
+          dateInput.value = "";
+        }
+      });
+    });
+  }
+
+  // Normal checkboxes (not exclusive)
+  document.querySelectorAll(".milestone-step input[type=checkbox]").forEach(cb => {
+    if (["completer_status","noncompleter_status","passer_status","nonpasser_status"].includes(cb.id)) return;
+    cb.addEventListener("change", function () {
+      const dateInput = this.closest(".milestone-step").querySelector(".date-field input");
+      dateInput.value = this.checked ? today : "";
+    });
+  });
+
+  // Exclusive pairs
+  handlePair("completer_status", "noncompleter_status");
+  handlePair("passer_status", "nonpasser_status");
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const statusLabel = document.getElementById("status-label");
+  const statusInput = document.getElementById("status-input");
+
+  // map checkbox id -> status text
+  const statusMap = {
+    potential_status: "Potential",
+    registered_status: "Registered",
+    enrolledlis_status: "Enrolled in LIS",
+    completer_status: "Completer",
+    noncompleter_status: "Non-Completer",
+    aeregistrants_status: "AE Registrants",
+    aetesttaker_status: "AE Test Taker",
+    passer_status: "Passer",
+    nonpasser_status: "Non-Passer"
+  };
+
+  // listen to changes on all milestone checkboxes
+  document.querySelectorAll(".milestone-step input[type=checkbox]").forEach(cb => {
+    cb.addEventListener("change", function () {
+      if (this.checked) {
+        // update label + hidden input
+        statusLabel.textContent = statusMap[this.id];
+        statusInput.value = statusMap[this.id];
+      } else {
+        // if unchecked and no other checked milestone, reset back to blank
+        const checked = [...document.querySelectorAll(".milestone-step input[type=checkbox]:checked")];
+        if (checked.length === 0) {
+          statusLabel.textContent = "None";
+          statusInput.value = "";
+        } else {
+          // if another milestone is checked, set to the latest one
+          const last = checked[checked.length - 1];
+          statusLabel.textContent = statusMap[last.id];
+          statusInput.value = statusMap[last.id];
+        }
+      }
+    });
+  });
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".milestone-step input[type=checkbox]").forEach(cb => {
+    if (cb.checked) {
+      // Prevent unchecking (but still allow submission)
+      cb.addEventListener("click", function (e) {
+        e.preventDefault();
+      });
+    }
+  });
+});
+</script>
+
+
+
+{% endblock %}

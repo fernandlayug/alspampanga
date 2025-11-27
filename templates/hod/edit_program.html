@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row">
+    <div class="col-sm-12">
+       <div class="card">
+          <div class="card-body">
+             <form method="post" action="{% url 'update_program' %}" >
+                {% csrf_token %}
+                   <div class="col-12">
+                      <h5 class="form-title"><span>Edit Program</span></h5>
+                   </div>
+
+                   {% include 'includes/messages.html' %}
+
+     
+                 
+                   <div class="col-12 col-sm-6">
+                     <div class="form-group">
+                         <label>Program</label>
+                                          <select class="form-control" id="program" name="program_id" required>
+                                           <option>Select Program</option>
+                                           {% for p in program %}
+                                           {% if programtype.program_id_id == p.id  %}
+                                           <option value="{{p.id}}" selected>{{p.name}}</option>
+                                           {% else %}
+                                           <option value="{{p.id}}" >{{p.name}}</option>
+                                           {% endif %}
+                                           {% endfor %}
+                                          </select>
+                                       
+                     </div>
+                     
+                    
+                  </div>
+         
+                            <div class="col-12 col-sm-6">
+                             <div class="form-group">
+                                 <label>Program Category</label>
+                                          <select class="form-control" id="programcategory" name="programcategory_id" required>
+                                            <option>Select Program Category</option>
+                                            {% for pc in programcategory %}
+                                            {% if programtype.programcategory_id_id  == pc.id  %}
+                                            <option value="{{pc.id}}" selected>{{pc.programcategory_name}}</option>
+                                            {% else %}
+                                            <option value="{{pc.id}}" >{{pc.programcategory_name}}</option>
+                                            {% endif %}
+                                            {% endfor %}
+                                           </select>
+                             </div>
+                          </div>
+
+
+                  <div class="col-sm-11">
+                     <div class="form-group">
+                        <label>Program Type</label>
+                        <input type="text" class="form-control" name="program_name" value= "{{programtype.programtype_name}}"required>
+                        <input type="text" class="form-control" name="programtype_id" value= "{{programtype.id}}" hidden>
+                       
+                     </div>
+                  </div>
+
+
+                   <div class="col-12">
+                      <button type="submit" class="btn btn-primary">Update Program</button>
+                   </div>
+                
+             </form>
+          </div>
+       </div>
+    </div>
+ </div>
+ <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+ <script>
+
+   $(document).ready(function() {
+      function getCookie(name) {
+        var cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+          var cookies = document.cookie.split(';');
+          for (var i = 0; i < cookies.length; i++) {
+            var cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+              cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+              break;
+            }
+          }
+        }
+        return cookieValue;
+      }
+    
+      var csrftoken = getCookie('csrftoken');
+    
+      function csrfSafeMethod(method) {
+        return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+      }
+    
+      $.ajaxSetup({
+        beforeSend: function(xhr, settings) {
+          if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+            xhr.setRequestHeader("X-CSRFToken", csrftoken);
+          }
+        }
+      });
+    
+
+      $('#program').change(function() {
+        var programId = $(this).val();
+        if (programId) {
+          var programcategoryUrl = "{% url 'get_programcategory' %}";
+          $.ajax({
+            url: programcategoryUrl,
+            type: 'GET',
+            data: { program_id: programId },
+            success: function(data) {
+              $('#programcategory').html(data.options);
+            },
+            error: function(xhr, status, error) {
+              console.error('AJAX Error: ' + status + error);
+              $('#programcategory').html('<option value="">Error loading categories</option>');
+            }
+          });
+        } else {
+          $('#programcategory').html('<option value="">Select Program Category</option>');
+        }
+      });
+    });
+    
+</script>
+
+
+{% endblock %}

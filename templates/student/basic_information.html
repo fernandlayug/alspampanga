@@ -1,0 +1,396 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+   .error {
+       background-color: rgb(230, 142, 142);
+   }
+</style>
+
+<!-- Ensure jQuery is loaded before this script -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+// Validation Functions - Moved outside to be globally accessible
+function validateField(field, invalidValue, fieldName) {
+    if (!field.value || field.value === invalidValue) {
+        field.classList.add('error');
+        return `${fieldName} is required.`;
+    } else {
+        field.classList.remove('error');
+        return "";
+    }
+}
+
+function validateMobileField(field) {
+    const phonePattern = /^\(\d{4}\) \d{3}-\d{4}$/; // Assuming the format is (0000) 000-0000
+    if (!field.value || !phonePattern.test(field.value)) {
+        field.classList.add('error');
+        return "Valid Mobile number is required.";
+    } else {
+        field.classList.remove('error');
+        return "";
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    // Initial validation
+    var genderField = document.querySelector('select[name="gender"]');
+    var municipalityField = document.querySelector('select[name="municipality_id"]');
+    var addressField = document.querySelector('select[name="barangay_id"]');
+    var dobField = document.querySelector('input[name="dob"]');
+    //var mobileField = document.querySelector('input[name="mobile"]');
+
+    // Validate fields initially
+    validateField(genderField, "Select Gender", "Gender");
+    validateField(municipalityField, "Select Municipality", "Municipality");
+    validateField(addressField, "", "Address");
+    validateField(dobField, "", "dob");
+    //validateMobileField(mobileField);
+
+    // Listen for changes
+    genderField.addEventListener('change', function() {
+        validateField(genderField, "Select Gender", "Gender");
+    });
+    municipalityField.addEventListener('change', function() {
+        validateField(municipalityField, "Select Municipality", "Municipality");
+    });
+    addressField.addEventListener('change', function() {
+        validateField(addressField, "Select Barangay", "Address");
+    });
+    dobField.addEventListener('input', function() {
+        validateField(dobField);
+    });
+   // mobileField.addEventListener('input', function() {
+    //    validateMobileField(mobileField);
+   // });
+});
+
+$(document).ready(function() {
+    // Your existing jQuery code here
+    $('#updateForm').submit(function(e) {
+        e.preventDefault();
+
+        var errorMessages = [];
+
+        // Validate fields
+        var genderError = validateField(document.querySelector('select[name="gender"]'), "Select Gender", "Gender");
+        if (genderError) errorMessages.push(genderError);
+
+        var municipalityError = validateField(document.querySelector('select[name="municipality_id"]'), "Select Municipality", "Municipality");
+        if (municipalityError) errorMessages.push(municipalityError);
+
+        var addressError = validateField(document.querySelector('select[name="barangay_id"]'), "Select Barangay", "Address");
+        if (addressError) errorMessages.push(addressError);
+
+        var dobError = validateField(document.querySelector('input[name="dob"]'));
+        if (dobError) errorMessages.push(dobError);
+
+       // var mobileError = validateMobileField(document.querySelector('input[name="mobile"]'));
+       // if (mobileError) errorMessages.push(mobileError);
+
+        // Prevent form submission if there are errors
+        if (errorMessages.length > 0) {
+            alert("Please correct the following errors:\n\n" + errorMessages.join("\n"));
+            return;
+        }
+
+        $.ajax({
+            type: 'POST',
+            url: $(this).attr('action'),
+            data: new FormData(this),
+            contentType: false,
+            cache: false,
+            processData: false,
+            success: function(response) {
+                console.log("AJAX Success: ", response);
+                $('#successModal').modal('show');
+            },
+            error: function(error) {
+                console.log("AJAX Error: ", error);
+                alert("An error occurred. Please try again."); // Show an alert or handle error message
+            }
+        });
+    });
+});
+</script>
+
+
+
+<div class="row">
+    <div class="col-sm-12">
+       <div class="card">
+          <div class="card-body">
+             <form id="updateForm" method="post" action="{% url 'update_information' %}" enctype="multipart/form-data">
+                {% csrf_token %}
+                   <div class="col-12">
+                      <h5 class="form-title"><span>Update Basic Information</span></h5>
+                   </div>
+
+                   <!-- {% include 'includes/messages.html' %} -->
+
+                   <div class="row">
+                    <div class="col-sm-11">
+                      <div class="form-group">
+                         <label>Profile Picture</label>
+                         <input type="file" class="form-control" name="profile_pic">
+                         <input type="text" class="form-control" name="student_id" value="{{user.id}}" hidden>
+                      </div>
+                   </div>
+                   <div class="col-12 col-sm-6">
+                    <div class="form-group">
+                    <label>Firstname</label>
+                    <input type="text" class="form-control" name="first_name" style="text-transform: uppercase;" value="{{user.first_name}}" readonly="true ">
+                    </div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                    <div class="form-group">
+                    <label>Lastname</label>
+                    <input type="text" class="form-control" name="last_name" style="text-transform: uppercase;" value="{{user.last_name}}" readonly="true">
+                    </div>
+                    </div>
+
+                    <div class="col-12 col-sm-4">
+                      <div class="form-group">
+                      <label>Gender</label>
+  
+                      <select class="form-control" name="gender" value="{{student.gender}}"required>
+                         <option>{{ student.gender }}</option>
+                          
+                       <option value="Female">Female</option>
+                       <option value="Male">Male</option>
+                    </select>
+  
+                      </div>
+                      </div>
+ 
+                      <div class="col-12 col-sm-4">
+                        <div class="form-group">
+                            <label>Date of Birth</label>
+                            <input required type="date" class="form-control" id="dob" name="dob" value="{{ student.dob|date:'Y-m-d' }}"  />
+                        </div>
+                    </div>
+
+                      <div class="col-12 col-sm-4">
+                         <div class="form-group">
+                             <label>Mobile</label>
+                             <input required type="tel" class="form-control" id="member_phone" name="mobile" value="{{user.username}}" placeholder="(0000) 000-0000" maxlength="15" autocomplete="off" onkeyup="maskPhoneNo();" />
+                         </div>
+                     </div>
+
+
+                     <div class="col-12">
+                      <h5 class="form-title"><span>Address</span></h5>
+                      </div>
+       
+                   <div class="col-12 col-sm-6">
+                    <div class="form-group">
+                        <label>Region</label>
+                                         <select class="form-control" id="region" name="region_id"  required disabled>
+                                          {% for i in region %}
+                                          <option value="{{i.id}}"{% if i.id == 5 %}selected{% endif %}>{{i.region_name}}</option>
+                                          {% endfor %}
+                                         </select>
+                    </div>
+                    </div>
+                    
+                    <div class="col-12 col-sm-6">
+                       <div class="form-group">
+                           <label>Province</label>
+                                            <select class="form-control" id="province" name="province_id"  required disabled>
+                                               <option value="">Select Province</option>
+                                            </select>
+                       </div>
+                       </div>
+       
+                 <div class="col-12 col-sm-6">
+                 <div class="form-group">
+                     <label>Municipality</label>
+                                      <select class="form-control" id="municipality" name="municipality_id" required>
+                                         <option value=""></option>
+
+                                      </select>
+                 </div>
+                 </div>
+       
+                 <div class="col-12 col-sm-6">
+                    <div class="form-group">
+                        <label>Barangay</label>
+                                         <select class="form-control" id="barangay" name="barangay_id" required>
+                                          <option>Select Barangay</option>
+                                         </select>
+                    </div>
+                    </div>
+
+                   <div class="col-12">
+                      <button type="submit" class="btn btn-primary">Update Information</button>
+                   </div>
+                
+             </form>
+          </div>
+       </div>
+    </div>
+ </div>
+
+
+ <!-- Success Modal -->
+<div class="modal fade" id="successModal" tabindex="-1" role="dialog" aria-labelledby="successModalLabel" aria-hidden="true">
+   <div class="modal-dialog modal-dialog-centered" role="document">
+     <div class="modal-content">
+       <div class="modal-header">
+         <h5 class="modal-title" id="successModalLabel">Update Successful</h5>
+         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+           <span aria-hidden="true">&times;</span>
+         </button>
+       </div>
+       <div class="modal-body">
+         Your information has been updated successfully. Do you want to proceed in Admission?
+       </div>
+       <div class="modal-footer">
+         <button type="button" class="btn btn-primary" data-dismiss="modal" onclick="redirectToAdmission()">Yes</button>
+         <button type="button" class="btn btn-secondary" data-dismiss="modal" onclick="redirectToHomePage()">No</button>
+       </div>
+     </div>
+   </div>
+ </div>
+
+ <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+ <script>
+   function redirectToHomePage() {
+     window.location.href = "{% url 'student_home' %}";
+   }
+ </script>
+
+ <script>
+   function redirectToAdmission() {
+     window.location.href = "{% url 'add_admission' %}";
+   }
+ </script>
+
+ <script>
+   function maskPhoneNo() {
+      let el = document.getElementById("member_phone");
+      let pnum = el.value.replace(/\D*/g,"");
+      if (pnum.length >= 4) { pnum = "("+pnum.slice(0,4)+") "+pnum.slice(4); }
+      if (pnum.length >= 10) { pnum = pnum.slice(0,10)+"-"+pnum.slice(10); } 
+      el.value = pnum;
+    }
+</script>
+
+<script>
+  $(document).ready(function() {
+    function getCookie(name) {
+      var cookieValue = null;
+      if (document.cookie && document.cookie !== '') {
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+          var cookie = cookies[i].trim();
+          if (cookie.substring(0, name.length + 1) === (name + '=')) {
+            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+            break;
+          }
+        }
+      }
+      return cookieValue;
+    }
+
+    var csrftoken = getCookie('csrftoken');
+
+    function csrfSafeMethod(method) {
+      return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+    }
+
+    $.ajaxSetup({
+      beforeSend: function(xhr, settings) {
+        if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+          xhr.setRequestHeader("X-CSRFToken", csrftoken);
+        }
+      }
+    });
+
+    
+    function loadOptions(url, data, target, defaultValue, callback) {
+      $.ajax({
+        url: url,
+        type: 'GET',
+        data: data,
+        success: function(response) {
+          $(target).html(response.options);
+          if (defaultValue) {
+            $(target).val(defaultValue);
+          }
+          if (callback) {
+            callback($(target).val());
+          }
+        }
+      });
+    }
+
+    function loadProvinces(regionId) {
+      if (regionId) {
+        var provinceUrl = "{% url 'get_province' %}";
+        loadOptions(provinceUrl, { region_id: regionId }, '#province', '14', loadMunicipalities);
+      } else {
+        $('#province').html('<option value="">Select Province</option>');
+      }
+    }
+
+    function loadMunicipalities(provinceId) {
+     if (provinceId) {
+       var municipalityUrl = "{% url 'get_municipality' %}";
+       loadOptions(municipalityUrl, { province_id: provinceId }, '#municipality', '{{ selected_municipality_id }}', loadBarangays);
+     } else {
+       $('#municipality').html('<option value="">Select Municipality</option>');
+     }
+   }
+
+   function loadBarangays(municipalityId) {
+      if (municipalityId) {
+        var barangayUrl = "{% url 'get_barangay' %}";
+        loadOptions(barangayUrl, { municipality_id: municipalityId }, '#barangay', '{{ selected_barangay_id }}');
+      } else {
+        $('#barangay').html('<option value="">Select Barangay</option>');
+      }
+    }
+
+    var initialRegionId = $('#region').val();
+    loadProvinces(initialRegionId);
+
+    $('#region').change(function() {
+      loadProvinces($(this).val());
+    });
+
+    $('#province').change(function() {
+      loadMunicipalities($(this).val());
+    });
+
+    $('#municipality').change(function() {
+      loadBarangays($(this).val());
+    });
+  });
+</script>
+<script>
+ document.getElementById('updateForm').addEventListener('submit', function() {
+     document.getElementById('region').disabled = false;
+     document.getElementById('province').disabled = false;
+ });
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+      const municipalitySelect = document.getElementById('municipality');
+
+      function applyErrorStyle() {
+          if (municipalitySelect.value === '' && municipalitySelect.options[municipalitySelect.selectedIndex].text === 'Select Municipality') {
+              municipalitySelect.classList.add('error');
+          } else if (municipalitySelect.options[municipalitySelect.selectedIndex].text === '') {
+              municipalitySelect.classList.remove('error');
+          }
+      }
+
+      // Apply style on form load
+      applyErrorStyle();
+
+      // Also apply style on change
+      municipalitySelect.addEventListener('change', applyErrorStyle);
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row">
+  <div class="col-sm-12">
+    <div class="card">
+      <div class="card-body">
+        <form method="post" action="{% url 'add_livelihood_program' %}">
+          {% csrf_token %}
+          <div class="row">
+            <div class="col-12">
+              <h5 class="form-title">
+                <span>Add Livelihood Program</span>
+              </h5>
+            </div>
+
+            {% include 'includes/messages.html' %}
+
+            <!-- Category Dropdown -->
+            <div class="col-12 col-sm-6">
+              <div class="form-group">
+                <label>Livelihood Category</label>
+                <select class="form-control" name="category_id" required>
+                  <option value="">Select Category</option>
+                  {% for c in categories %}
+                    <option value="{{ c.id }}">{{ c.livelihoodcategory_name }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+            </div>
+
+            <!-- Program Name -->
+            <div class="col-12 col-sm-6">
+              <div class="form-group">
+                <label>Program Name</label>
+                <input type="text" class="form-control" name="program_name" required>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <button type="submit" class="btn btn-primary">Add Livelihood Program</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Existing Programs Table (optional but useful) -->
+<div class="row mt-4">
+  <div class="col-sm-12">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="form-title">
+          <span>Existing Livelihood Programs</span>
+        </h5>
+
+        <div class="table-responsive">
+          <table class="table table-striped mb-0">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Category</th>
+                <th>Program Name</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% if livelihood_programs %}
+                {% for lp in livelihood_programs %}
+                  <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ lp.category.livelihoodcategory_name }}</td>
+                    <td>{{ lp.program_name }}</td>
+                    <td>
+                      <a href="{% url 'edit_livelihood_program' lp.id %}" class="btn btn-sm btn-warning">
+                        Edit
+                      </a>
+                    </td>
+                  </tr>
+                {% endfor %}
+              {% else %}
+                <tr>
+                  <td colspan="4" class="text-center">No livelihood programs added yet.</td>
+                </tr>
+              {% endif %}
+            </tbody>
+          </table>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

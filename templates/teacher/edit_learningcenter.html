@@ -1,0 +1,375 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+<style>
+  .disabled {
+    opacity: 0.65; /* Reduce opacity to visually indicate disabled state */
+    cursor: not-allowed; /* Change cursor to indicate not clickable */
+    pointer-events: none; /* Disable pointer events */
+  }
+
+  .error {
+     background-color: rgb(247, 204, 204);
+ }
+ 
+</style>
+<div class="row">
+    <div class="col-sm-12">
+       <div class="card">
+          <div class="card-body">
+             <form method="post" id="myForm"  action="{% url 'update_learningcenter_teacher' %}" enctype="multipart/form-data" onsubmit="return validateForm()">
+                {% csrf_token %}
+                   <div class="col-12">
+                      <h5 class="form-title"><span>Edit Learning Center</span></h5>
+                   </div>
+
+                   {% include 'includes/messages.html' %}
+                   <div class="row">
+                           
+                     <div class="col-12 col-sm-6">
+                     <div class="form-group">
+                        <label>Learning Center No</label>
+                        <input type="text" class="form-control" name="clc_no" value={{learningcenter.clc_no}} pattern="[0-9]*" inputmode="numeric" required>
+                        <input type="text" class="form-control" name="learningcenter_id" value="{{ learningcenter.id }}" hidden>
+                     </div>
+                  </div>
+
+                  <div class="col-12 col-sm-6">
+                     <div class="form-group">
+                        <label>Learning Center Type</label>
+                                           <select class="form-control" name="clc_type" value="{{learningcenter.clc_type}}" required>
+                                           <option>{{learningcenter.clc_type}}</option>
+                                           <option value="Type 1">Type 1</option>
+                                           <option value="Type 2">Type 2</option>
+                                           <option value="Type 3">Type 3</option>
+                                           </select>
+                     </div>
+                  </div>
+
+   
+                   <div class="col-12">
+                      <div class="form-group">
+                         <label>Learning Center Name</label>
+                         <input type="text" class="form-control" name="lc_name" value="{{learningcenter.lc_name}}" required>
+                      </div>
+                   </div>
+
+                   <div class="col-12">
+                     <h5 class="form-title"><span>Address</span></h5>
+                     </div>
+           
+                     <div class="col-12 col-sm-6">
+                        <div class="form-group">
+                            <label>Region</label>
+                                             <select class="form-control" id="region" name="region_id"  required disabled>
+                                              {% for i in region %}
+                                              <option value="{{i.id}}"{% if i.id == 5 %}selected{% endif %}>{{i.region_name}}</option>
+                                              {% endfor %}
+                                             </select>
+                        </div>
+                        </div>
+                        
+                        <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                               <label>Province</label>
+                                                <select class="form-control" id="province" name="province_id"  required disabled>
+                                                   <option value="">Select Province</option>
+                                                </select>
+                           </div>
+                           </div>
+           
+                     <div class="col-12 col-sm-6">
+                     <div class="form-group">
+                         <label>Municipality</label>
+                                          <select class="form-control" id="municipality" name="municipality_id" required>
+                                             <option value="">Select Municipality</option>
+                                          </select>
+                     </div>
+                     </div>
+           
+                     <div class="col-12 col-sm-6">
+                        <div class="form-group">
+                            <label>Barangay</label>
+                                             <select class="form-control" id="barangay" name="barangay_id" required>
+                                              <option value="">Select Barangay</option>
+                                             </select>
+                        </div>
+                        </div>
+                   
+                <div class="col-12 col-sm-6">
+                    <div class="form-group">
+                        <label>District</label>
+                                          <select class="form-control" id="district" name="district_id" required>
+                                             <option value="">Select District</option>
+                                             {% for d in district %}
+                                             {% if learningcenter.district_id_id == d.id %}
+                                               <option value="{{ d.id }}" selected>{{ d.districtname }}</option>
+                                             {% else %}
+                                               <option value="{{ d.id }}">{{ d.districtname }}</option>
+                                             {% endif %}
+                                            {% endfor %}
+                                         </select>
+                    </div>
+                 </div>
+                 <input type="hidden" id="sector_id" name="sector_id" value="{% for i in district %}{{i.sector_id.id}}{% endfor %}">
+
+                 <div class="col-12 col-sm-6">
+                  <div class="form-group">
+                      <label>Category</label>
+                       <select class="form-control" name="lc_location" required>
+                          <option value="School Based" {% if learningcenter.lc_location == "School Based" %}selected{% endif %}>
+                              School Based
+                          </option>
+                          <option value="Community Based" {% if learningcenter.lc_location == "Community Based" %}selected{% endif %}>
+                              Community Based
+                          </option>
+                      </select>
+                  </div>
+               </div>
+
+                <div class="col-12 col-sm-6">
+                  <div class="form-group">
+                      <label>Status</label>
+                       <select class="form-control" name="status" required>
+                          <option value="Active" {% if learningcenter.status == "Active" %}selected{% endif %}>
+                              Active
+                          </option>
+                          <option value="Inactive" {% if learningcenter.status == "Inactive" %}selected{% endif %}>
+                              Inactive
+                          </option>
+                      </select>
+                  </div>
+               </div>
+
+
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-primary">Update Learning Center</button>
+                   </div>
+                
+             </form>
+          </div>
+       </div>
+    </div>
+ </div>
+</div>
+ <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+ <script>
+   function maskPhoneNo() {
+      let el = document.getElementById("member_phone");
+      let pnum = el.value.replace(/\D*/g,"");
+      if (pnum.length >= 4) { pnum = "("+pnum.slice(0,4)+") "+pnum.slice(4); }
+      if (pnum.length >= 10) { pnum = pnum.slice(0,10)+"-"+pnum.slice(10); } 
+      el.value = pnum;
+    }
+
+    function validateForm() {
+        let requiredFields = document.querySelectorAll('input[required], select[required]');
+        for (let field of requiredFields) {
+            if (!field.value) {
+                alert('Please fill out all required fields.');
+                field.focus();
+                return false;
+            }
+        }
+        return true;
+    }
+</script>
+<script>
+   $(document).ready(function() {
+     function getCookie(name) {
+       var cookieValue = null;
+       if (document.cookie && document.cookie !== '') {
+         var cookies = document.cookie.split(';');
+         for (var i = 0; i < cookies.length; i++) {
+           var cookie = cookies[i].trim();
+           if (cookie.substring(0, name.length + 1) === (name + '=')) {
+             cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+             break;
+           }
+         }
+       }
+       return cookieValue;
+     }
+ 
+     var csrftoken = getCookie('csrftoken');
+ 
+     function csrfSafeMethod(method) {
+       return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+     }
+ 
+     $.ajaxSetup({
+       beforeSend: function(xhr, settings) {
+         if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+           xhr.setRequestHeader("X-CSRFToken", csrftoken);
+         }
+       }
+     });
+ 
+     function loadOptions(url, data, target, defaultValue, callback) {
+       $.ajax({
+         url: url,
+         type: 'GET',
+         data: data,
+         success: function(response) {
+           $(target).html(response.options);
+           if (defaultValue) {
+             $(target).val(defaultValue);
+           }
+           if (callback) {
+             callback($(target).val());
+           }
+         }
+       });
+     }
+ 
+     function loadProvinces(regionId) {
+       if (regionId) {
+         var provinceUrl = "{% url 'get_province' %}";
+         loadOptions(provinceUrl, { region_id: regionId }, '#province', '14', loadMunicipalities);
+       } else {
+         $('#province').html('<option value="">Select Province</option>');
+       }
+     }
+ 
+     function loadMunicipalities(provinceId) {
+      if (provinceId) {
+        var municipalityUrl = "{% url 'get_municipality' %}";
+        loadOptions(municipalityUrl, { province_id: provinceId }, '#municipality', '{{ selected_municipality_id }}', loadBarangays);
+      } else {
+        $('#municipality').html('<option value="">Select Municipality</option>');
+      }
+    }
+ 
+     function loadBarangays(municipalityId) {
+       if (municipalityId) {
+         var barangayUrl = "{% url 'get_barangay' %}";
+         loadOptions(barangayUrl, { municipality_id: municipalityId }, '#barangay', '{{ selected_barangay_id }}');
+       } else {
+         $('#barangay').html('<option value="">Select Barangay</option>');
+       }
+     }
+
+     function loadDistrict(municipalityId) {
+      console.log("Loading districts for municipality:", municipalityId);
+       if (municipalityId) {
+         var districtUrl = "{% url 'get_districts' %}";
+         loadOptions(districtUrl, { municipality_id: municipalityId }, '#district', '{{ selected_district_id }}');
+       } else {
+         $('#district').html('<option value="">Select District</option>');
+       }
+     }
+
+     
+     var initialRegionId = $('#region').val();
+     loadProvinces(initialRegionId);
+ 
+     $('#region').change(function() {
+       loadProvinces($(this).val());
+     });
+ 
+     $('#province').change(function() {
+       loadMunicipalities($(this).val());
+     });
+ 
+     $('#municipality').change(function() {
+       loadBarangays($(this).val());
+       loadDistrict($(this).val());
+     });
+   });
+ </script>
+  <script>
+    document.getElementById('myForm').addEventListener('submit', function() {
+        document.getElementById('region').disabled = false;
+        document.getElementById('province').disabled = false;
+    });
+
+    
+  </script>
+   <script>
+    $(document).ready(function() {
+          $('#district').change(function() {
+              var districtId = $(this).val();
+              if (districtId) {
+                  // Ajax request to get sector_id
+                  var sectorUrl = "{% url 'get_sector' %}";  // Replace with your actual URL
+                  $.ajax({
+                      url: sectorUrl,
+                      type: 'GET',
+                      data: { district_id: districtId },
+                      success: function(data) {
+                          $('#sector_id').val(data.sector_id);  // Update the hidden input with sector_id
+                      },
+                      error: function(xhr, textStatus, errorThrown) {
+                          console.log('Error:', errorThrown);
+                      }
+                  });
+              } else {
+                  $('#sector_id').val('');  // Clear sector_id if no district selected
+              }
+          });
+      });
+    </script>
+   
+ 
+ <script>
+  // Validation Functions - Moved outside to be globally accessible
+function validateField(field, invalidValue, fieldName) {
+  if (!field.value || field.value === invalidValue) {
+      field.classList.add('error');
+      return `${fieldName} is required.`;
+  } else {
+      field.classList.remove('error');
+      return "";
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function(){
+//initial
+var clc_noField = document.querySelector('input[name="clc_no"]');
+var clc_typeField = document.querySelector('select[name="clc_type"]');
+var lc_nameField = document.querySelector('input[name="lc_name"]');
+var municipality_nameField = document.querySelector('select[name="municipality_id"]');
+var barangay_nameField = document.querySelector('select[name="barangay_id"]');
+var district_nameField = document.querySelector('select[name="district_id"]');
+var lc_locationField = document.querySelector('input[name="lc_location"]');
+
+
+
+//validatefieds
+validateField(clc_noField,"","CLCNo");
+validateField(clc_typeField,"Select Learning Center Type","CLCType");
+validateField(lc_nameField,"","Learning Center");
+validateField(municipality_nameField,"Select Municipality","Municipality");
+validateField(barangay_nameField,"Select Barangay","Barangay");
+validateField(district_nameField,"Select District","District");
+validateField(lc_locationField,"","Location");
+
+
+ //Listener
+ clc_noField.addEventListener('input', function(){
+  validateField(clc_noField, "", "CLCNo");
+});
+clc_typeField.addEventListener('change', function(){
+  validateField(clc_typeField, "Select Learning Center Type", "CLCType");
+});
+lc_nameField.addEventListener('input', function(){
+  validateField(lc_nameField, "", "Learning Center");
+});
+municipality_nameField.addEventListener('change', function(){
+  validateField(municipality_nameField, "Select Municipality", "Municipality");
+});
+barangay_nameField.addEventListener('change', function(){
+  validateField(barangay_nameField, "Select Barangay","Barangay");
+});
+district_nameField.addEventListener('change', function(){
+  validateField(district_nameField, "Select District","District");
+});
+lc_locationField.addEventListener('input', function(){
+  validateField(lc_locationField, "", "Location");
+});
+
+
+});
+</script>
+
+{% endblock %}

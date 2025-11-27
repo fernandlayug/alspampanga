@@ -1,0 +1,247 @@
+{% load static %}
+<style>
+.notification-indicator {
+    display: inline-block;
+    align-items: center;
+    gap: 5px;
+}
+
+.transfer-in-count, .transfer-out-count {
+    display: inline-block;
+    min-width: 20px;
+    padding: 2px 6px;
+    background-color: red;
+    color: white;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1;
+}
+
+.transfer-in-count {
+    background-color: #ff6b6b; /* Red for Transfer IN */
+}
+
+.transfer-out-count {
+    background-color: #1e90ff; /* Blue for Transfer OUT */
+}
+
+</style>
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-inner slimscroll">
+       <div id="sidebar-menu" class="sidebar-menu">
+          <ul>
+             <li class="menu-title">
+                <span>Main Menu</span>
+             </li>
+
+
+             {% if user.user_type == '1' %}
+             
+             
+             <li>
+               <a href="{% url 'hod_home' %}"><i class="fas fa-holly-berry"></i> <span>Dashboard</span></a>
+            </li>
+
+             <li class="submenu">
+               <a href="#"><i class="fas fa-user-graduate"></i> <span> Students</span> <span class="menu-arrow"></span></a>
+               <ul>
+                  <!-- <li><a href="{% url 'add_student' %}">Add Student</a></li>
+                  <li><a href="{% url 'view_student' %}">View Student</a></li> -->
+                  
+                  {% if school_year %}
+                  {% for i in school_year %}
+                     <li style="padding-left: 50px;">
+                           <a href="{% url 'view_studentadmission_admin' %}?sy_id={{i.id}}">
+                              {{i.sy_start.year}} - {{i.sy_end.year}}
+                           </a>
+                     </li>
+                  {% endfor %}
+               {% else %}
+                  <p>No school years available.</p>
+               {% endif %}
+
+                  
+                 
+               </ul>
+            </li>
+
+             <li class="submenu">
+               <a href="#"><i class="fas fa-chalkboard-teacher"></i> <span> Teachers</span> <span class="menu-arrow"></span></a>
+               <ul>
+                  
+                  <li><a href="{% url 'add_teacher' %}">Teacher Add</a></li>
+                  <li><a href="{% url 'view_teacher' %}">Teacher View</a></li>
+                  <li><a href="{% url 'teacher_student_summary' %}">Teacher Student Summary</a></li>
+                  
+               </ul>
+            </li>
+
+            <li class="submenu">
+               <a href="#"><i class="fa-regular fa-calendar-days"></i> <span> School Year</span> <span class="menu-arrow"></span></a>
+               <ul>
+                  <li><a href="{% url 'add_schoolyear' %}">Add School Year</a></li>
+                  <li><a href="{% url 'view_schoolyear' %}">View School Year</a></li>
+               </ul>
+            </li>
+
+            <li class="submenu">
+               <a href="#"><i class="fa-solid fa-school"></i> <span> District</span> <span class="menu-arrow"></span></a>
+               <ul>
+                  <li><a href="{% url 'add_district' %}">Add District</a></li>
+                  <li><a href="{% url 'view_district' %}">View District</a></li>
+               </ul>
+            </li>
+
+            <li class="submenu">
+               <a href="#"><i class="fa-solid fa-school"></i> <span> Learning Center</span> <span class="menu-arrow"></span></a>
+               <ul>
+                  <li><a href="{% url 'add_learningcenter' %}">Add Learning Center</a></li>
+                  <li><a href="{% url 'view_learningcenter' %}">View Learning Center</a></li>
+               </ul>
+            </li>
+
+            <li class="submenu">
+              <a href="#"><i class="fas fa-book-reader"></i> <span> LAE Program</span> <span class="menu-arrow"></span></a>
+              <ul>
+                 
+                 <li><a href="{% url 'add_program' %}">Add Program</a></li>
+                 <li><a href="{% url 'view_program' %}">Program List</a></li>
+                 
+              </ul>
+           </li>
+           <li class="submenu">
+            <a href="#"><i class="fas fa-book-reader"></i> <span>Skills & Livelihood Program</span> <span class="menu-arrow"></span></a>
+            <ul>
+               <li><a href="{% url 'add_livelihood_program' %}">Add Livelihood Program</a></li>
+               <li><a href="{% url 'view_alllivelihoodprogram' %}">Program List</a></li>
+               
+            </ul>
+         </li>
+
+             {% elif user.user_type == '2' %}
+            
+             <li>
+               <a href="{% url 'teacher_home' %}"><i class="fas fa-holly-berry"></i> <span>Dashboard</span></a>
+            </li>
+
+            <!-- <li class="submenu">
+               <a href=""><i class="fas fa-chalkboard-teacher"></i><span> School Year</span> <span class="menu-arrow"></span></a>
+               <ul>
+                  {% for i in school_year %} 
+                  <li><a href="{% url 'view_studentadmission' %}?sy_id={{i.id}}">{{i.sy_start.year}} - {{i.sy_end.year}}</a></li>
+                  {% endfor %}
+               </ul> 
+            </li>   -->
+            <li>
+               <a href="{% url 'teacher_home' %}"><i class="fas fa-holly-berry"></i> <span>School Year</span></a>
+            </li>
+                  {% for i in school_year %} 
+                  <li style="padding-left: 50px;"><a href="{% url 'view_studentadmission' %}?sy_id={{i.id}}">{{i.sy_start.year}} - {{i.sy_end.year}}</a></li>
+                  {% endfor %}
+           
+            <li class="submenu">
+               <a href="#"><i class="fas fa-user-graduate"></i> <span> Students</span> <span class="menu-arrow"></span></a>
+               <ul>
+                  <li><a href="{% url 'teacher_add_student' %}">Add Student</a></li>
+                  <li><a href="{% url 'view_allstudentadmission' %}">View Student</a></li>
+               </ul>
+            </li>
+
+            <li class="submenu">
+               <a href="#"><i class="fas fa-user-graduate"></i> 
+                  <span>Transfer</span> 
+                  {% if has_transferin or has_transferout %}
+                  <span class="notification-indicator">
+                     {% if has_transferin %}
+                         <span class="transfer-in-count">{{ has_transferin }}</span>
+                     {% endif %}
+                     {% if has_transferout %}
+                         <span class="transfer-out-count">{{ has_transferout }}</span>
+                     {% endif %}
+                 </span>
+             {% endif %}
+             <span class="menu-arrow"></span>
+               </a>
+               <ul>
+                  <li>
+                     <a href="{% url 'view_transferin' %}">
+                        Transfer IN
+                        {% if has_transferin %}
+                           <span class="transfer-in-count">{{ has_transferin }}</span>
+                        {% endif %}
+                     </a>
+                  </li>
+   
+                  <li>
+                     <a href="{% url 'view_transferout' %}">
+                        Transfer OUT
+                        {% if has_transferout %}
+                        <span class="notification-indicator">
+                            <span class="transfer-out-count">{{ has_transferout }}</span>
+                        </span>
+                        {% endif %}
+                     </a>
+                  </li>
+          
+               </ul>
+            </li>
+
+            <li class="submenu">
+               <a href="#"><i class="fas fa-user-graduate"></i> <span> Learning Center</span> <span class="menu-arrow"></span></a>
+               <ul>
+                  <li><a href="{% url 'add_learningcenter_teacher' %}">Add Learning Center</a></li>
+                  <li><a href="{% url 'view_learningcenter_teacher' %}">View Learning Center</a></li>
+               </ul>
+            </li>
+
+            <li class="submenu">
+               <a href="#"><i class="fas fa-user-graduate"></i> <span> Skills & Livelihood Program</span> <span class="menu-arrow"></span></a>
+               <ul>
+                  <li><a href="{% url 'add_livelihoodprogram' %}">Add Progam</a></li>
+                  <li><a href="{% url 'view_livelihoodprogram' %}">View List</a></li>
+               </ul>
+            </li>
+
+            <!-- <li>
+               <a href="#"><i class="fa-solid fa-comments"></i> <span>Teacher Feedback</span></a>
+            </li> -->
+
+             {% elif user.user_type == '3' %}
+
+             
+             <li>
+               <a href="{% url 'student_home' %}"><i class="fas fa-holly-berry"></i> <span>Dashboard</span></a>
+            </li>
+
+             <li class="submenu">
+               <a href="#"><i class="fas fa-user-graduate"></i> <span> Admission</span> <span class="menu-arrow"></span></a>
+               <ul>
+                  <li><a href="{% url 'view_admission' %}">View Admission</a></li>
+                 
+               </ul>
+            </li>
+
+            <!-- <li>
+               <a href="#"><i class="fa-solid fa-comments"></i> <span>Student Feedback</span></a>
+            </li> -->
+             
+             <!-- <p class="text-muted mb-0">Student</p> -->
+             {% endif %}
+
+
+   
+
+
+             
+         
+       
+            <li>
+               <a href="{% url 'logout' %}"><i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Logout</span></a>
+            </li>
+
+           
+          </ul>
+       </div>
+    </div>
+ </div>

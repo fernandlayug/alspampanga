@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row">
+    <div class="col-sm-12">
+       <div class="card">
+          <div class="card-body">
+             <form method="post" action="{% url 'save_cancel_transfer' %}" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <input type="hidden" name="sy_id" value="{{ sy_id }}">
+                <input type="hidden" name="c_learning_center" value="{{admission.learning_center_id_id}}">
+
+
+                <input type="hidden" name="prev_learning_center" value="{{admission.prev_learning_center_id_id}}">
+                <input type="hidden" name="prev_learning_center_name" value="{{admission.prev_learning_center_id.lc_name}}" >
+                <input type="hidden" name="prev_current_district" value="{{admission.prev_learning_center_id.district_id.districtname}}"/>
+                <input type="hidden" name="prev_current_teacher" value="{{admission.prev_learning_center_id.faculty_id.first_name|upper}} {{admission.learning_center_id.faculty_id.last_name|upper}}"/>
+
+                   <div class="col-12">
+                      <h5 class="form-title"><span>Transfer Student</span></h5>
+                   </div>
+
+                   {% include 'includes/messages.html' %}
+
+                   <div class="col-12 col-sm-6">
+                      <div class="form-group">
+                         <!-- <label>Profile Picture</label>
+                         <input type="file" class="form-control" name="profile_pic"> -->
+                         <input type="hidden" name="admission_id" value ="{{admission.id}}">
+                         
+                      </div>
+                   </div>
+                   <div class="row">
+                   <div class="col-12 col-sm-6">
+                      <div class="form-group">
+                         <label>Firstname</label>
+                         <input type="text" readonly="True" class="form-control" name="first_name" value="{{admission.student_id.first_name|upper}}">
+                      </div>
+                   </div>
+
+                   <div class="col-12 col-sm-6">
+                    <div class="form-group">
+                       <label>Lastname</label>
+                       <input type="text" readonly="True" class="form-control" name="last_name" value="{{admission.student_id.last_name|upper}}">
+                    </div>
+                 </div>
+
+                 <div class="col-12 col-sm-6">
+                    <div class="form-group">
+                       <label>Gender</label>
+                       <input type="text" readonly="True" class="form-control" name="gender" value="{{admission.student_id.student.gender}}">
+                    </div>
+                 </div>
+
+                 <div class="col-12 col-sm-6">
+                  <div class="form-group">
+                     <label>Mobile No</label>
+                     <input type="text" readonly="True" class="form-control" name="mobile_no" value="{{admission.student_id.student.mobile_no}}">
+                  </div>
+               </div>
+
+               <h5 class="form-title"><span>Cancel Transfer</span></h5>
+
+
+               <div class="col-12 col-sm-12">
+                <div class="form-group">
+                    <label>Comment</label>
+                    <textarea class="form-control" name="transfer_comment" placeholder="Enter Comment here..."></textarea>
+                                 
+                </div>
+                  <!-- Container to display learning center details -->
+          
+                   <div class="col-12">
+                      <button type="submit" class="btn btn-primary">Cancel Transfer</button>
+                   </div>
+                
+             </form>
+          </div>
+       </div>
+    </div>
+ </div>
+ <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+   $(document).ready(function() {
+     function getCookie(name) {
+       var cookieValue = null;
+       if (document.cookie && document.cookie !== '') {
+         var cookies = document.cookie.split(';');
+         for (var i = 0; i < cookies.length; i++) {
+           var cookie = cookies[i].trim();
+           if (cookie.substring(0, name.length + 1) === (name + '=')) {
+             cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+             break;
+           }
+         }
+       }
+       return cookieValue;
+     }
+ 
+     var csrftoken = getCookie('csrftoken');
+ 
+     function csrfSafeMethod(method) {
+       return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+     }
+ 
+     $.ajaxSetup({
+       beforeSend: function(xhr, settings) {
+         if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+           xhr.setRequestHeader("X-CSRFToken", csrftoken);
+         }
+       }
+     });
+  
+   });
+ </script>
+
+{% endblock %}

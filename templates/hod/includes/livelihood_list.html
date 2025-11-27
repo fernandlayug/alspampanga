@@ -1,0 +1,33 @@
+{% load static %}
+{% for i in livelihood %}
+<tr>
+  <td>{{ i.livelihoodcategory_id.livelihoodcategory_name }}</td>
+  <td>{{ i.livelihoodprogram_id.program_name }}</td>  {# 👈 fixed #}
+  <td>{{ i.district_id.districtname }}</td>
+  <td>{{ i.sponsor }}</td>
+  <td>{{ i.program_start }}</td>
+  <td>{{ i.program_end }}</td>
+  <td>{{ i.participant_male }}</td>
+  <td>{{ i.participant_female }}</td>
+  <td>{{ i.total_participants }}</td>
+  <td>
+    {% if i.storage_link %}
+      <a href="{{ i.storage_link }}" target="_blank">View Document</a>
+    {% else %}
+      -
+    {% endif %}
+  </td>
+</tr>
+{% empty %}
+<tr>
+  <td colspan="10" class="text-center">No programs found.</td>
+</tr>
+{% endfor %}
+
+<tr class="font-weight-bold bg-light">
+  <td colspan="6" class="text-right">Total Participants:</td>
+  <td>{{ total_male }}</td>
+  <td>{{ total_female }}</td>
+  <td>{{ total_all }}</td>
+  <td></td>
+</tr>

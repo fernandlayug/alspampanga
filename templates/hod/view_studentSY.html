@@ -1,0 +1,319 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+   .status-registered {
+      color: orange;
+ }
+  
+  .status-enrolled {
+      color: blue;
+  }
+  
+  .status-finished {
+      color: green;
+      font-weight: bold;
+  }
+  
+  .status-dropped {
+      color: red;
+      font-weight: bold;
+      font-style: italic;
+  }
+
+  .status-transfer {
+      color: rgb(69, 2, 90);
+      font-weight: bold;
+      font-style: italic;
+  }
+
+.high-retention {
+    background-color: #d4edda; /* Light green */
+    color: #155724; /* Dark green */
+}
+
+.medium-retention {
+    background-color: #fff3cd; /* Light yellow */
+    color: #856404; /* Dark yellow */
+}
+
+.low-retention {
+    background-color: #f8d7da; /* Light red */
+    color: #721c24; /* Dark red */
+}
+
+.high-dropout {
+    background-color: #f8d7da; /* Light red */
+    color: #721c24; /* Dark red */
+}
+
+.medium-dropout {
+    background-color: #fff3cd; /* Light yellow */
+    color: #856404; /* Dark yellow */
+}
+
+.low-dropout {
+    background-color: #d4edda; /* Light green */
+    color: #155724; /* Dark green */
+}
+
+.bar {
+    width: 100%;
+    height: 10px;
+    background-color: #f0f0f0;
+    border-radius: 5px;
+    margin-top: 5px;
+    position: relative; /* Added for the percentage label */
+}
+
+.progress {
+    height: 100%;
+    border-radius: 5px;
+    position: absolute; /* Added for positioning the bar */
+    top: 0;
+    left: 0;
+}
+
+.retention .progress {
+    background-color: #00cc00; /* Green */
+}
+
+.dropout .progress {
+    background-color: #ff3300; /* Red */
+}
+
+</style>
+<div class="content container-fluid">
+    <div class="page-header">
+       <div class="row align-items-center">
+          <div class="col">
+             <h3 class="page-title">Students</h3>
+             <ul class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'teacher_home' %}">Dashboard</a></li>
+                <li class="breadcrumb-item active">Students</li>
+             </ul>
+          </div>
+         
+          <div class="col-auto text-right float-right ml-auto">
+               <input type="hidden" name="sy_id" value="{{ sy_id }}">
+                       
+            <a href="{% url 'export_students_excel' %}?learning_center={{ selected_learning_center }}&programtype={{ selected_programtype }}&status={{ selected_status }}&teacher={{ selected_teacher }}" class="btn btn-outline-primary mr-2">
+                <i class="fas fa-download"></i> Download
+            </a>
+
+
+             <!-- <a href="{% url 'teacher_add_student' %}" class="btn btn-primary"><i class="fas fa-plus"></i></a> -->
+          </div>
+       </div>
+    </div>
+
+    {% include 'includes/messages.html' %}
+
+    <div class="row mb-3">
+      <form method="get" id="filter-form" class="w-100">
+    <div class="row">
+        <!-- First row -->
+        <div class="col-sm-6">
+            <div class="form-group">
+                <label for="learn">Filter by Learning Center:</label>
+                <select class="form-control" id="learn" name="learning_center" onchange="document.getElementById('filter-form').submit();">
+                    <option value="">All</option>
+                    {% for learning_center in learning_centers %}
+                    <option value="{{ learning_center.id }}" {% if learning_center.id|stringformat:"s" == selected_learning_center|stringformat:"s" %}selected{% endif %}>
+                        {{ learning_center.lc_name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div class="col-sm-6">
+            <div class="form-group">
+                <label for="program">Filter by Program:</label>
+                <select class="form-control" id="programtype" name="programtype" onchange="document.getElementById('filter-form').submit();">
+                    <option value="">All</option>
+                    {% for program in programtypes %}
+                    <option value="{{ program.id }}" {% if program.id|stringformat:"s" == selected_programtype|stringformat:"s" %}selected{% endif %}>
+                        {{ program.programtype_name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-2">
+        <!-- Second row -->
+        <div class="col-sm-6">
+            <div class="form-group">
+                <label for="status">Filter by Status:</label>
+                <select class="form-control" id="status" name="status" onchange="document.getElementById('filter-form').submit();">
+                    <option value="">All</option>
+                    {% for stat in statuses %}
+                    <option value="{{ stat }}" {% if stat == selected_status %}selected{% endif %}>
+                        {{ stat }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div class="col-sm-6">
+            <div class="form-group">
+                <label for="teacher">Filter by Teacher:</label>
+                <select class="form-control" id="teacher" name="teacher" onchange="document.getElementById('filter-form').submit();">
+                    <option value="">All</option>
+                    {% for teacher in teachers %}
+                    <option value="{{ teacher.id }}" {% if teacher.id|stringformat:"s" == selected_teacher|stringformat:"s" %}selected{% endif %}>
+                        {{ teacher.first_name }} {{ teacher.last_name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <input type="hidden" name="sy_id" value="{{ sy_id }}">
+</form>
+
+    </div>
+    
+
+    <div class="row">
+       <div class="col-sm-12">
+          <div class="card card-table">
+             <div class="card-body">
+                <div class="table-responsive">
+                
+                   <table class="table table-hover table-center mb-0 datatable">
+                      <thead>
+                         <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Gender</th>
+                            <th>Age</th>
+                            <th>Mobile No</th>
+                            <!-- <th>Municipality</th>                         -->
+                            <th>Learning Center</th> 
+                            <th>Program</th> 
+                            <th>Status</th>
+                            <!-- <th>Retention</th>   
+                            <th>Dropout</th>        
+                            <th class="text-right">Action</th> -->
+                         </tr>
+                      </thead>
+                      <tbody>
+                        {% for i in admission %}
+                         <tr>
+                            <td>{{i.student_id_id}}</td>
+                            <td>
+                               <h2 class="table-avatar">
+
+
+                                <a href="" class="avatar avatar-sm mr-2">
+                                  <img class="avatar-img rounded-circle"
+                                    src="{% if i.student_id.profile_pic %}{{ i.student_id.profile_pic.url }}{% else %}{% static 'assets/img/noimage.png' %}{% endif %}">
+                               </a>
+
+                                  
+                                  <a href="">{{i.student_id.last_name|upper}},&nbsp{{i.student_id.first_name|upper}}</a>
+                                  
+                               </h2>
+                            </td>
+                            <td>{{i.student_id.student.gender}}</td>
+                            <td>{{i.student_age}}</td>
+                            <td>{{i.student_id.student.mobile_no}}</td>
+                            <!-- <td>{{i.municipality_id.municipality_name}}</td> -->
+                            <td>{{i.learning_center_id.lc_name}}</td>
+                            <td>{{i.programtype_id.programtype_name}}</td>
+                            <td class="{% if i.transfer == 'PENDING' %} 
+                                            status-transfer 
+                                            {% elif i.admission_status == 'Enrolled' %} 
+                                            status-enrolled 
+                                            {% elif i.admission_status == 'Completed' %} 
+                                            status-finished 
+                                            {% elif i.admission_status == 'Dropped' %} 
+                                            status-dropped 
+                                            {% elif i.admission_status == 'Registered' %} 
+                                            status-registered
+                                            {% endif %}">
+                                {% if i.transfer == "PENDING" %}
+                                PENDING TRANSFER
+                                {% else %}
+                                {{ i.admission_status }}
+                                {% endif %}
+                            </td>
+                            <!-- <td class="text-center retention {% if i.retention_rate >= 75 %}high-retention{% elif i.retention_rate >= 50 %}medium-retention{% else %}low-retention{% endif %}">
+                                {% if i.transfer == "PENDING" %}
+                              
+                                {% else %}
+                                {{i.retention_rate}}%
+                                {% endif %}
+
+                                <div class="bar">
+                                {% if i.transfer == "PENDING" %}
+                                  
+                                {% else %}
+                                    <div class="progress" style="width: {{ i.retention_rate }}%;">
+                                   </div>
+                                {% endif %}
+                             </div>
+                           </td> -->
+                            <!-- <td class="text-center dropout {% if i.dropout_rate >= 75 %}high-dropout{% elif i.dropout_rate >= 50 %}medium-dropout{% else %}low-dropout{% endif %}">
+                                {% if i.transfer == "PENDING" %}
+                              
+                                {% else %}
+                                {{i.dropout_rate}}%
+                                {% endif %}
+                              
+                            
+                              
+                              <div class="bar">
+                                {% if i.transfer == "PENDING" %}
+                                  
+                                {% else %}
+                                    <div class="progress" style="width:  {{i.dropout_rate}}%;">
+                                   </div>
+                                {% endif %}
+                             </div>
+                           </td> -->
+
+                                                  
+                            <!-- <td class="text-right">
+                                <div class="actions">
+                                {% if i.transfer == "PENDING" %}
+                                  
+                                {% else %}
+                                
+                                    <a href="{% url 'edit_studentadmission' i.id %}?sy_id={{ sy_id }}" class="btn btn-sm bg-success-light">
+                                    <i class="fas fa-pen-square" style="font-size:36px"></i>
+                                    </a>
+
+                                    <a href="{% url 'transfer_studentadmission' i.id %}?sy_id={{ sy_id }}" class="btn btn-sm bg-primary " data-id="">
+                                        <i class="fas fa-exchange" ></i>
+                                      </a>
+  
+                                    <a class="btn btn-sm bg-danger-light delete-btn" data-id="">
+                                      <i class="fas fa-trash" ></i>
+                                    </a>
+                                 </div>
+                                {% endif %}
+
+
+                                
+                           
+                            </td> -->
+                         </tr>
+                       {% endfor %}
+                      </tbody>
+                   </table>
+                </div>
+             </div>
+          </div>
+       </div>
+    </div>
+ </div>
+
+
+ {% endblock %}

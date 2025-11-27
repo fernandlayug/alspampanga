@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row">
+    <div class="col-sm-12">
+       <div class="card">
+          <div class="card-body">
+             <form method="post" action="{% url 'add_program' %}" >
+                {% csrf_token %}
+                   <div class="col-12">
+                      <h5 class="form-title"><span>Add Program</span></h5>
+                   </div>
+
+                   {% include 'includes/messages.html' %}
+
+     
+                   <div class="col-12 col-sm-6">
+                     <div class="form-group">
+                         <label>Program</label>
+                                          <select class="form-control" id="program" name="program_id" required>
+                                           <option>Select Program</option>
+                                           {% for p in program %}
+                                           <option value="{{p.id}}">{{p.name}}</option>
+                                           {% endfor %}
+                                          </select>
+                     </div>
+                  </div>
+         
+                            <div class="col-12 col-sm-6">
+                             <div class="form-group">
+                                 <label>Program Category</label>
+                                          <select class="form-control" id="programcategory" name="programcategory_id" required>
+                                             <option>Select Program Category</option>
+                                          </select>
+                             </div>
+                          </div>
+         
+                          <div class="col-12 col-sm-6">
+                           <div class="form-group">
+                              <label>Program Name</label>
+                              <input type="text" class="form-control" name="programtype_name" required>
+                           </div>
+                        </div>
+                    
+                   <div class="col-12">
+                      <button type="submit" class="btn btn-primary">Add Program</button>
+                   </div>
+                
+             </form>
+          </div>
+       </div>
+    </div>
+ </div>
+ <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+ <script>
+
+   $(document).ready(function() {
+      function getCookie(name) {
+        var cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+          var cookies = document.cookie.split(';');
+          for (var i = 0; i < cookies.length; i++) {
+            var cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+              cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+              break;
+            }
+          }
+        }
+        return cookieValue;
+      }
+    
+      var csrftoken = getCookie('csrftoken');
+    
+      function csrfSafeMethod(method) {
+        return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+      }
+    
+      $.ajaxSetup({
+        beforeSend: function(xhr, settings) {
+          if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+            xhr.setRequestHeader("X-CSRFToken", csrftoken);
+          }
+        }
+      });
+    
+      $('#program').change(function() {
+        var programId = $(this).val();
+        if (programId) {
+          var programcategoryUrl = "{% url 'get_programcategory' %}";
+          $.ajax({
+            url: programcategoryUrl,
+            type: 'GET',
+            data: { program_id: programId },
+            success: function(data) {
+              $('#programcategory').html(data.options);
+            },
+            error: function(xhr, status, error) {
+              console.error('AJAX Error: ' + status + error);
+              $('#programcategory').html('<option value="">Error loading categories</option>');
+            }
+          });
+        } else {
+          $('#programcategory').html('<option value="">Select Program Category</option>');
+        }
+      });
+    });
+    
+</script>
+
+
+{% endblock %}

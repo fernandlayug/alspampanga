@@ -1,0 +1,58 @@
+/* Custom CSS for modal appearance */
+.modal-content {
+    border-radius: 10px;
+  }
+  
+  .modal-header {
+    background-color: #007bff; /* Change color as per your preference */
+    color: #fff; /* Change text color as per your preference */
+    border-bottom: none;
+  }
+  
+  .modal-title {
+    font-weight: bold;
+  }
+  
+  .modal-body {
+    padding: 20px;
+  }
+  
+  .modal-footer {
+    border-top: none;
+  }
+  
+  .btn-primary {
+    background-color: #007bff; /* Change color as per your preference */
+    border-color: #007bff; /* Change border color as per your preference */
+  }
+  
+  .btn-primary:hover {
+    background-color: #0056b3; /* Change hover color as per your preference */
+    border-color: #0056b3; /* Change border color as per your preference */
+  }
+  
+  .btn-secondary {
+    background-color: #6c757d; /* Change color as per your preference */
+    border-color: #6c757d; /* Change border color as per your preference */
+  }
+  
+  .btn-secondary:hover {
+    background-color: #5a6268; /* Change hover color as per your preference */
+    border-color: #545b62; /* Change border color as per your preference */
+  }
+  
+  .status-registered {
+    color: orange;
+  }
+
+  .status-enrolled {
+    color: blue;
+  }
+
+  .status-finished {
+    color: green;
+  }
+
+  .status-dropped {
+    color: red;
+  }

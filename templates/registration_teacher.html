@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+    {% load static %}
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
+        <title>ALS Pampanga - Dashboard</title>
+        <link rel="shortcut icon" href="{% static 'assets/img/favicon.png' %}">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,600;0,700;1,400&display=swap">
+        <link rel="stylesheet" href="{% static 'assets/plugins/bootstrap/css/bootstrap.min.css' %}">
+        <link rel="stylesheet" href="{% static 'assets/plugins/fontawesome/css/fontawesome.min.css' %}">
+        <link rel="stylesheet" href="{% static 'assets/plugins/fontawesome/css/all.min.css' %}">
+        <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+        <style>
+            body {
+                font-family: 'Poppins', sans-serif;
+                background-color: #f8f9fa;
+                color: #495057;
+            }
+            .form-title span {
+          
+              color: #00051b;
+              padding: 5px 10px;
+              border-radius: 5px;
+             
+              display: inline-block; /* Ensure the element respects the width and height */
+              line-height: 30px; /* Vertically center the text if needed */
+          }
+          
+            .form-group label {
+                font-weight: bold;
+            }
+            .breadcrumb {
+                background-color: #f8f9fa;
+            }
+            .card {
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                border-radius: 10px;
+            }
+            .btn-primary {
+              background-color: #27b376;
+              border-color: #007bff;
+              font-weight: bold;
+              padding: 15px 100px; /* Adjust padding to increase the button size */
+              font-size: 18px; /* Increase font size */
+          }
+          
+            .disabled {
+                opacity: 0.65;
+                cursor: not-allowed;
+                pointer-events: none;
+            }
+            .error {
+                background-color: rgb(247, 204, 204);
+            }
+
+          .text-success {
+              color: green;
+          }
+          .text-danger {
+              color: red;
+          }
+
+       
+        .d-none {
+            display: none;
+        }
+        
+          
+        </style>
+    </head>
+    <body>
+        <div class="container mt-5">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <form method="post" id="myForm" action="{% url 'registration_teacher' %}" enctype="multipart/form-data" onsubmit="return validateForm()">
+                                {% csrf_token %}
+
+                                {% include 'includes/messages.html' %}
+
+                                <div class="content container-fluid">
+                                    <div class="page-header">
+                                        <div class="row align-items-center">
+                                            <div class="col">
+                                                <h3 class="page-title">Register Teacher</h3>
+                          
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <h5 class="form-title"><span>BASIC DETAILS</span></h5>
+                                        </div>
+  
+                                        <div class="col-12 col-sm-6 mb-3">
+                                            <div class="form-group">
+                                                <label>Firstname</label>
+                                                <input type="text" class="form-control" name="first_name" style="text-transform: uppercase;" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-sm-6 mb-3">
+                                            <div class="form-group">
+                                                <label>Lastname</label>
+                                                <input type="text" class="form-control" name="last_name" style="text-transform: uppercase;" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-sm-6 mb-3">
+                                            <div class="form-group">
+                                                <label>Gender</label>
+                                                <select class="form-control" name="gender" required>
+                                                    <option>Select Gender</option>
+                                                    <option value="Female">Female</option>
+                                                    <option value="Male">Male</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-sm-6 mb-3">
+                                            <div class="form-group">
+                                                <label>Mobile</label>
+                                                <input type="tel" class="form-control" id="member_phone" name="mobile" placeholder="(0000) 123-7045" maxlength="15" autocomplete="off" oninput="copyMobileToUsername();" onkeyup="maskPhoneNo();" />
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <h5 class="form-title"><span>ADDRESS</span></h5>
+                                        </div>
+                                        <div class="col-12 col-sm-6 mb-3">
+                                            <div class="form-group">
+                                                <label>Region</label>
+                                                <select class="form-control" id="region" name="region_id" required disabled>
+                                                    {% for i in region %}
+                                                    <option value="{{i.id}}"{% if i.id == 5 %}selected{% endif %}>{{i.region_name}}</option>
+                                                    {% endfor %}
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-sm-6 mb-3">
+                                            <div class="form-group">
+                                                <label>Province</label>
+                                                <select class="form-control" id="province" name="province_id" required disabled>
+                                                    <option value="">Select Province</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-sm-6 mb-3">
+                                            <div class="form-group">
+                                                <label>Municipality</label>
+                                                <select class="form-control" id="municipality" name="municipality_id" required>
+                                                    <option value="">Select Municipality</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-sm-6 mb-3">
+                                            <div class="form-group">
+                                                <label>Barangay</label>
+                                                <select class="form-control" id="barangay" name="barangay_id" required>
+                                                    <option>Select Barangay</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-sm-6">
+                                          <div class="form-group">
+                                              <label>District</label>
+                                                               <select class="form-control" id="district" name="district_id" required>
+                                                                <option>Select District</option>
+                                                               </select>
+                                          </div>
+                                          </div>
+
+                                        <div class="col-12">
+                                            <h5 class="form-title"><span>LOGIN DETAILS</span></h5>
+                                        </div>
+                                        <div class="col-12 col-sm-6 mb-3">
+                                            <div class="form-group">
+                                                <label>Mobile No/Username</label>
+                                                <input type="text" readonly="True" class="form-control" id="member_username" name="username" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-sm-6 mb-3">
+                                            <div class="form-group">
+                                                <label>Email ID</label>
+                                                <input type="email" class="form-control" name="email" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-sm-6 mb-3">
+                                            <div class="form-group">
+                                                <label>Password</label>
+                                                <input type="password" class="form-control" id="password"  name="password" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-sm-6 mb-3">
+                                            <div class="form-group">
+                                                <label>Repeat Password</label>
+                                                <input type="password" class="form-control" id="repeat_password"  name="repeat_password" required>
+                                                {% comment %} <small id="passwordHelp" class="form-text text-muted"></small> {% endcomment %}
+                                                <small id="passwordHelp" class="form-text"></small>
+                                                <small id="passwordError" class="form-text text-danger d-none">Passwords do not match</small>
+                                            </div>
+                                        </div>
+                                        <div class="form-check d-flex align-items-center mb-5">
+                                          <input class="form-check-input me-2" type="checkbox" value="" id="termsCheckbox"  />
+                                        
+                                          <label class="form-check-label" for="termsCheckbox">
+                                            I agree all statements in <a href="#!">Terms of service</a>
+                                          </label>
+                                        </div>
+                                        <div class="col-12">
+                                            <button type="submit" class="btn btn-primary" onclick="return validateForm()">Register</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script>
+          function maskPhoneNo() {
+              let el = document.getElementById("member_phone");
+              let pnum = el.value.replace(/\D*/g,"");
+              if (pnum.length >= 4) { pnum = "("+pnum.slice(0,4)+") "+pnum.slice(4); }
+              if (pnum.length >= 10) { pnum = pnum.slice(0,10)+"-"+pnum.slice(10); }
+              el.value = pnum;
+          }
+          
+          function validateForm() {
+              let requiredFields = document.querySelectorAll('input[required], select[required]');
+              for (let field of requiredFields) {
+                  if (!field.value) {
+                      alert('Please fill out all required fields.');
+                      field.focus();
+                      return false;
+                  }
+              }
+          
+              var checkbox = document.getElementById("termsCheckbox");
+              var password = document.getElementById("password").value;
+              var repeatPassword = document.getElementById("repeat_password").value;
+              var passwordError = document.getElementById("passwordError");
+          
+              // Validate checkbox
+              if (!checkbox.checked) {
+                  alert("You must agree to the terms of service before registering.");
+                  return false;
+              }
+          
+              // Validate passwords
+              if (password !== repeatPassword) {
+                  passwordError.classList.remove("d-none");
+                  return false;
+              } else {
+                  passwordError.classList.add("d-none");
+              }
+          
+              return true;
+          }
+          </script>
+          
+       <script>
+          $(document).ready(function() {
+            function getCookie(name) {
+              var cookieValue = null;
+              if (document.cookie && document.cookie !== '') {
+                var cookies = document.cookie.split(';');
+                for (var i = 0; i < cookies.length; i++) {
+                  var cookie = cookies[i].trim();
+                  if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                  }
+                }
+              }
+              return cookieValue;
+            }
+        
+            var csrftoken = getCookie('csrftoken');
+        
+            function csrfSafeMethod(method) {
+              return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+            }
+        
+            $.ajaxSetup({
+              beforeSend: function(xhr, settings) {
+                if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+                  xhr.setRequestHeader("X-CSRFToken", csrftoken);
+                }
+              }
+            });
+        
+            function loadOptions(url, data, target, defaultValue, callback) {
+              $.ajax({
+                url: url,
+                type: 'GET',
+                data: data,
+                success: function(response) {
+                  $(target).html(response.options);
+                  if (defaultValue) {
+                    $(target).val(defaultValue);
+                  }
+                  if (callback) {
+                    callback($(target).val());
+                  }
+                }
+              });
+            }
+        
+            function loadProvinces(regionId) {
+              if (regionId) {
+                var provinceUrl = "{% url 'get_province' %}";
+                loadOptions(provinceUrl, { region_id: regionId }, '#province', '14', loadMunicipalities);
+              } else {
+                $('#province').html('<option value="">Select Province</option>');
+              }
+            }
+        
+            function loadMunicipalities(provinceId) {
+              if (provinceId) {
+                var municipalityUrl = "{% url 'get_municipality' %}";
+                loadOptions(municipalityUrl, { province_id: provinceId }, '#municipality');
+              } else {
+                $('#municipality').html('<option value="">Select Municipality</option>');
+              }
+            }
+        
+            function loadBarangays(municipalityId) {
+              if (municipalityId) {
+                var barangayUrl = "{% url 'get_barangay' %}";
+                loadOptions(barangayUrl, { municipality_id: municipalityId }, '#barangay');
+              } else {
+                $('#barangay').html('<option value="">Select Barangay</option>');
+              }
+            }
+            function loadDistricts(municipalityId) {
+              if (municipalityId) {
+                var districtsUrl = "{% url 'get_districts' %}";
+                loadOptions(districtsUrl, { municipality_id: municipalityId }, '#district');
+              } else {
+                $('#district').html('<option value="">Select District</option>');
+              }
+            }
+
+            var initialRegionId = $('#region').val();
+            loadProvinces(initialRegionId);
+        
+            $('#region').change(function() {
+              loadProvinces($(this).val());
+            });
+        
+            $('#province').change(function() {
+              loadMunicipalities($(this).val());
+            });
+        
+            $('#municipality').change(function() {
+              loadBarangays($(this).val());
+              loadDistricts($(this).val());
+            });
+          });
+        </script>
+         <script>
+           document.getElementById('myForm').addEventListener('submit', function() {
+               document.getElementById('region').disabled = false;
+               document.getElementById('province').disabled = false;
+           });
+         </script>
+
+         <script>
+          document.addEventListener('DOMContentLoaded', function() {
+              const password = document.getElementById('password');
+              const repeatPassword = document.getElementById('repeat_password');
+              const passwordHelp = document.getElementById('passwordHelp');
+          
+              function validatePassword() {
+                  if (password.value !== repeatPassword.value) {
+                      passwordHelp.textContent = 'Passwords do not match';
+                      passwordHelp.classList.remove('text-success');
+                      passwordHelp.classList.add('text-danger');
+                  } else {
+                      passwordHelp.textContent = 'Passwords match';
+                      passwordHelp.classList.remove('text-danger');
+                      passwordHelp.classList.add('text-success');
+                  }
+              }
+          
+              password.addEventListener('input', validatePassword);
+              repeatPassword.addEventListener('input', validatePassword);
+          });
+          </script>
+          
+          
+
+         <script>
+          // Validation Functions - Moved outside to be globally accessible
+        function validateField(field, invalidValue, fieldName) {
+          if (!field.value || field.value === invalidValue) {
+              field.classList.add('error');
+              return `${fieldName} is required.`;
+          } else {
+              field.classList.remove('error');
+              return "";
+          }
+        }
+        
+        document.addEventListener("DOMContentLoaded", function(){
+        //initial
+        var first_nameField = document.querySelector('input[name="first_name"]');
+        var last_nameField = document.querySelector('input[name="last_name"]');
+        var gender_nameField = document.querySelector('select[name="gender"]');
+        var mobile_nameField = document.querySelector('input[name="mobile"]');
+        var municipality_nameField = document.querySelector('select[name="municipality_id"]');
+        var barangay_nameField = document.querySelector('select[name="barangay_id"]');
+        var districtField = document.querySelector('select[name="district_id"]');
+        var username_nameField = document.querySelector('input[name="username"]');
+        var email_nameField = document.querySelector('input[name="email"]');
+        var password_nameField = document.querySelector('input[name="password"]');
+        var repeat_password_nameField = document.querySelector('input[name="repeat_password"]');
+        
+        //validatefieds
+        validateField(first_nameField,"","First name");
+        validateField(last_nameField,"","Lastname");
+        validateField(gender_nameField,"Select Gender","Gender");
+        validateField(mobile_nameField,"","Mobile");
+        validateField(municipality_nameField,"Select Municipality","Municipality");
+        validateField(barangay_nameField,"Select Barangay","Barangay");
+        validateField(districtField,"Select District","District");
+        validateField(username_nameField,"","Username");
+        validateField(email_nameField,"","email");
+        validateField(password_nameField,"","password");
+        validateField(repeat_password_nameField,"","repeat_password");
+        
+         //Listener
+         first_nameField.addEventListener('input', function(){
+          validateField(first_nameField, "", "First name");
+        });
+        last_nameField.addEventListener('input', function(){
+          validateField(last_nameField, "", "Lastname");
+        });
+        gender_nameField.addEventListener('change', function(){
+          validateField(gender_nameField, "Select Gender", "Gender");
+        });
+        mobile_nameField.addEventListener('input', function(){
+          validateField(mobile_nameField, "", "Mobile");
+        });
+        municipality_nameField.addEventListener('change', function(){
+          validateField(municipality_nameField, "Select Municipality", "Municipality");
+        });
+        barangay_nameField.addEventListener('change', function(){
+          validateField(barangay_nameField, "Select Barangay", "Barangay");
+        });
+        districtField.addEventListener('change', function(){
+          validateField(districtField, "Select District", "District");
+        });
+        username_nameField.addEventListener('input', function(){
+          validateField(username_nameField, "", "Username");
+        });
+        email_nameField.addEventListener('input', function(){
+          validateField(email_nameField, "", "email");
+        });
+        password_nameField.addEventListener('input', function(){
+          validateField(password_nameField, "", "password");
+        });
+        repeat_password_nameField.addEventListener('input', function(){
+          validateField(repeat_password_nameField, "", "repeat_password");
+        });
+        
+        
+        });
+        </script>
+        <script>
+          function copyMobileToUsername() {
+              var mobile = document.getElementById('member_phone').value;
+              var numericMobile = mobile.replace(/\D/g, ''); // Remove all non-numeric characters
+              document.getElementById('member_username').value = numericMobile;
+          }
+      </script>
+    </body>
+</html>

@@ -1,0 +1,145 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+   .status-registered {
+        color: orange;
+   }
+    
+    .status-enrolled {
+        color: blue;
+    }
+    
+    .status-finished {
+        color: green;
+        font-weight: bold;
+    }
+    
+    .status-dropped {
+        color: red;
+        font-weight: bold;
+        font-style: italic;
+    }
+    
+    </style>
+<div class="content container-fluid">
+    <div class="page-header">
+       <div class="row align-items-center">
+          <div class="col">
+             <h3 class="page-title">Students</h3>
+             <ul class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'teacher_home' %}">Dashboard</a></li>
+                <li class="breadcrumb-item active">Students</li>
+             </ul>
+          </div>
+         
+          <div class="col-auto text-right float-right ml-auto">
+               <input type="hidden" name="sy_id" value="{{ sy_id }}">
+               <!-- <a href="{% url 'viewpdf_admission_all' %}" class="btn btn-outline-primary mr-2"><i class="fas fa-download"></i> View PDF</a> -->
+          
+               <a href="{% url 'download_admission_all' %}" class="btn btn-outline-primary mr-2"><i class="fas fa-download"></i> Download</a>
+
+             <a href="{% url 'teacher_add_student' %}" class="btn btn-primary"><i class="fas fa-plus"></i></a>
+          </div>
+       </div>
+    </div>
+    {% include 'includes/messages.html' %}
+
+    <div class="row mb-3">
+      <div class="col-sm-6">
+          <div class="form-group">
+              <label>Search students by Firstname | Lastname | </label>
+              <input type="text" id="search" class="form-control" placeholder="Search students...">
+          </div>
+      </div>
+   </div>
+
+    <div class="row">
+       <div class="col-sm-12">
+          <div class="card card-table">
+             <div class="card-body">
+                <div class="table-responsive">
+            
+                   <table class="table table-hover table-center mb-0 datatable">
+                      <thead>
+                         <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Gender</th>
+                            <th>Mobile No</th>
+                            <th>Municipality</th>                        
+                            <th>Learning Center</th> 
+                            <th>Program</th> 
+                            <th>Status</th>  
+                            <th>SY</th>     
+                    
+                            <!-- <th class="text-right">Action</th> -->
+                         </tr>
+                      </thead>
+                      <tbody id="students-body">
+                        {% for i in admission %}
+                         <tr>
+                            <td>{{i.student_id_id}}</td>
+                            <td>
+                               <h2 class="table-avatar">
+
+
+                                <a href="" class="avatar avatar-sm mr-2">
+                                 <img class="avatar-img rounded-circle" src="{% if student.admin.profile_pic %}{{ student.admin.profile_pic.url }}{% else %}{% static 'assets/img/noimage.png' %}{% endif %}">
+                               </a>
+
+                                  
+                                  <a href="">{{i.student_id.last_name|upper}},&nbsp{{i.student_id.first_name|upper}}</a>
+                                  
+                               </h2>
+                            </td>
+                            <td>{{i.student_id.student.gender}}</td>
+                            <td>{{i.student_id.student.mobile_no}}</td>
+                            <td>{{i.municipality_id.municipality_name}}</td>
+                            <td>{{i.learning_center_id.lc_name}}</td>
+                            <td>{{i.programtype_id.programtype_name}}</td>
+                            <td class="{% if i.admission_status == 'Registered' %} status-registered {% elif i.admission_status == 'Enrolled' %} status-enrolled {% elif i.admission_status == 'Completed' %} status-finished {% elif i.admission_status == 'Dropped' %} status-dropped {% endif %}">{{ i.admission_status }}</td>
+                            <td>{{i.sy_id.sy_start.year}}-{{i.sy_id.sy_end.year}}</td>
+
+                          
+           
+                         </tr>
+                       {% endfor %}
+                      </tbody>
+                   </table>
+                </div>
+             </div>
+          </div>
+       </div>
+    </div>
+ </div>
+ <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+ <script>
+   $(document).ready(function () {
+  
+      // Search functionality
+      $('#search').on('keyup', function() {
+          var query = $(this).val();
+          
+          // CSRF token
+          var csrftoken = $('[name=csrfmiddlewaretoken]').val();
+  
+          $.ajax({
+              url: '{% url "search_students_teacherview" %}',
+              type: 'GET',
+              data: { 'query': query },
+              headers: { "X-CSRFToken": csrftoken },
+              success: function(data) {
+                  $('#students-body').html(data.html);
+              },
+              error: function(xhr, status, error) {
+                  console.error("AJAX error:", status, error);
+              }
+          });
+      });
+   });
+  </script>
+  
+ {% endblock %}

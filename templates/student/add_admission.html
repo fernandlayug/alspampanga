@@ -1,0 +1,811 @@
+{% extends 'base.html' %}
+{% block content %}
+  {% load static %}
+  <style>
+    .disabled {
+      opacity: 0.65; /* Reduce opacity to visually indicate disabled state */
+      cursor: not-allowed; /* Change cursor to indicate not clickable */
+      pointer-events: none; /* Disable pointer events */
+    }
+
+    .error {
+       background-color: rgb(247, 204, 204);
+   }
+   .progress {
+            position: relative;
+            width: 100%;
+            height: 30px;
+        }
+        .loading-indicator {
+            position: fixed;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            display: none; /* Hidden by default */
+        }
+
+  </style>
+  <div class="row">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-body">
+          <div class="page-header">
+            <div class="row align-items-center">
+              <div class="col">
+                <h3 class="page-title">Admission</h3>
+                <ul class="breadcrumb">
+                  <!--  <li class="breadcrumb-item"><a href="teachers.html">Teachers</a></li>
+                                <li class="breadcrumb-item active">Add Teachers</li>  -->
+                </ul>
+              </div>
+              
+              <div class="col">
+                <span class="school-year" style="font-size: 20px;">School Year: </span>
+                <label style="font-size: 20px;" name="school_year_id_id" value="{{ school_year.last.id }}">{{ school_year.last.sy_start.year }}-{{ school_year.last.sy_end.year }}</label>
+               
+            </div>
+            </div>
+          </div>
+
+         <!-- Progress Bar -->
+          <div class="progress" style="margin-bottom: 20px;">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+
+          <form id="pagination-form" method="post" action="{% url 'add_admission' %}" enctype="multipart/form-data" onsubmit="return validateForm()">
+            {% csrf_token %}
+             <input hidden style="font-size: 20px;" name="school_year_id" value="{{ school_year.last.id }}">
+              <!-- Pagination Container -->
+            <!-- <div id="pagination-container">
+         Page 1: Basic Details -->
+              <!-- <div class="page" id="page-1">
+                <div class="row">  -->
+                  <!-- <div class="col-12">
+                    <h5 class="form-title"><span>Basic Details</span></h5>
+                  </div> -->
+
+                  {% include 'includes/messages.html' %}
+                  
+                  <!-- <div class="col-12 col-sm-6">
+                    <div class="form-group">
+                      
+                      <label>Firstname</label>
+                      <input type="text" class="form-control" name="first_name" value="{{user.first_name}}" readonly=True />
+                      
+                    </div>
+                  </div>
+                  <div class="col-12 col-sm-6">
+                    <div class="form-group">
+                      <label>Lastname</label>
+                      <input type="text" class="form-control" name="first_name" value="{{user.last_name}}" readonly=True />
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-sm-6">
+                    <div class="form-group">
+                      <label>Gender</label>
+
+                      <select class="form-control" name="gender" value="{{student.gender}}" disabled=True >
+                        <option>{{student.gender}}</option>
+                         <option>Select Gender</option> -->
+                        <!-- <option value="Female">Female</option>
+                        <option value="Male">Male</option>
+                     </select>
+                    </div>
+                  </div>
+
+                  <input type="hidden" id="gender_feature" name="gender_feature" value="{{student.gender}}" /> 
+
+                  <div class="col-12 col-sm-6">
+                    <div class="form-group">
+                      <label>Mobile</label>
+                      <input type="tel" class="form-control" id="member_phone" value="{{student.mobile_no}}" name="mobile" placeholder="(0000) 123-7045" maxlength="15" autocomplete="off" onkeyup="maskPhoneNo();" readonly=True />
+                    </div>
+                  </div> --> 
+
+                  <!-- Add more fields for basic details -->
+                <!-- </div>
+                <button type="button" class="btn btn-success next-page">Next</button>
+              </div>
+               -->
+              <!-- Page 2: Address -->
+
+              <!-- Page 4: Address -->
+              <!-- <div class="page" id="page-1"> -->
+                <div class="row">
+                  <div class="col-12">
+                    <h5 class="form-title"><span>Learning Center</span></h5>
+                  </div>
+
+                  <div class="col-12">
+                    <h5 class="form-title"><span>Address</span></h5>
+                    </div>
+          
+                    <div class="col-12 col-sm-6">
+                      <div class="form-group">
+                          <label>Region</label>
+                                           <select class="form-control" id="region" name="region_id"  required disabled>
+                                            {% for i in region %}
+                                            <option value="{{i.id}}"{% if i.id == 5 %}selected{% endif %}>{{i.region_name}}</option>
+                                            {% endfor %}
+                                           </select>
+                      </div>
+                      </div>
+                      
+                      <div class="col-12 col-sm-6">
+                         <div class="form-group">
+                             <label>Province</label>
+                                              <select class="form-control" id="province" name="province_id"  required disabled>
+                                                 <option value="">Select Province</option>
+                                              </select>
+                         </div>
+                         </div>
+
+                  <div class="col-sm-12">
+                    <div class="form-group">
+                      <label>Municipality</label>
+                      <select class="form-control" id="municipality" name="municipality_id" required>
+                        <option>Select Municipality</option>
+                        {% for i in municipality %}
+                          <option value="{{ i.id }}">{{ i.municipality_name }}</option>
+                        {% endfor %}
+                      </select>
+                    </div>
+                  </div>
+
+                                   <div class="col-12 col-sm-6">
+                    <div class="form-group">
+                        <label>Teacher</label>
+                                          <select class="form-control" id="faculty" name="faculty_id" required>
+                                          <option value="">Select Teacher</option>
+                                         </select>
+                    </div>
+                 </div>
+
+                 <div class="col-12 col-sm-6">
+                  <div class="form-group">
+                      <label>Mode of Delivery</label>
+                      <select class="form-control" id="mode_id" name="mode_id" required>
+                        <option>Select Mode</option>
+                        {% for i in mode_delivery %}
+                          <option value="{{ i.id }}">{{ i.mode_name }}</option>
+                        {% endfor %}
+                      </select>
+                  </div>
+               </div>
+
+               <div class="col-12">
+                <div id="learningcenter-details">
+                   
+                </div>
+             </div>
+
+                
+
+                  <!-- Add more fields for address -->
+                <!-- </div>
+                <button type="button" class="btn btn-primary prev-page">Previous</button>
+                <button type="button" class="btn btn-success next-page">Next</button>
+              </div> -->
+              <!-- Page 5: Address -->
+              <!-- <div class="page" id="page-3"> -->
+                <div class="row">
+                  <div class="col-12">
+                    <h5 class="form-title"><span>Consent</span></h5>
+                  </div>
+                  <div class="col-sm-12">
+                    <div class="form-group">
+                      <div class="form-check d-flex align-items-center mb-5">
+                      
+                        
+                        <!-- <input class="form-control d-none" data-recaptcha="true" required data-error="Please complete the Captcha"> -->
+                       
+                       <div class="consent-section">
+                          <h5>Consent at Pagpayag sa Pagproseso ng Data</h5>
+                          <p>
+                            Sa pag-check sa kahon sa ibaba at paggamit ng platform na ito, sumasang-ayon ka sa mga tuntunin ng paggamit
+                            at pinapayagan mo kaming kolektahin at gamitin ang iyong impormasyon para sa enrollment at pag-aaral sa ALS. 
+                            Ang iyong impormasyon ay ligtas at hindi ibebenta sa iba. 
+                            Para sa karagdagang detalye, basahin ang 
+                            <a href="termscondition">Terms of Service</a>.
+                          </p>
+                          <label>
+                              <input class="form-check-input me-2" type="checkbox" name="admission_status" value="Potential" id="termsCheckbox" style="border:2px solid blue"/>
+                            Sang-ayon ako sa paggamit ng aking impormasyon ayon sa Terms of Service
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Add more fields for address -->
+                </div>
+                <button type="submit" class="btn btn-success next-page">Submit</button>
+     
+              </div>
+            </div>
+            <!-- End Pagination Container -->
+            <br />
+            <div class="col-12">
+              <!-- <button type="submit" class="btn btn-primary">Submit</button> -->
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <script>
+    function validateForm() {
+      // Function to validate terms checkbox on the last page
+      var termsCheckbox = document.getElementById('termsCheckbox');
+      if (termsCheckbox && !termsCheckbox.checked) {
+        alert('You must agree to the terms of service before submitting.');
+        return false; // Prevent form submission
+      }
+      return true; // Allow form submission
+    }
+  
+    // Function to check if all required fields on the current page are filled
+    function checkFieldsNotEmpty() {
+      var currentPage = $('.page:visible');
+      var fields = currentPage.find('select[required], input[required]');
+      var allFilled = true;
+      
+      fields.each(function() {
+        if ($(this).val() === '') {
+          allFilled = false;
+          return false; // Exit loop early if any field is empty
+        }
+      });
+  
+      return allFilled;
+    }
+    
+  
+  $(document).ready(function () {
+      // Initialize pagination plugin
+      $('#pagination-container').paginate({
+        itemsPerPage: 1, // Set the number of items per page
+        onPageChange: updateProgress // Call updateProgress function on page change
+      })
+  
+      // Update progress bar on page change triggered by pagination plugin
+      function updateProgress(currentPage, totalPages) {
+        var progress = (currentPage / (totalPages - 1)) * 100; // Subtract 1 from totalPages to account for 100% progress on the last page
+        // Update progress bar width and text
+        $('.progress-bar')
+          .css('width', progress + '%')
+          .attr('aria-valuenow', progress);
+      }
+  
+      // Update progress bar and button state on "Next" button click
+      $('.next-page').on('click', function () {
+        var currentPage = $('.page:visible');
+        var nextPage = currentPage.next('.page');
+        var totalPages = $('.page').length;
+        var progress = (nextPage.index() / (totalPages - 1)) * 100; // Subtract 1 from totalPages to account for 100% progress on the last page
+  
+        // Disable next button if fields on current page are not filled
+        if (!checkFieldsNotEmpty()) {
+          return false; // Prevent navigation to next page
+        }
+  
+        // If on the last page, check if terms checkbox is checked
+        if (currentPage.is(':last-child')) {
+          var termsCheckbox = document.getElementById('termsCheckbox');
+          if (termsCheckbox && !termsCheckbox.checked) {
+            alert('You must agree to the terms of service before proceeding.');
+            return false; // Prevent navigation to next page
+          }
+        }
+  
+        // Update progress bar width and text
+        $('.progress-bar')
+          .css('width', progress + '%')
+          .attr('aria-valuenow', progress);
+  
+        // Show next page
+        currentPage.hide();
+        nextPage.show();
+      });
+  
+      // Update progress bar and button state on "Previous" button click
+      $('.prev-page').on('click', function () {
+        var currentPage = $('.page:visible');
+        var prevPage = currentPage.prev('.page');
+        var totalPages = $('.page').length;
+        var progress = (prevPage.index() / (totalPages - 1)) * 100; // Subtract 1 from totalPages to account for 100% progress on the last page
+  
+        // Update progress bar width and text
+        $('.progress-bar')
+          .css('width', progress + '%')
+          .attr('aria-valuenow', progress);
+  
+        // Show previous page
+        currentPage.hide();
+        prevPage.show();
+      });
+  
+      // Initially disable the "Next" button if fields are empty
+      $('.next-page').prop('disabled', !checkFieldsNotEmpty()); 
+    }); 
+
+ </script>
+
+<script>
+  // Validation Functions - Moved outside to be globally accessible
+function validateField(field, invalidValue, fieldName) {
+    if (!field.value || field.value === invalidValue) {
+        field.classList.add('error');
+        return `${fieldName} is required.`;
+    } else {
+        field.classList.remove('error');
+        return "";
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function(){
+  //initial
+  var civil_statusField = document.querySelector('select[name="civil_status"]');
+  var guardian_motherField = document.querySelector('select[name="guardian_mother"]');
+  var father_jobField = document.querySelector('select[name="father_job"]');
+  var mother_jobField = document.querySelector('select[name="mother_job"]');
+  var father_educationField = document.querySelector('select[name="father_education"]');
+  var mother_educationField = document.querySelector('select[name="mother_education"]');
+  var parent_cohabitationField = document.querySelector('select[name="parent_cohabitation"]');
+  var community_typeField = document.querySelector('select[name="community_type"]');
+  var childField = document.querySelector('select[name="child"]');
+  var financial_supportField = document.querySelector('select[name="financial_support"]');
+  var family_education_supportField = document.querySelector('select[name="family_education_support"]');
+  var internet_accessField = document.querySelector('select[name="internet_access"]');
+
+  var attend_class_regularlyField = document.querySelector('select[name="attend_class_regularly"]');
+  var days_availableField = document.querySelector('select[name="days_available"]');
+  var reason_not_attendingField = document.querySelector('select[name="reason_not_attending"]');
+  var job_statusField = document.querySelector('select[name="job_status"]');
+  var type_schoolField = document.querySelector('select[name="type_school"]');
+  var distance_home_schoolField = document.querySelector('select[name="distance_home_school"]');
+  var last_grade_levelField = document.querySelector('select[name="last_grade_level"]');
+  var performance_scaleField = document.querySelector('select[name="performance_scale"]');
+  var time_spentField = document.querySelector('select[name="time_spent"]');
+
+  var travel_timeField = document.querySelector('select[name="travel_time"]');
+  var transportation_typeField = document.querySelector('select[name="transportation_type"]');
+
+  var municipality_lc_idField = document.querySelector('select[name="municipality_id"]');
+  var learning_center_idField = document.querySelector('select[name="learning_center_id"]');
+  var mode_idField = document.querySelector('select[name="mode_id"]');
+
+  console.log('transportation_typeField:', transportation_typeField);
+  
+  //validatefieds
+  validateField(civil_statusField,"","Civil Status");
+  validateField(guardian_motherField,"","Guardian");
+  validateField(mother_jobField,""," Mother Job");
+  validateField(father_jobField,""," Father Job");
+  validateField(father_educationField,""," Father Education");
+  validateField(father_educationField,""," Father Education");
+  validateField(mother_educationField,""," Mother Education");
+  validateField(parent_cohabitationField,"","Parent Cohabitation");
+  validateField(community_typeField,"","Community Type");
+  validateField(childField,"","Child");
+  validateField(financial_supportField,"","Financial Support");
+  validateField(family_education_supportField,"","Family Educational Support");
+  validateField(internet_accessField,"","Internet Access");
+
+  validateField(attend_class_regularlyField,"","Attend Regular Class");
+  validateField(days_availableField,"","Days Available");
+  validateField(reason_not_attendingField,"","Reason Not Attending");
+  validateField(job_statusField,"","Job Status");
+  validateField(type_schoolField,"","Type School");
+  validateField(distance_home_schoolField,"","Distance Home School");
+  validateField(last_grade_levelField,"","Last Grade Level");
+  validateField(performance_scaleField,"","Performance Scale");
+  validateField(time_spentField,"","Time Spent");
+
+  validateField(travel_timeField,"","Travel Time");
+  validateField(transportation_typeField, "", "Transportation Vehicle");
+  validateField(municipality_lc_idField,"Select Municipality","Municipality");
+  validateField(learning_center_idField,"Select Learning Center","Learning Center");
+  validateField(mode_idField,"Select Mode","Mode");
+
+
+   //Listener
+  civil_statusField.addEventListener('change', function(){
+    validateField(civil_statusField, "", "Civil Status");
+  });
+  guardian_motherField.addEventListener('change', function(){
+    validateField(guardian_motherField, "", "Guardian");
+  });
+  father_jobField.addEventListener('change', function(){
+    validateField(father_jobField, "", "Father Job");
+  });
+  father_educationField.addEventListener('change', function(){
+   validateField(father_educationField, "", "Father Education");
+  });
+  mother_jobField.addEventListener('change', function(){
+    validateField(mother_jobField, "", "Mother Job");
+  });
+  mother_educationField.addEventListener('change', function(){
+   validateField(mother_educationField, "", "Father Education");
+  });
+  parent_cohabitationField.addEventListener('change', function(){
+   validateField(parent_cohabitationField, "", "Parent Cohabitation");
+  });
+  community_typeField.addEventListener('change', function(){
+   validateField(community_typeField, "", "Community Type");
+  });
+  childField.addEventListener('change', function(){
+   validateField(childField, "", "Child");
+  });
+  financial_supportField.addEventListener('change', function(){
+   validateField(financial_supportField, "", "Financial Support");
+  });
+  family_education_supportField.addEventListener('change', function(){
+   validateField(family_education_supportField, "", "Family Educational Support");
+  });
+  internet_accessField.addEventListener('change', function(){
+   validateField(internet_accessField, "", "Internet Access");
+  });
+
+  attend_class_regularlyField.addEventListener('change', function(){
+   validateField(attend_class_regularlyField, "", "Attend Regular Class");
+  });
+  days_availableField.addEventListener('change', function(){
+   validateField(days_availableField, "", "Days Available");
+  });
+  reason_not_attendingField.addEventListener('change', function(){
+   validateField(reason_not_attendingField, "", "Reason Not Attending");
+  });
+  job_statusField.addEventListener('change', function(){
+   validateField(job_statusField, "", "Job Status");
+  });
+  type_schoolField.addEventListener('change', function(){
+   validateField(type_schoolField, "", "Type School");
+  });
+  distance_home_schoolField.addEventListener('change', function(){
+   validateField(distance_home_schoolField, "", "Distance Home School");
+  });
+  last_grade_levelField.addEventListener('change', function(){
+    validateField(last_grade_levelField, "", "Last Grade Level");
+   });
+  performance_scaleField.addEventListener('change', function(){
+   validateField(performance_scaleField, "", "Performance Scale");
+  });
+  time_spentField.addEventListener('change', function(){
+   validateField(time_spentField, "", "Time Spent");
+  });
+
+
+  travel_timeField.addEventListener('change', function(){
+   validateField(travel_timeField, "", "Travel Time");
+  });
+
+  transportation_typeField.addEventListener('change', function() {
+    validateField(transportation_typeField, "", "Transportation Vehicle");
+  });
+
+ municipality_lc_idField.addEventListener('change', function(){
+   validateField(municipality_lc_idField, "Select Municipality", "Municipality");
+  });
+
+ learning_center_idField.addEventListener('change', function(){
+   validateField(learning_center_idField, "Select Learning Center", "Learning Center");
+  });
+  mode_idField.addEventListener('change', function(){
+    validateField(mode_idField, "Select Mode", "Mode");
+   });
+
+
+});
+</script>
+
+<script>
+  $(document).ready(function() {
+    function getCookie(name) {
+      var cookieValue = null;
+      if (document.cookie && document.cookie !== '') {
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+          var cookie = cookies[i].trim();
+          if (cookie.substring(0, name.length + 1) === (name + '=')) {
+            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+            break;
+          }
+        }
+      }
+      return cookieValue;
+    }
+
+    var csrftoken = getCookie('csrftoken');
+
+    function csrfSafeMethod(method) {
+      return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+    }
+
+    $.ajaxSetup({
+      beforeSend: function(xhr, settings) {
+        if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+          xhr.setRequestHeader("X-CSRFToken", csrftoken);
+        }
+      }
+    });
+
+    function loadOptions(url, data, target, defaultValue, callback) {
+      $.ajax({
+        url: url,
+        type: 'GET',
+        data: data,
+        success: function(response) {
+          $(target).html(response.options);
+          if (defaultValue) {
+            $(target).val(defaultValue);
+          }
+          if (callback) {
+            callback($(target).val());
+          }
+        }
+      });
+    }
+
+    function loadProvinces(regionId) {
+      if (regionId) {
+        var provinceUrl = "{% url 'get_province' %}";
+        loadOptions(provinceUrl, { region_id: regionId }, '#province', '14', loadMunicipalities);
+      } else {
+        $('#province').html('<option value="">Select Province</option>');
+      }
+    }
+
+    function loadMunicipalities(provinceId) {
+      if (provinceId) {
+        var municipalityUrl = "{% url 'get_municipality' %}";
+        loadOptions(municipalityUrl, { province_id: provinceId }, '#municipality');
+      } else {
+        $('#municipality').html('<option value="">Select Municipality</option>');
+      }
+    }
+
+    var initialRegionId = $('#region').val();
+    loadProvinces(initialRegionId);
+
+    $('#region').change(function() {
+      loadProvinces($(this).val());
+    });
+
+    $('#province').change(function() {
+      loadMunicipalities($(this).val());
+    });
+
+    // $('#municipality').change(function() {
+    //   var municipalityId = $(this).val();
+    //   if (municipalityId) {
+    //     var learningcenterurl = "{% url 'get_learningcenter' %}";
+
+    //     $.ajax({
+    //       url: learningcenterurl,
+    //       type: 'GET',
+    //       data: { municipality_id: municipalityId },
+    //       success: function(data) {
+    //         $('#learningcenter').html(data.options);
+    //       }
+    //     });
+    //   } else {
+    //     $('#learningcenter').html('<option value="">Select Learning Center</option>');
+    //   }
+    // });
+
+//     function loadLearningCenterDetails(learningCenterId) {
+//       if (learningCenterId) {
+//           var detailsUrl = "{% url 'get_learningcenter_details' %}"; // Adjust the URL to your actual endpoint
+//           $.ajax({
+//               url: detailsUrl,
+//               type: 'GET',
+//               data: { learning_center_id: learningCenterId },
+//               success: function(response) {
+//                   var details = response.details;
+//                   var detailsHtml = `
+//                       <p><strong>Name:</strong> ${details.name}</p>
+//                       <p><strong>Location:</strong> ${details.address}</p>
+//                       <p><strong>Barangay:</strong> ${details.barangay}</p>
+//                       <p><strong>Teacher:</strong> ${details.faculty_firstname} ${details.faculty_lastname}</p>
+//                   `;
+//                   $('#learningcenter-details').html(detailsHtml);
+//               }
+//           });
+//       } else {
+//           $('#learningcenter-details').html('');
+//       }
+//   }
+
+//   $('#learningcenter').change(function() {
+//     loadLearningCenterDetails($(this).val());
+// });
+// When municipality changes → load teachers
+$('#municipality').change(function() {
+    var municipalityId = $(this).val();
+    if (municipalityId) {
+        var teacherUrl = "{% url 'get_teachers' %}"; // Django URL for your get_teachers view
+
+        $.ajax({
+            url: teacherUrl,
+            type: 'GET',
+            data: { municipality_id: municipalityId },
+            success: function(data) {
+                $('#faculty').html(data.options);
+            }
+        });
+    } else {
+        $('#faculty').html('<option value="">Select Teacher</option>');
+    }
+});
+
+// Function to load teacher details
+function loadFacultyDetails(facultyId) {
+    if (facultyId) {
+        var detailsUrl = "{% url 'get_faculty_details' %}";
+        $.ajax({
+            url: detailsUrl,
+            type: 'GET',
+            data: { faculty_id: facultyId },
+            success: function(response) {
+                var details = response.details;
+                var detailsHtml = `
+                    <p><strong>Teacher:</strong> ${details.first_name} ${details.last_name}</p>
+                `;
+                $('#faculty-details').html(detailsHtml);
+            }
+        });
+    } else {
+        $('#faculty-details').html('');
+    }
+}
+
+
+// When teacher changes → load their details
+$('#faculty').change(function() {
+    loadFacultyDetails($(this).val());
+});
+  });
+</script>
+
+
+<script>
+  function updateTransportationValues() {
+      var selectElement = document.getElementById('transportation_vehicle');
+      var selectedValue = selectElement.value;
+      
+      if (selectedValue === "Commute") {
+          document.getElementById('transportation_commute').value = "1";
+          document.getElementById('transportation_private_vehicle').value = "0";
+      } else if (selectedValue === "Private") {
+          document.getElementById('transportation_commute').value = "0";
+          document.getElementById('transportation_private_vehicle').value = "1";
+      }
+  }
+
+  function updateMotherJobValues() {
+      var selectElement = document.getElementById('mother_job');
+      var selectedValue = selectElement.value;
+      
+      if (selectedValue === "Housewife") {
+          document.getElementById('mother_job_housewife').value = "1";
+          document.getElementById('mother_job_other_services').value = "0";
+      } else if (selectedValue === "Employed") {
+          document.getElementById('mother_job_housewife').value = "0";
+          document.getElementById('mother_job_other_services').value = "1";
+      } else if (selectedValue === "Deceased") {
+          document.getElementById('mother_job_housewife').value = "0";
+          document.getElementById('mother_job_other_services').value = "0";
+      }
+  }
+
+  function updateFatherJobValues() {
+    var selectElement = document.getElementById('father_job');
+    var selectedValue = selectElement.value;
+    
+    if (selectedValue === "None") {
+        document.getElementById('father_job_status').value = "0";
+    } else if (selectedValue === "Employed") {
+      document.getElementById('father_job_status').value = "1";
+    } else if (selectedValue === "Deceased") {
+      document.getElementById('father_job_status').value = "0";
+    }
+}
+
+  function updateParentCohabitationValues() {
+      var selectElement = document.getElementById('parent_cohabitation');
+      var selectedValue = selectElement.value;
+      
+      if (selectedValue === "Living Together") {
+          document.getElementById('parent_cohabitation_living_together').value = "1";
+          document.getElementById('parent_cohabitation_widowed').value = "0";
+      } else if (selectedValue === "Separated") {
+          document.getElementById('parent_cohabitation_living_together').value = "0";
+          document.getElementById('parent_cohabitation_widowed').value = "0";
+      } else if (selectedValue === "Widowed") {
+          document.getElementById('parent_cohabitation_living_together').value = "0";
+          document.getElementById('parent_cohabitation_widowed').value = "1";
+      } else if (selectedValue === "N/A") {
+          document.getElementById('parent_cohabitation_living_together').value = "0";
+          document.getElementById('parent_cohabitation_widowed').value = "0";
+      }
+  }
+
+  function updateReasonNotAttendingValues() {
+      var selectElement = document.getElementById('reason_not_attending');
+      var selectedValue = selectElement.value;
+      
+      if (selectedValue === "Schools are far") {
+          document.getElementById('reason_schools_far').value = "1";
+          document.getElementById('reason_cannot_cope').value = "0";
+          document.getElementById('reason_look_work').value = "0";
+      } else if (selectedValue === "Cannot cope to school work") {
+          document.getElementById('reason_schools_far').value = "0";
+          document.getElementById('reason_cannot_cope').value = "1";
+          document.getElementById('reason_look_work').value = "0";
+      } else if (selectedValue === "Financial Problem") {
+          document.getElementById('reason_schools_far').value = "0";
+          document.getElementById('reason_cannot_cope').value = "0";
+          document.getElementById('reason_look_work').value = "0";
+      } else if (selectedValue === "Looking for Work") {
+          document.getElementById('reason_schools_far').value = "0";
+          document.getElementById('reason_cannot_cope').value = "0";
+          document.getElementById('reason_look_work').value = "1";
+      } else if (selectedValue === "Other") {
+          document.getElementById('reason_schools_far').value = "0";
+          document.getElementById('reason_cannot_cope').value = "0";
+          document.getElementById('reason_look_work').value = "0";
+      }
+      
+  }
+
+  function updateSchoolAttendedValues() {
+      var selectElement = document.getElementById('school_attended');
+      var selectedValue = selectElement.value;
+      
+      if (selectedValue === "Private") {
+          document.getElementById('school_attended_public').value = "0";
+          document.getElementById('school_attended_private').value = "1";
+      } else if (selectedValue === "Public") {
+          document.getElementById('school_attended_public').value = "1";
+          document.getElementById('school_attended_private').value = "0";
+      }
+  }
+
+  function updateCommunityTypeValues() {
+      var selectElement = document.getElementById('community_type');
+      var selectedValue = selectElement.value;
+      
+      if (selectedValue === "Rural") {
+          document.getElementById('community_rural').value = "1";
+          document.getElementById('community_urban').value = "0";
+      } else if (selectedValue === "Urban") {
+        document.getElementById('community_rural').value = "0";
+          document.getElementById('community_urban').value = "1";
+      }
+  }
+  </script>
+<script>
+  // JavaScript code to set the value of gender_feature based on the gender
+  var gender = "{{student.gender}}"; 
+
+  if (gender.toLowerCase() === "female") {
+      document.getElementById("gender_feature").value = "0";
+  } else if (gender.toLowerCase() === "male") {
+      document.getElementById("gender_feature").value = "1";
+  } else {
+      console.error("Invalid gender value.");
+  }
+
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,1635 @@
+﻿id,municipality_name,province_id_id
+1,Adams,2
+2,Bacarra,2
+3,Badoc,2
+4,Bangui,2
+5,City of Batac,2
+6,Burgos,2
+7,Carasi,2
+8,Currimao,2
+9,Dingras,2
+10,Dumalneg,2
+11,Banna,2
+12,City of Laoag,2
+13,Marcos,2
+14,Nueva Era,2
+15,Pagudpud,2
+16,Paoay,2
+17,Pasuquin,2
+18,Piddig,2
+19,Pinili,2
+20,San Nicolas,2
+21,Sarrat,2
+22,Solsona,2
+23,Vintar,2
+24,Alilem,3
+25,Banayoyo,3
+26,Bantay,3
+27,Burgos,3
+28,Cabugao,3
+29,City of Candon,3
+30,Caoayan,3
+31,Cervantes,3
+32,Galimuyod,3
+33,Gregorio del Pilar,3
+34,Lidlidda,3
+35,Magsingal,3
+36,Nagbukel,3
+37,Narvacan,3
+38,Quirino,3
+39,Salcedo,3
+40,San Emilio,3
+41,San Esteban,3
+42,San Ildefonso,3
+43,San Juan,3
+44,San Vicente,3
+45,Santa,3
+46,Santa Catalina,3
+47,Santa Cruz,3
+48,Santa Lucia,3
+49,Santa Maria,3
+50,Santiago,3
+51,Santo Domingo,3
+52,Sigay,3
+53,Sinait,3
+54,Sugpon,3
+55,Suyo,3
+56,Tagudin,3
+57,City of Vigan,3
+58,Agoo,4
+59,Aringay,4
+60,Bacnotan,4
+61,Bagulin,4
+62,Balaoan,4
+63,Bangar,4
+64,Bauang,4
+65,Burgos,4
+66,Caba,4
+67,Luna,4
+68,Naguilian,4
+69,Pugo,4
+70,Rosario,4
+71,City of San Fernando,4
+72,San Gabriel,4
+73,San Juan,4
+74,Santo Tomas,4
+75,Santol,4
+76,Sudipen,4
+77,Tubao,4
+78,Agno,5
+79,Aguilar,5
+80,City of Alaminos,5
+81,Alcala,5
+82,Anda,5
+83,Asingan,5
+84,Balungao,5
+85,Bani,5
+86,Basista,5
+87,Bautista,5
+88,Bayambang,5
+89,Binalonan,5
+90,Binmaley,5
+91,Bolinao,5
+92,Bugallon,5
+93,Burgos,5
+94,Calasiao,5
+95,City of Dagupan,5
+96,Dasol,5
+97,Infanta,5
+98,Labrador,5
+99,Lingayen,5
+100,Mabini,5
+101,Malasiqui,5
+102,Manaoag,5
+103,Mangaldan,5
+104,Mangatarem,5
+105,Mapandan,5
+106,Natividad,5
+107,Pozorrubio,5
+108,Rosales,5
+109,City of San Carlos,5
+110,San Fabian,5
+111,San Jacinto,5
+112,San Manuel,5
+113,San Nicolas,5
+114,San Quintin,5
+115,Santa Barbara,5
+116,Santa Maria,5
+117,Santo Tomas,5
+118,Sison,5
+119,Sual,5
+120,Tayug,5
+121,Umingan,5
+122,Urbiztondo,5
+123,City of Urdaneta,5
+124,Villasis,5
+125,Laoac,5
+126,Basco,6
+127,Itbayat,6
+128,Ivana,6
+129,Mahatao,6
+130,Sabtang,6
+131,Uyugan,6
+132,Abulug,7
+133,Alcala,7
+134,Allacapan,7
+135,Amulung,7
+136,Aparri,7
+137,Baggao,7
+138,Ballesteros,7
+139,Buguey,7
+140,Calayan,7
+141,Camalaniugan,7
+142,Claveria,7
+143,Enrile,7
+144,Gattaran,7
+145,Gonzaga,7
+146,Iguig,7
+147,Lal-Lo,7
+148,Lasam,7
+149,Pamplona,7
+150,Peñablanca,7
+151,Piat,7
+152,Rizal,7
+153,Sanchez-Mira,7
+154,Santa Ana,7
+155,Santa Praxedes,7
+156,Santa Teresita,7
+157,Santo Niño,7
+158,Solana,7
+159,Tuao,7
+160,Tuguegarao City,7
+161,Alicia,8
+162,Angadanan,8
+163,Aurora,8
+164,Benito Soliven,8
+165,Burgos,8
+166,Cabagan,8
+167,Cabatuan,8
+168,City of Cauayan,8
+169,Cordon,8
+170,Dinapigue,8
+171,Divilacan,8
+172,Echague,8
+173,Gamu,8
+174,City of Ilagan,8
+175,Jones,8
+176,Luna,8
+177,Maconacon,8
+178,Delfin Albano,8
+179,Mallig,8
+180,Naguilian,8
+181,Palanan,8
+182,Quezon,8
+183,Quirino,8
+184,Ramon,8
+185,Reina Mercedes,8
+186,Roxas,8
+187,San Agustin,8
+188,San Guillermo,8
+189,San Isidro,8
+190,San Manuel,8
+191,San Mariano,8
+192,San Mateo,8
+193,San Pablo,8
+194,Santa Maria,8
+195,City of Santiago,8
+196,Santo Tomas,8
+197,Tumauini,8
+198,Ambaguio,9
+199,Aritao,9
+200,Bagabag,9
+201,Bambang,9
+202,Bayombong,9
+203,Diadi,9
+204,Dupax del Norte,9
+205,Dupax del Sur,9
+206,Kasibu,9
+207,Kayapa,9
+208,Quezon,9
+209,Santa Fe,9
+210,Solano,9
+211,Villaverde,9
+212,Alfonso Castaneda,9
+213,Aglipay,10
+214,Cabarroguis,10
+215,Diffun,10
+216,Maddela,10
+217,Saguday,10
+218,Nagtipunan,10
+219,Abucay,11
+220,Bagac,11
+221,City of Balanga,11
+222,Dinalupihan,11
+223,Hermosa,11
+224,Limay,11
+225,Mariveles,11
+226,Morong,11
+227,Orani,11
+228,Orion,11
+229,Pilar,11
+230,Samal,11
+231,Angat,12
+232,Balagtas,12
+233,Baliuag,12
+234,Bocaue,12
+235,Bulacan,12
+236,Bustos,12
+237,Calumpit,12
+238,Guiguinto,12
+239,Hagonoy,12
+240,City of Malolos,12
+241,Marilao,12
+242,City of Meycauayan,12
+243,Norzagaray,12
+244,Obando,12
+245,Pandi,12
+246,Paombong,12
+247,Plaridel,12
+248,Pulilan,12
+249,San Ildefonso,12
+250,City of San Jose Del Monte,12
+251,San Miguel,12
+252,San Rafael,12
+253,Santa Maria,12
+254,Doña Remedios Trinidad,12
+255,Aliaga,13
+256,Bongabon,13
+257,City of Cabanatuan,13
+258,Cabiao,13
+259,Carranglan,13
+260,Cuyapo,13
+261,Gabaldon,13
+262,City of Gapan,13
+263,General Mamerto Natividad,13
+264,General Tinio,13
+265,Guimba,13
+266,Jaen,13
+267,Laur,13
+268,Licab,13
+269,Llanera,13
+270,Lupao,13
+271,Science City of Muñoz,13
+272,Nampicuan,13
+273,City of Palayan,13
+274,Pantabangan,13
+275,Peñaranda,13
+276,Quezon,13
+277,Rizal,13
+278,San Antonio,13
+279,San Isidro,13
+280,San Jose City,13
+281,San Leonardo,13
+282,Santa Rosa,13
+283,Santo Domingo,13
+284,Talavera,13
+285,Talugtug,13
+286,Zaragoza,13
+287,City of Angeles,14
+288,Apalit,14
+289,Arayat,14
+290,Bacolor,14
+291,Candaba,14
+292,Floridablanca,14
+293,Guagua,14
+294,Lubao,14
+295,Mabalacat City,14
+296,Macabebe,14
+297,Magalang,14
+298,Masantol,14
+299,Mexico,14
+300,Minalin,14
+301,Porac,14
+302,City of San Fernando,14
+303,San Luis,14
+304,San Simon,14
+305,Santa Ana,14
+306,Santa Rita,14
+307,Santo Tomas,14
+308,Sasmuan,14
+309,Anao,15
+310,Bamban,15
+311,Camiling,15
+312,Capas,15
+313,Concepcion,15
+314,Gerona,15
+315,La Paz,15
+316,Mayantoc,15
+317,Moncada,15
+318,Paniqui,15
+319,Pura,15
+320,Ramos,15
+321,San Clemente,15
+322,San Manuel,15
+323,Santa Ignacia,15
+324,City of Tarlac,15
+325,Victoria,15
+326,San Jose,15
+327,Botolan,16
+328,Cabangan,16
+329,Candelaria,16
+330,Castillejos,16
+331,Iba,16
+332,Masinloc,16
+333,City of Olongapo,16
+334,Palauig,16
+335,San Antonio,16
+336,San Felipe,16
+337,San Marcelino,16
+338,San Narciso,16
+339,Santa Cruz,16
+340,Subic,16
+341,Baler,17
+342,Casiguran,17
+343,Dilasag,17
+344,Dinalungan,17
+345,Dingalan,17
+346,Dipaculao,17
+347,Maria Aurora,17
+348,San Luis,17
+349,Agoncillo,18
+350,Alitagtag,18
+351,Balayan,18
+352,Balete,18
+353,Batangas City,18
+354,Bauan,18
+355,Calaca,18
+356,Calatagan,18
+357,Cuenca,18
+358,Ibaan,18
+359,Laurel,18
+360,Lemery,18
+361,Lian,18
+362,City of Lipa,18
+363,Lobo,18
+364,Mabini,18
+365,Malvar,18
+366,Mataasnakahoy,18
+367,Nasugbu,18
+368,Padre Garcia,18
+369,Rosario,18
+370,San Jose,18
+371,San Juan,18
+372,San Luis,18
+373,San Nicolas,18
+374,San Pascual,18
+375,Santa Teresita,18
+376,City of Sto. Tomas,18
+377,Taal,18
+378,Talisay,18
+379,City of Tanauan,18
+380,Taysan,18
+381,Tingloy,18
+382,Tuy,18
+383,Alfonso,19
+384,Amadeo,19
+385,City of Bacoor,19
+386,Carmona,19
+387,City of Cavite,19
+388,City of Dasmariñas,19
+389,General Emilio Aguinaldo,19
+390,City of General Trias,19
+391,City of Imus,19
+392,Indang,19
+393,Kawit,19
+394,Magallanes,19
+395,Maragondon,19
+396,Mendez,19
+397,Naic,19
+398,Noveleta,19
+399,Rosario,19
+400,Silang,19
+401,City of Tagaytay,19
+402,Tanza,19
+403,Ternate,19
+404,City of Trece Martires,19
+405,Gen. Mariano Alvarez,19
+406,Alaminos,20
+407,Bay,20
+408,City of Biñan,20
+409,City of Cabuyao,20
+410,City of Calamba,20
+411,Calauan,20
+412,Cavinti,20
+413,Famy,20
+414,Kalayaan,20
+415,Liliw,20
+416,Los Baños,20
+417,Luisiana,20
+418,Lumban,20
+419,Mabitac,20
+420,Magdalena,20
+421,Majayjay,20
+422,Nagcarlan,20
+423,Paete,20
+424,Pagsanjan,20
+425,Pakil,20
+426,Pangil,20
+427,Pila,20
+428,Rizal,20
+429,City of San Pablo,20
+430,City of San Pedro,20
+431,Santa Cruz,20
+432,Santa Maria,20
+433,City of Santa Rosa,20
+434,Siniloan,20
+435,Victoria,20
+436,Agdangan,21
+437,Alabat,21
+438,Atimonan,21
+439,Buenavista,21
+440,Burdeos,21
+441,Calauag,21
+442,Candelaria,21
+443,Catanauan,21
+444,Dolores,21
+445,General Luna,21
+446,General Nakar,21
+447,Guinayangan,21
+448,Gumaca,21
+449,Infanta,21
+450,Jomalig,21
+451,Lopez,21
+452,Lucban,21
+453,City of Lucena,21
+454,Macalelon,21
+455,Mauban,21
+456,Mulanay,21
+457,Padre Burgos,21
+458,Pagbilao,21
+459,Panukulan,21
+460,Patnanungan,21
+461,Perez,21
+462,Pitogo,21
+463,Plaridel,21
+464,Polillo,21
+465,Quezon,21
+466,Real,21
+467,Sampaloc,21
+468,San Andres,21
+469,San Antonio,21
+470,San Francisco,21
+471,San Narciso,21
+472,Sariaya,21
+473,Tagkawayan,21
+474,City of Tayabas,21
+475,Tiaong,21
+476,Unisan,21
+477,Angono,22
+478,City of Antipolo,22
+479,Baras,22
+480,Binangonan,22
+481,Cainta,22
+482,Cardona,22
+483,Jala-Jala,22
+484,Rodriguez,22
+485,Morong,22
+486,Pililla,22
+487,San Mateo,22
+488,Tanay,22
+489,Taytay,22
+490,Teresa,22
+491,Boac,23
+492,Buenavista,23
+493,Gasan,23
+494,Mogpog,23
+495,Santa Cruz,23
+496,Torrijos,23
+497,Abra De Ilog,24
+498,Calintaan,24
+499,Looc,24
+500,Lubang,24
+501,Magsaysay,24
+502,Mamburao,24
+503,Paluan,24
+504,Rizal,24
+505,Sablayan,24
+506,San Jose,24
+507,Santa Cruz,24
+508,Baco,25
+509,Bansud,25
+510,Bongabong,25
+511,Bulalacao,25
+512,City of Calapan,25
+513,Gloria,25
+514,Mansalay,25
+515,Naujan,25
+516,Pinamalayan,25
+517,Pola,25
+518,Puerto Galera,25
+519,Roxas,25
+520,San Teodoro,25
+521,Socorro,25
+522,Victoria,25
+523,Aborlan,26
+524,Agutaya,26
+525,Araceli,26
+526,Balabac,26
+527,Bataraza,26
+528,Brooke'S Point,26
+529,Busuanga,26
+530,Cagayancillo,26
+531,Coron,26
+532,Cuyo,26
+533,Dumaran,26
+534,El Nido,26
+535,Linapacan,26
+536,Magsaysay,26
+537,Narra,26
+538,City of Puerto Princesa,26
+539,Quezon,26
+540,Roxas,26
+541,San Vicente,26
+542,Taytay,26
+543,Kalayaan,26
+544,Culion,26
+545,Rizal,26
+546,Sofronio Española,26
+547,Alcantara,27
+548,Banton,27
+549,Cajidiocan,27
+550,Calatrava,27
+551,Concepcion,27
+552,Corcuera,27
+553,Looc,27
+554,Magdiwang,27
+555,Odiongan,27
+556,Romblon,27
+557,San Agustin,27
+558,San Andres,27
+559,San Fernando,27
+560,San Jose,27
+561,Santa Fe,27
+562,Ferrol,27
+563,Santa Maria,27
+564,Bacacay,28
+565,Camalig,28
+566,Daraga,28
+567,Guinobatan,28
+568,Jovellar,28
+569,City of Legazpi,28
+570,Libon,28
+571,City of Ligao,28
+572,Malilipot,28
+573,Malinao,28
+574,Manito,28
+575,Oas,28
+576,Pio Duran,28
+577,Polangui,28
+578,Rapu-Rapu,28
+579,Santo Domingo,28
+580,City of Tabaco,28
+581,Tiwi,28
+582,Basud,29
+583,Capalonga,29
+584,Daet,29
+585,San Lorenzo Ruiz,29
+586,Jose Panganiban,29
+587,Labo,29
+588,Mercedes,29
+589,Paracale,29
+590,San Vicente,29
+591,Santa Elena,29
+592,Talisay,29
+593,Vinzons,29
+594,Baao,30
+595,Balatan,30
+596,Bato,30
+597,Bombon,30
+598,Buhi,30
+599,Bula,30
+600,Cabusao,30
+601,Calabanga,30
+602,Camaligan,30
+603,Canaman,30
+604,Caramoan,30
+605,Del Gallego,30
+606,Gainza,30
+607,Garchitorena,30
+608,Goa,30
+609,City of Iriga,30
+610,Lagonoy,30
+611,Libmanan,30
+612,Lupi,30
+613,Magarao,30
+614,Milaor,30
+615,Minalabac,30
+616,Nabua,30
+617,City of Naga,30
+618,Ocampo,30
+619,Pamplona,30
+620,Pasacao,30
+621,Pili,30
+622,Presentacion,30
+623,Ragay,30
+624,Sagñay,30
+625,San Fernando,30
+626,San Jose,30
+627,Sipocot,30
+628,Siruma,30
+629,Tigaon,30
+630,Tinambac,30
+631,Bagamanoc,31
+632,Baras,31
+633,Bato,31
+634,Caramoran,31
+635,Gigmoto,31
+636,Pandan,31
+637,Panganiban,31
+638,San Andres,31
+639,San Miguel,31
+640,Viga,31
+641,Virac,31
+642,Aroroy,32
+643,Baleno,32
+644,Balud,32
+645,Batuan,32
+646,Cataingan,32
+647,Cawayan,32
+648,Claveria,32
+649,Dimasalang,32
+650,Esperanza,32
+651,Mandaon,32
+652,City of Masbate,32
+653,Milagros,32
+654,Mobo,32
+655,Monreal,32
+656,Palanas,32
+657,Pio V. Corpuz,32
+658,Placer,32
+659,San Fernando,32
+660,San Jacinto,32
+661,San Pascual,32
+662,Uson,32
+663,Barcelona,33
+664,Bulan,33
+665,Bulusan,33
+666,Casiguran,33
+667,Castilla,33
+668,Donsol,33
+669,Gubat,33
+670,Irosin,33
+671,Juban,33
+672,Magallanes,33
+673,Matnog,33
+674,Pilar,33
+675,Prieto Diaz,33
+676,Santa Magdalena,33
+677,City of Sorsogon,33
+678,Altavas,34
+679,Balete,34
+680,Banga,34
+681,Batan,34
+682,Buruanga,34
+683,Ibajay,34
+684,Kalibo,34
+685,Lezo,34
+686,Libacao,34
+687,Madalag,34
+688,Makato,34
+689,Malay,34
+690,Malinao,34
+691,Nabas,34
+692,New Washington,34
+693,Numancia,34
+694,Tangalan,34
+695,Anini-Y,35
+696,Barbaza,35
+697,Belison,35
+698,Bugasong,35
+699,Caluya,35
+700,Culasi,35
+701,Tobias Fornier,35
+702,Hamtic,35
+703,Laua-An,35
+704,Libertad,35
+705,Pandan,35
+706,Patnongon,35
+707,San Jose,35
+708,San Remigio,35
+709,Sebaste,35
+710,Sibalom,35
+711,Tibiao,35
+712,Valderrama,35
+713,Cuartero,36
+714,Dao,36
+715,Dumalag,36
+716,Dumarao,36
+717,Ivisan,36
+718,Jamindan,36
+719,Ma-Ayon,36
+720,Mambusao,36
+721,Panay,36
+722,Panitan,36
+723,Pilar,36
+724,Pontevedra,36
+725,President Roxas,36
+726,City of Roxas,36
+727,Sapi-An,36
+728,Sigma,36
+729,Tapaz,36
+730,Ajuy,37
+731,Alimodian,37
+732,Anilao,37
+733,Badiangan,37
+734,Balasan,37
+735,Banate,37
+736,Barotac Nuevo,37
+737,Barotac Viejo,37
+738,Batad,37
+739,Bingawan,37
+740,Cabatuan,37
+741,Calinog,37
+742,Carles,37
+743,Concepcion,37
+744,Dingle,37
+745,Dueñas,37
+746,Dumangas,37
+747,Estancia,37
+748,Guimbal,37
+749,Igbaras,37
+750,City of Iloilo,37
+751,Janiuay,37
+752,Lambunao,37
+753,Leganes,37
+754,Lemery,37
+755,Leon,37
+756,Maasin,37
+757,Miagao,37
+758,Mina,37
+759,New Lucena,37
+760,Oton,37
+761,City of Passi,37
+762,Pavia,37
+763,Pototan,37
+764,San Dionisio,37
+765,San Enrique,37
+766,San Joaquin,37
+767,San Miguel,37
+768,San Rafael,37
+769,Santa Barbara,37
+770,Sara,37
+771,Tigbauan,37
+772,Tubungan,37
+773,Zarraga,37
+774,City of Bacolod,38
+775,City of Bago,38
+776,Binalbagan,38
+777,City of Cadiz,38
+778,Calatrava,38
+779,Candoni,38
+780,Cauayan,38
+781,Enrique B. Magalona,38
+782,City of Escalante,38
+783,City of Himamaylan,38
+784,Hinigaran,38
+785,Hinoba-an,38
+786,Ilog,38
+787,Isabela,38
+788,City of Kabankalan,38
+789,City of La Carlota,38
+790,La Castellana,38
+791,Manapla,38
+792,Moises Padilla,38
+793,Murcia,38
+794,Pontevedra,38
+795,Pulupandan,38
+796,City of Sagay,38
+797,City of San Carlos,38
+798,San Enrique,38
+799,City of Silay,38
+800,City of Sipalay,38
+801,City of Talisay,38
+802,Toboso,38
+803,Valladolid,38
+804,City of Victorias,38
+805,Salvador Benedicto,38
+806,Buenavista,39
+807,Jordan,39
+808,Nueva Valencia,39
+809,San Lorenzo,39
+810,Sibunag,39
+811,Alburquerque,40
+812,Alicia,40
+813,Anda,40
+814,Antequera,40
+815,Baclayon,40
+816,Balilihan,40
+817,Batuan,40
+818,Bilar,40
+819,Buenavista,40
+820,Calape,40
+821,Candijay,40
+822,Carmen,40
+823,Catigbian,40
+824,Clarin,40
+825,Corella,40
+826,Cortes,40
+827,Dagohoy,40
+828,Danao,40
+829,Dauis,40
+830,Dimiao,40
+831,Duero,40
+832,Garcia Hernandez,40
+833,Guindulman,40
+834,Inabanga,40
+835,Jagna,40
+836,Getafe,40
+837,Lila,40
+838,Loay,40
+839,Loboc,40
+840,Loon,40
+841,Mabini,40
+842,Maribojoc,40
+843,Panglao,40
+844,Pilar,40
+845,Pres. Carlos P. Garcia,40
+846,Sagbayan,40
+847,San Isidro,40
+848,San Miguel,40
+849,Sevilla,40
+850,Sierra Bullones,40
+851,Sikatuna,40
+852,City of Tagbilaran,40
+853,Talibon,40
+854,Trinidad,40
+855,Tubigon,40
+856,Ubay,40
+857,Valencia,40
+858,Bien Unido,40
+859,Alcantara,41
+860,Alcoy,41
+861,Alegria,41
+862,Aloguinsan,41
+863,Argao,41
+864,Asturias,41
+865,Badian,41
+866,Balamban,41
+867,Bantayan,41
+868,Barili,41
+869,City of Bogo,41
+870,Boljoon,41
+871,Borbon,41
+872,City of Carcar,41
+873,Carmen,41
+874,Catmon,41
+875,City of Cebu,41
+876,Compostela,41
+877,Consolacion,41
+878,Cordova,41
+879,Daanbantayan,41
+880,Dalaguete,41
+881,Danao City,41
+882,Dumanjug,41
+883,Ginatilan,41
+884,City of Lapu-Lapu,41
+885,Liloan,41
+886,Madridejos,41
+887,Malabuyoc,41
+888,City of Mandaue,41
+889,Medellin,41
+890,Minglanilla,41
+891,Moalboal,41
+892,City of Naga,41
+893,Oslob,41
+894,Pilar,41
+895,Pinamungajan,41
+896,Poro,41
+897,Ronda,41
+898,Samboan,41
+899,San Fernando,41
+900,San Francisco,41
+901,San Remigio,41
+902,Santa Fe,41
+903,Santander,41
+904,Sibonga,41
+905,Sogod,41
+906,Tabogon,41
+907,Tabuelan,41
+908,City of Talisay,41
+909,City of Toledo,41
+910,Tuburan,41
+911,Tudela,41
+912,Amlan,42
+913,Ayungon,42
+914,Bacong,42
+915,City of Bais,42
+916,Basay,42
+917,City of Bayawan,42
+918,Bindoy,42
+919,City of Canlaon,42
+920,Dauin,42
+921,City of Dumaguete,42
+922,City of Guihulngan,42
+923,Jimalalud,42
+924,La Libertad,42
+925,Mabinay,42
+926,Manjuyod,42
+927,Pamplona,42
+928,San Jose,42
+929,Santa Catalina,42
+930,Siaton,42
+931,Sibulan,42
+932,City of Tanjay,42
+933,Tayasan,42
+934,Valencia,42
+935,Vallehermoso,42
+936,Zamboanguita,42
+937,Enrique Villanueva,43
+938,Larena,43
+939,Lazi,43
+940,Maria,43
+941,San Juan,43
+942,Siquijor,43
+943,Arteche,44
+944,Balangiga,44
+945,Balangkayan,44
+946,City of Borongan,44
+947,Can-Avid,44
+948,Dolores,44
+949,General Macarthur,44
+950,Giporlos,44
+951,Guiuan,44
+952,Hernani,44
+953,Jipapad,44
+954,Lawaan,44
+955,Llorente,44
+956,Maslog,44
+957,Maydolong,44
+958,Mercedes,44
+959,Oras,44
+960,Quinapondan,44
+961,Salcedo,44
+962,San Julian,44
+963,San Policarpo,44
+964,Sulat,44
+965,Taft,44
+966,Abuyog,45
+967,Alangalang,45
+968,Albuera,45
+969,Babatngon,45
+970,Barugo,45
+971,Bato,45
+972,City of Baybay,45
+973,Burauen,45
+974,Calubian,45
+975,Capoocan,45
+976,Carigara,45
+977,Dagami,45
+978,Dulag,45
+979,Hilongos,45
+980,Hindang,45
+981,Inopacan,45
+982,Isabel,45
+983,Jaro,45
+984,Javier,45
+985,Julita,45
+986,Kananga,45
+987,La Paz,45
+988,Leyte,45
+989,Macarthur,45
+990,Mahaplag,45
+991,Matag-Ob,45
+992,Matalom,45
+993,Mayorga,45
+994,Merida,45
+995,Ormoc City,45
+996,Palo,45
+997,Palompon,45
+998,Pastrana,45
+999,San Isidro,45
+1000,San Miguel,45
+1001,Santa Fe,45
+1002,Tabango,45
+1003,Tabontabon,45
+1004,City of Tacloban,45
+1005,Tanauan,45
+1006,Tolosa,45
+1007,Tunga,45
+1008,Villaba,45
+1009,Allen,46
+1010,Biri,46
+1011,Bobon,46
+1012,Capul,46
+1013,Catarman,46
+1014,Catubig,46
+1015,Gamay,46
+1016,Laoang,46
+1017,Lapinig,46
+1018,Las Navas,46
+1019,Lavezares,46
+1020,Mapanas,46
+1021,Mondragon,46
+1022,Palapag,46
+1023,Pambujan,46
+1024,Rosario,46
+1025,San Antonio,46
+1026,San Isidro,46
+1027,San Jose,46
+1028,San Roque,46
+1029,San Vicente,46
+1030,Silvino Lobos,46
+1031,Victoria,46
+1032,Lope De Vega,46
+1033,Almagro,47
+1034,Basey,47
+1035,City of Calbayog,47
+1036,Calbiga,47
+1037,City of Catbalogan,47
+1038,Daram,47
+1039,Gandara,47
+1040,Hinabangan,47
+1041,Jiabong,47
+1042,Marabut,47
+1043,Matuguinao,47
+1044,Motiong,47
+1045,Pinabacdao,47
+1046,San Jose De Buan,47
+1047,San Sebastian,47
+1048,Santa Margarita,47
+1049,Santa Rita,47
+1050,Santo Niño,47
+1051,Talalora,47
+1052,Tarangnan,47
+1053,Villareal,47
+1054,Paranas,47
+1055,Zumarraga,47
+1056,Tagapul-An,47
+1057,San Jorge,47
+1058,Pagsanghan,47
+1059,Anahawan,48
+1060,Bontoc,48
+1061,Hinunangan,48
+1062,Hinundayan,48
+1063,Libagon,48
+1064,Liloan,48
+1065,City of Maasin,48
+1066,Macrohon,48
+1067,Malitbog,48
+1068,Padre Burgos,48
+1069,Pintuyan,48
+1070,Saint Bernard,48
+1071,San Francisco,48
+1072,San Juan,48
+1073,San Ricardo,48
+1074,Silago,48
+1075,Sogod,48
+1076,Tomas Oppus,48
+1077,Limasawa,48
+1078,Almeria,49
+1079,Biliran,49
+1080,Cabucgayan,49
+1081,Caibiran,49
+1082,Culaba,49
+1083,Kawayan,49
+1084,Maripipi,49
+1085,Naval,49
+1086,City of Dapitan,50
+1087,City of Dipolog,50
+1088,Katipunan,50
+1089,La Libertad,50
+1090,Labason,50
+1091,Liloy,50
+1092,Manukan,50
+1093,Mutia,50
+1094,Piñan,50
+1095,Polanco,50
+1096,Pres. Manuel A. Roxas,50
+1097,Rizal,50
+1098,Salug,50
+1099,Sergio Osmeña Sr.,50
+1100,Siayan,50
+1101,Sibuco,50
+1102,Sibutad,50
+1103,Sindangan,50
+1104,Siocon,50
+1105,Sirawai,50
+1106,Tampilisan,50
+1107,Jose Dalman,50
+1108,Gutalac,50
+1109,Baliguian,50
+1110,Godod,50
+1111,Bacungan,50
+1112,Kalawit,50
+1113,Aurora,51
+1114,Bayog,51
+1115,Dimataling,51
+1116,Dinas,51
+1117,Dumalinao,51
+1118,Dumingag,51
+1119,Kumalarang,51
+1120,Labangan,51
+1121,Lapuyan,51
+1122,Mahayag,51
+1123,Margosatubig,51
+1124,Midsalip,51
+1125,Molave,51
+1126,City of Pagadian,51
+1127,Ramon Magsaysay,51
+1128,San Miguel,51
+1129,San Pablo,51
+1130,Tabina,51
+1131,Tambulig,51
+1132,Tukuran,51
+1133,City of Zamboanga,51
+1134,Lakewood,51
+1135,Josefina,51
+1136,Pitogo,51
+1137,Sominot,51
+1138,Vincenzo A. Sagun,51
+1139,Guipos,51
+1140,Tigbao,51
+1141,Alicia,52
+1142,Buug,52
+1143,Diplahan,52
+1144,Imelda,52
+1145,Ipil,52
+1146,Kabasalan,52
+1147,Mabuhay,52
+1148,Malangas,52
+1149,Naga,52
+1150,Olutanga,52
+1151,Payao,52
+1152,Roseller Lim,52
+1153,Siay,52
+1154,Talusan,52
+1155,Titay,52
+1156,Tungawan,52
+1157,City of Isabela,52
+1158,Baungon,53
+1159,Damulog,53
+1160,Dangcagan,53
+1161,Don Carlos,53
+1162,Impasug-ong,53
+1163,Kadingilan,53
+1164,Kalilangan,53
+1165,Kibawe,53
+1166,Kitaotao,53
+1167,Lantapan,53
+1168,Libona,53
+1169,City of Malaybalay,53
+1170,Malitbog,53
+1171,Manolo Fortich,53
+1172,Maramag,53
+1173,Pangantucan,53
+1174,Quezon,53
+1175,San Fernando,53
+1176,Sumilao,53
+1177,Talakag,53
+1178,City of Valencia,53
+1179,Cabanglasan,53
+1180,Catarman,54
+1181,Guinsiliban,54
+1182,Mahinog,54
+1183,Mambajao,54
+1184,Sagay,54
+1185,Bacolod,55
+1186,Baloi,55
+1187,Baroy,55
+1188,City of Iligan,55
+1189,Kapatagan,55
+1190,Sultan Naga Dimaporo,55
+1191,Kauswagan,55
+1192,Kolambugan,55
+1193,Lala,55
+1194,Linamon,55
+1195,Magsaysay,55
+1196,Maigo,55
+1197,Matungao,55
+1198,Munai,55
+1199,Nunungan,55
+1200,Pantao Ragat,55
+1201,Poona Piagapo,55
+1202,Salvador,55
+1203,Sapad,55
+1204,Tagoloan,55
+1205,Tangcal,55
+1206,Tubod,55
+1207,Pantar,55
+1208,Aloran,56
+1209,Baliangao,56
+1210,Bonifacio,56
+1211,Calamba,56
+1212,Clarin,56
+1213,Concepcion,56
+1214,Jimenez,56
+1215,Lopez Jaena,56
+1216,City of Oroquieta,56
+1217,City of Ozamiz,56
+1218,Panaon,56
+1219,Plaridel,56
+1220,Sapang Dalaga,56
+1221,Sinacaban,56
+1222,City of Tangub,56
+1223,Tudela,56
+1224,Don Victoriano Chiongbian,56
+1225,Alubijid,57
+1226,Balingasag,57
+1227,Balingoan,57
+1228,Binuangan,57
+1229,City of Cagayan De Oro,57
+1230,Claveria,57
+1231,City of El Salvador,57
+1232,City of Gingoog,57
+1233,Gitagum,57
+1234,Initao,57
+1235,Jasaan,57
+1236,Kinoguitan,57
+1237,Lagonglong,57
+1238,Laguindingan,57
+1239,Libertad,57
+1240,Lugait,57
+1241,Magsaysay,57
+1242,Manticao,57
+1243,Medina,57
+1244,Naawan,57
+1245,Opol,57
+1246,Salay,57
+1247,Sugbongcogon,57
+1248,Tagoloan,57
+1249,Talisayan,57
+1250,Villanueva,57
+1251,Asuncion,58
+1252,Carmen,58
+1253,Kapalong,58
+1254,New Corella,58
+1255,City of Panabo,58
+1256,Island Garden City of Samal,58
+1257,Santo Tomas,58
+1258,City of Tagum,58
+1259,Talaingod,58
+1260,Braulio E. Dujali,58
+1261,San Isidro,58
+1262,Bansalan,59
+1263,City of Davao,59
+1264,City of Digos,59
+1265,Hagonoy,59
+1266,Kiblawan,59
+1267,Magsaysay,59
+1268,Malalag,59
+1269,Matanao,59
+1270,Padada,59
+1271,Santa Cruz,59
+1272,Sulop,59
+1273,Baganga,60
+1274,Banaybanay,60
+1275,Boston,60
+1276,Caraga,60
+1277,Cateel,60
+1278,Governor Generoso,60
+1279,Lupon,60
+1280,Manay,60
+1281,City of Mati,60
+1282,San Isidro,60
+1283,Tarragona,60
+1284,Compostela,61
+1285,Laak,61
+1286,Mabini,61
+1287,Maco,61
+1288,Maragusan,61
+1289,Mawab,61
+1290,Monkayo,61
+1291,Montevista,61
+1292,Nabunturan,61
+1293,New Bataan,61
+1294,Pantukan,61
+1295,Don Marcelino,62
+1296,Jose Abad Santos,62
+1297,Malita,62
+1298,Santa Maria,62
+1299,Sarangani,62
+1300,Alamada,63
+1301,Carmen,63
+1302,Kabacan,63
+1303,City of Kidapawan,63
+1304,Libungan,63
+1305,Magpet,63
+1306,Makilala,63
+1307,Matalam,63
+1308,Midsayap,63
+1309,M'Lang,63
+1310,Pigkawayan,63
+1311,Pikit,63
+1312,President Roxas,63
+1313,Tulunan,63
+1314,Antipas,63
+1315,Banisilan,63
+1316,Aleosan,63
+1317,Arakan,63
+1318,Banga,64
+1319,City of General Santos,64
+1320,City of Koronadal,64
+1321,Norala,64
+1322,Polomolok,64
+1323,Surallah,64
+1324,Tampakan,64
+1325,Tantangan,64
+1326,T'Boli,64
+1327,Tupi,64
+1328,Santo Niño,64
+1329,Lake Sebu,64
+1330,Bagumbayan,65
+1331,Columbio,65
+1332,Esperanza,65
+1333,Isulan,65
+1334,Kalamansig,65
+1335,Lebak,65
+1336,Lutayan,65
+1337,Lambayong,65
+1338,Palimbang,65
+1339,President Quirino,65
+1340,City of Tacurong,65
+1341,Sen. Ninoy Aquino,65
+1342,Alabel,66
+1343,Glan,66
+1344,Kiamba,66
+1345,Maasim,66
+1346,Maitum,66
+1347,Malapatan,66
+1348,Malungon,66
+1349,Cotabato City,66
+1350,Manila,1
+1351,Mandaluyong City,1
+1352,Marikina City,1
+1353,Pasig City,1
+1354,Quezon City,1
+1355,San Juan City,1
+1356,Caloocan City,1
+1357,Malabon City,1
+1358,Navotas City,1
+1359,Valenzuela City,1
+1360,Las Piñas City,1
+1361,Makati City,1
+1362,Muntinlupa City,1
+1363,Parañaque City,1
+1364,Pasay City,1
+1365,Pateros,1
+1366,Taguig City,1
+1367,Bangued,67
+1368,Boliney,67
+1369,Bucay,67
+1370,Bucloc,67
+1371,Daguioman,67
+1372,Danglas,67
+1373,Dolores,67
+1374,La Paz,67
+1375,Lacub,67
+1376,Lagangilang,67
+1377,Lagayan,67
+1378,Langiden,67
+1379,Licuan-Baay,67
+1380,Luba,67
+1381,Malibcong,67
+1382,Manabo,67
+1383,Peñarrubia,67
+1384,Pidigan,67
+1385,Pilar,67
+1386,Sallapadan,67
+1387,San Isidro,67
+1388,San Juan,67
+1389,San Quintin,67
+1390,Tayum,67
+1391,Tineg,67
+1392,Tubo,67
+1393,Villaviciosa,67
+1394,Atok,68
+1395,City of Baguio,68
+1396,Bakun,68
+1397,Bokod,68
+1398,Buguias,68
+1399,Itogon,68
+1400,Kabayan,68
+1401,Kapangan,68
+1402,Kibungan,68
+1403,La Trinidad,68
+1404,Mankayan,68
+1405,Sablan,68
+1406,Tuba,68
+1407,Tublay,68
+1408,Banaue,69
+1409,Hungduan,69
+1410,Kiangan,69
+1411,Lagawe,69
+1412,Lamut,69
+1413,Mayoyao,69
+1414,Alfonso Lista,69
+1415,Aguinaldo,69
+1416,Hingyon,69
+1417,Tinoc,69
+1418,Asipulo,69
+1419,Balbalan,70
+1420,Lubuagan,70
+1421,Pasil,70
+1422,Pinukpuk,70
+1423,Rizal,70
+1424,City of Tabuk,70
+1425,Tanudan,70
+1426,Tinglayan,70
+1427,Barlig,71
+1428,Bauko,71
+1429,Besao,71
+1430,Bontoc,71
+1431,Natonin,71
+1432,Paracelis,71
+1433,Sabangan,71
+1434,Sadanga,71
+1435,Sagada,71
+1436,Tadian,71
+1437,Calanasan,72
+1438,Conner,72
+1439,Flora,72
+1440,Kabugao,72
+1441,Luna,72
+1442,Pudtol,72
+1443,Santa Marcela,72
+1444,City of Lamitan,73
+1445,Lantawan,73
+1446,Maluso,73
+1447,Sumisip,73
+1448,Tipo-Tipo,73
+1449,Tuburan,73
+1450,Akbar,73
+1451,Al-Barka,73
+1452,Hadji Mohammad Ajul,73
+1453,Ungkaya Pukan,73
+1454,Hadji Muhtamad,73
+1455,Tabuan-Lasa,73
+1456,Bacolod-Kalawi,74
+1457,Balabagan,74
+1458,Balindong,74
+1459,Bayang,74
+1460,Binidayan,74
+1461,Bubong,74
+1462,Butig,74
+1463,Ganassi,74
+1464,Kapai,74
+1465,Lumba-Bayabao,74
+1466,Lumbatan,74
+1467,Madalum,74
+1468,Madamba,74
+1469,Malabang,74
+1470,Marantao,74
+1471,City of Marawi,74
+1472,Masiu,74
+1473,Mulondo,74
+1474,Pagayawan,74
+1475,Piagapo,74
+1476,Poona Bayabao,74
+1477,Pualas,74
+1478,Ditsaan-Ramain,74
+1479,Saguiaran,74
+1480,Tamparan,74
+1481,Taraka,74
+1482,Tubaran,74
+1483,Tugaya,74
+1484,Wao,74
+1485,Marogong,74
+1486,Calanogas,74
+1487,Buadiposo-Buntong,74
+1488,Maguing,74
+1489,Picong,74
+1490,Lumbayanague,74
+1491,Amai Manabilang,74
+1492,Tagoloan Ii,74
+1493,Kapatagan,74
+1494,Sultan Dumalondong,74
+1495,Lumbaca-Unayan,74
+1496,Ampatuan,75
+1497,Buldon,75
+1498,Buluan,75
+1499,Datu Paglas,75
+1500,Datu Piang,75
+1501,Datu Odin Sinsuat,75
+1502,Shariff Aguak,75
+1503,Matanog,75
+1504,Pagalungan,75
+1505,Parang,75
+1506,Sultan Kudarat,75
+1507,Sultan Sa Barongis,75
+1508,Kabuntalan,75
+1509,Upi,75
+1510,Talayan,75
+1511,South Upi,75
+1512,Barira,75
+1513,Gen. S.K. Pendatun,75
+1514,Mamasapano,75
+1515,Talitay,75
+1516,Pagagawan,75
+1517,Paglat,75
+1518,Sultan Mastura,75
+1519,Guindulungan,75
+1520,Datu Saudi-Ampatuan,75
+1521,Datu Unsay,75
+1522,Datu Abdullah Sangki,75
+1523,Rajah Buayan,75
+1524,Datu Blah T. Sinsuat,75
+1525,Datu Anggal Midtimbang,75
+1526,Mangudadatu,75
+1527,Pandag,75
+1528,Northern Kabuntalan,75
+1529,Datu Hoffer Ampatuan,75
+1530,Datu Salibo,75
+1531,Shariff Saydona Mustapha,75
+1532,Indanan,76
+1533,Jolo,76
+1534,Kalingalan Caluang,76
+1535,Luuk,76
+1536,Maimbung,76
+1537,Hadji Panglima Tahil,76
+1538,Old Panamao,76
+1539,Pangutaran,76
+1540,Parang,76
+1541,Pata,76
+1542,Patikul,76
+1543,Siasi,76
+1544,Talipao,76
+1545,Tapul,76
+1546,Tongkil,76
+1547,Panglima Estino,76
+1548,Lugus,76
+1549,Pandami,76
+1550,Omar,76
+1551,Panglima Sugala,77
+1552,Bongao (Capital),77
+1553,Mapun,77
+1554,Simunul,77
+1555,Sitangkai,77
+1556,South Ubian,77
+1557,Tandubas,77
+1558,Turtle Islands,77
+1559,Languyan,77
+1560,Sapa-Sapa,77
+1561,Sibutu,77
+1562,Buenavista,78
+1563,City of Butuan,78
+1564,City of Cabadbaran,78
+1565,Carmen,78
+1566,Jabonga,78
+1567,Kitcharao,78
+1568,Las Nieves,78
+1569,Magallanes,78
+1570,Nasipit,78
+1571,Santiago,78
+1572,Tubay,78
+1573,Remedios T. Romualdez,78
+1574,City of Bayugan,79
+1575,Bunawan,79
+1576,Esperanza,79
+1577,La Paz,79
+1578,Loreto,79
+1579,Prosperidad,79
+1580,Rosario,79
+1581,San Francisco,79
+1582,San Luis,79
+1583,Santa Josefa,79
+1584,Talacogon,79
+1585,Trento,79
+1586,Veruela,79
+1587,Sibagat,79
+1588,Alegria,80
+1589,Bacuag,80
+1590,Burgos,80
+1591,Claver,80
+1592,Dapa,80
+1593,Del Carmen,80
+1594,General Luna,80
+1595,Gigaquit,80
+1596,Mainit,80
+1597,Malimono,80
+1598,Pilar,80
+1599,Placer,80
+1600,San Benito,80
+1601,San Francisco,80
+1602,San Isidro,80
+1603,Santa Monica,80
+1604,Sison,80
+1605,Socorro,80
+1606,City of Surigao,80
+1607,Tagana-An,80
+1608,Tubod,80
+1609,Barobo,81
+1610,Bayabas,81
+1611,City of Bislig,81
+1612,Cagwait,81
+1613,Cantilan,81
+1614,Carmen,81
+1615,Carrascal,81
+1616,Cortes,81
+1617,Hinatuan,81
+1618,Lanuza,81
+1619,Lianga,81
+1620,Lingig,81
+1621,Madrid,81
+1622,Marihatag,81
+1623,San Agustin,81
+1624,San Miguel,81
+1625,Tagbina,81
+1626,Tago,81
+1627,City of Tandag,81
+1628,Basilisa,82
+1629,Cagdianao,82
+1630,Dinagat,82
+1631,Libjo,82
+1632,Loreto,82
+1633,San Jose,82
+1634,Tubajon,82

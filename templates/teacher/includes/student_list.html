@@ -1,0 +1,59 @@
+{% load static %}
+{% for i in admission %}
+<tr>
+   <td>{{i.student_id_id}}</td>
+   <td>
+      <h2 class="table-avatar">
+
+
+       <a href="" class="avatar avatar-sm mr-2">
+        <img class="avatar-img rounded-circle" src="{% if student.admin.profile_pic %}{{ student.admin.profile_pic.url }}{% else %}{% static 'assets/img/noimage.png' %}{% endif %}">
+      </a>
+
+         
+         <a href="{% url 'view_student_details' i.id %}">{{i.student_id.last_name|upper}},&nbsp{{i.student_id.first_name|upper}}</a>
+         
+      </h2>
+   </td>
+   <td>{{i.student_id.student.gender}}</td>
+   <td>{{i.student_age}}</td>
+   <td>{{i.student_id.student.mobile_no}}</td>
+   <td>{{i.municipality_id.municipality_name}}</td>
+   <td>{{i.learning_center_id.lc_name}}</td>
+   <td>{{i.program_id.name}}</td>
+   <td class="{% if i.admission_status == 'Registered' %} status-registered {% elif i.admission_status == 'Enrolled' %} status-enrolled {% elif i.admission_status == 'Completed' %} status-finished {% elif i.admission_status == 'Dropped' %} status-dropped {% endif %}">{{ i.admission_status }}</td>
+   <td class="text-center retention {% if i.retention_rate >= 75 %}high-retention{% elif i.retention_rate >= 50 %}medium-retention{% else %}low-retention{% endif %}">
+     {{i.retention_rate}}%
+     <div class="bar">
+        <div class="progress" style="width: {{i.retention_rate}}%;"></div>
+    </div>
+  </td>
+   <td class="text-center dropout {% if i.dropout_rate >= 75 %}high-dropout{% elif i.dropout_rate >= 50 %}medium-dropout{% else %}low-dropout{% endif %}">
+     {{i.dropout_rate}}%
+
+     <div class="bar">
+        <div class="progress" style="width: {{i.dropout_rate}}%;"></div>
+    </div>
+  </td>
+
+                           
+   <td class="text-right">
+  
+        <div class="actions">
+           <a href="{% url 'edit_studentadmission' i.id %}?sy_id={{ sy_id }}" class="btn btn-sm bg-success-light">
+           <i class="fas fa-pen-square" style="font-size:36px"></i>
+           </a>
+
+           <a class="btn btn-sm bg-danger-light delete-btn" data-id="">
+             <i class="fas fa-trash" ></i>
+           </a>
+        </div>
+  
+   </td>
+</tr>
+
+{% empty %}
+<tr>
+    <td colspan="7">No students found.</td>
+</tr>
+{% endfor %}

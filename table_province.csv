@@ -1,0 +1,83 @@
+﻿id,province_name,region_id_id
+1,Metro Manila,1
+2,Ilocos Norte,3
+3,Ilocos Sur,3
+4,La Union,3
+5,Pangasinan,3
+6,Batanes,4
+7,Cagayan,4
+8,Isabela,4
+9,Nueva Vizcaya,4
+10,Quirino,4
+11,Bataan,5
+12,Bulacan,5
+13,Nueva Ecija,5
+14,Pampanga,5
+15,Tarlac,5
+16,Zambales,5
+17,Aurora,5
+18,Batangas,6
+19,Cavite,6
+20,Laguna,6
+21,Quezon,6
+22,Rizal,6
+23,Marinduque,7
+24,Occidental Mindoro,7
+25,Oriental Mindoro,7
+26,Palawan,7
+27,Romblon,7
+28,Albay,8
+29,Camarines Norte,8
+30,Camarines Sur,8
+31,Catanduanes,8
+32,Masbate,8
+33,Sorsogon,8
+34,Aklan,9
+35,Antique,9
+36,Capiz,9
+37,Iloilo,9
+38,Negros Occidental,9
+39,Guimaras,9
+40,Bohol,10
+41,Cebu,10
+42,Negros Oriental,10
+43,Siquijor,10
+44,Eastern Samar,11
+45,Leyte,11
+46,Northern Samar,11
+47,Samar,11
+48,Southern Leyte,11
+49,Biliran,11
+50,Zamboanga del Norte,12
+51,Zamboanga del Sur,12
+52,Zamboanga Sibugay,12
+53,Bukidnon,13
+54,Camiguin,13
+55,Lanao del Norte,13
+56,Misamis Occidental,13
+57,Misamis Oriental,13
+58,Davao del Norte,14
+59,Davao del Sur,14
+60,Davao Oriental,14
+61,Davao de Oro,14
+62,Davao Occidental,14
+63,Cotabato,15
+64,South Cotabato,15
+65,Sultan Kudarat,15
+66,Sarangani,15
+67,Abra,2
+68,Benguet,2
+69,Ifugao,2
+70,Kalinga,2
+71,Mountain Province,2
+72,Apayao,2
+73,Basilan,17
+74,Lanao del Sur,17
+75,Maguindanao,17
+76,Sulu,17
+77,Tawi-Tawi,17
+78,Agusan del Norte,16
+79,Agusan del Sur,16
+80,Surigao del Norte,16
+81,Surigao del Sur,16
+82,Dinagat Islands,16

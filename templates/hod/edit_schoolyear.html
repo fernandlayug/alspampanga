@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row">
+    <div class="col-sm-12">
+       <div class="card">
+          <div class="card-body">
+             <form method="post" action="{% url 'update_schoolyear' %}" >
+                {% csrf_token %}
+                   <div class="col-12">
+                      <h5 class="form-title"><span>Edit School Year</span></h5>
+                   </div>
+
+                   {% include 'includes/messages.html' %}
+
+     
+                   <div class="col-sm-11">
+                      <div class="form-group">
+                         <label>Start of School Year</label>
+                         <input type="text" class="form-control" name="id" value= "{% for i in schoolyear %}{{i.id}}{% endfor %}"required hidden>
+                         <input type="date" class="form-control" name="sy_start" value= "{% for i in schoolyear %}{{i.sy_start|date:'Y-m-d'}}{% endfor %}"required>
+                         <br>
+                         <label>End of School Year</label>
+                         <input type="date" class="form-control" name="sy_end" value="{% for i in schoolyear %}{{i.sy_end|date:'Y-m-d'}}{% endfor %}" required>
+                      </div>
+                   </div>
+
+                   <div class="col-12">
+                      <button type="submit" class="btn btn-primary">Update School Year</button>
+                   </div>
+                
+             </form>
+          </div>
+       </div>
+    </div>
+ </div>
+
+{% endblock %}

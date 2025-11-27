@@ -1,0 +1,373 @@
+<script>
+$(document).ready(function() {
+
+
+if ($('#apexcharts-area').length > 0) {
+
+    var student_low = {{ student_low_risk }}
+    var student_moderate = {{ student_moderate_risk }}
+    var student_high = {{ student_high_risk }}
+
+    var options = {
+        series: [student_low, student_moderate, student_high],
+        chart: {
+        width: 550,
+        type: 'pie',
+      },
+      labels: ['Low Risk', 'Moderate Risk', 'High Risk'],
+      colors: ['#008000', '#FFA500',  '#FF0000'],
+      responsive: [{
+        breakpoint: 480,
+        options: {
+          chart: {
+            width: 200
+          },
+          legend: {
+            position: 'bottom'
+          }
+        }
+      }]
+      };
+var chart = new ApexCharts(
+    document.querySelector("#apexcharts-area"),
+    options
+);
+chart.render();
+}
+
+
+
+if ($('#student_gender_bar').length > 0) {
+
+var student_g_male = {{ student_gender_male }}
+var student_f_male = {{ student_gender_female }}
+
+var optionsBar = {
+    chart: {
+        type: 'bar',
+        height: 350,
+        width: '100%',
+        stacked: true,
+        toolbar: {
+            show: false
+        },
+    },
+    dataLabels: {
+        enabled: false
+    },
+    plotOptions: {
+        bar: {
+            columnWidth: '45%',
+        }
+    },
+    series: [{
+        name: "Boys",
+        color: '#19affb',
+        data: [student_g_male],
+    }, {
+        name: "Girls",
+        color: '#fdbb38',
+        data: [student_f_male],
+    }],
+    labels: [2024, 2025, 2026, 2027, 2028],
+    xaxis: {
+        labels: {
+            show: false
+        },
+        axisBorder: {
+            show: false
+        },
+        axisTicks: {
+            show: false
+        },
+    },
+    yaxis: {
+        axisBorder: {
+            show: false
+        },
+        axisTicks: {
+            show: false
+        },
+        labels: {
+            style: {
+                colors: '#777'
+            }
+        }
+    },
+    title: {
+        text: '',
+        align: 'left',
+        style: {
+            fontSize: '18px'
+        }
+    }
+
+}
+
+var chartBar = new ApexCharts(document.querySelector('#student_gender_bar'), optionsBar);
+chartBar.render();
+}
+
+
+
+if ($('#student_district_bar').length > 0) {
+
+    var district_labels = [];
+    var boys_counts = [];
+    var girls_counts = [];
+
+    {% for district, counts in admissions_per_district.items %}
+        district_labels.push('{{ district }}');
+        boys_counts.push({{ counts.boys }});
+        girls_counts.push({{ counts.girls }});
+    {% endfor %}
+    
+    var optionsBar = {
+        chart: {
+            type: 'bar',
+            height: 350,
+            width: '100%',
+            stacked: true,
+            toolbar: {
+                show: false
+            },
+        },
+        dataLabels: {
+            enabled: false
+        },
+        plotOptions: {
+            bar: {
+                columnWidth: '45%',
+            }
+        },
+        series: [{
+            name: "Boys",
+            color: '#19affb',
+            data: boys_counts,
+        }, {
+            name: "Girls",
+            color: '#fdbb38',
+            data: girls_counts,
+        }],
+        labels: district_labels,
+        xaxis: {
+            labels: {
+                show: false
+            },
+            axisBorder: {
+                show: false
+            },
+            axisTicks: {
+                show: false
+            },
+        },
+        yaxis: {
+            axisBorder: {
+                show: false
+            },
+            axisTicks: {
+                show: false
+            },
+            labels: {
+                style: {
+                    colors: '#777'
+                }
+            }
+        },
+        title: {
+            text: '',
+            align: 'left',
+            style: {
+                fontSize: '18px'
+            }
+        }
+    
+    }
+    
+    var chartBar = new ApexCharts(document.querySelector('#student_district_bar'), optionsBar);
+    chartBar.render();
+    }
+    
+
+
+if ($('#student_prediction_district').length > 0) {
+
+    var district_labels = [];
+    var high_counts = [];
+    var moderate_counts = [];
+    var low_counts = [];
+
+    {% for district, counts in admissions_per_district.items %}
+        district_labels.push('{{ district }}');
+        high_counts.push({{ counts.high_risk }});
+        moderate_counts.push({{ counts.moderate_risk }});
+        low_counts.push({{ counts.low_risk }});
+    {% endfor %}
+
+
+    var options = {
+        series: [{
+        name: 'High Risk',
+        data: high_counts,
+      }, {
+        name: 'Moderate Risk',
+        data: moderate_counts,
+      }, {
+        name: 'Low Risk',
+        data: low_counts,
+      }],
+        chart: {
+        type: 'bar',
+        height: 430
+      },
+
+     colors: ['#FF0000', '#FFA500', '#008000'],
+
+      plotOptions: {
+        bar: {
+          horizontal: true,
+          dataLabels: {
+            position: 'top',
+          },
+        }
+      },
+      dataLabels: {
+        enabled: true,
+        offsetX: -6,
+        style: {
+          fontSize: '12px',
+          colors: ['#fff']
+        }
+      },
+      stroke: {
+        show: true,
+        width: 1,
+        colors: ['#fff']
+      },
+      tooltip: {
+        shared: true,
+        intersect: false
+      },
+      xaxis: {
+        categories: district_labels,
+      },
+      };
+    
+    var chart = new ApexCharts(document.querySelector('#student_prediction_district'), options);
+    chart.render();
+    }
+
+   // var chart = new ApexCharts(document.querySelector("#chart"), options);
+   // chart.render();
+    
+   if ($('#livelihood_gender_bar').length > 0) {
+
+    var district_labels = [];
+    var boys = [];
+    var girls = [];
+  
+
+    {% for district, counts in livelihood_per_district.items %}
+        district_labels.push('{{ district }}');
+        boys.push({{ counts.boys }});
+        girls.push({{ counts.girls }});
+      
+    {% endfor %}
+
+
+    var options = {
+        series: [{
+        name: 'Boys',
+        data: boys,
+      }, {
+        name: 'Girls',
+        data: girls,
+      }],
+        chart: {
+        type: 'bar',
+        height: 430
+      },
+
+     colors: ['#19affb', '#fdbb38'],
+
+      plotOptions: {
+        bar: {
+          horizontal: true,
+          dataLabels: {
+            position: 'top',
+          },
+        }
+      },
+      dataLabels: {
+        enabled: true,
+        offsetX: -6,
+        style: {
+          fontSize: '12px',
+          colors: ['#fff']
+        }
+      },
+      stroke: {
+        show: true,
+        width: 1,
+        colors: ['#fff']
+      },
+      tooltip: {
+        shared: true,
+        intersect: false
+      },
+      xaxis: {
+        categories: district_labels,
+      },
+      };
+    
+    var chart = new ApexCharts(document.querySelector('#livelihood_gender_bar'), options);
+    chart.render();
+    }
+
+    if ($('#spline').length > 0) {
+          // Ensure the data is safe to use in JavaScript
+    var chartData = {
+        months: {{ chart_data.months|safe }},
+        total_males: {{ chart_data.total_males|safe }},
+        total_females: {{ chart_data.total_females|safe }}
+    };
+
+	  var options = {
+          series: [{
+          name: 'Male',
+          data: chartData.total_males
+        }, {
+          name: 'Female',
+          data: chartData.total_females
+        }],
+          chart: {
+          height: 350,
+          type: 'area'
+        },
+        dataLabels: {
+          enabled: false
+        },
+        stroke: {
+          curve: 'smooth'
+        },
+        xaxis: {
+          type: 'datetime',
+          categories:  chartData.months
+        },
+        tooltip: {
+          x: {
+            format: 'dd/MM/yy HH:mm'
+          },
+        },
+        };
+
+        var chart = new ApexCharts(document.querySelector("#spline"), options);
+        chart.render();
+      }
+      
+
+
+    
+
+});
+</script>

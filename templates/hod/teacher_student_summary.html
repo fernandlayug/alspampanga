@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="content container-fluid">
+  <div class="page-header">
+    <div class="row align-items-center">
+      <div class="col">
+        <h3 class="page-title">Faculty Student Summary</h3>
+        <ul class="breadcrumb">
+          <li class="breadcrumb-item"><a href="{% url 'hod_home' %}">Dashboard</a></li>
+          <li class="breadcrumb-item active">Summary</li>
+        </ul>
+      </div>
+
+      <div class="col-auto text-right float-right ml-auto">
+       <a href="{% url 'download_teacher_summary' %}?school_year={{ selected_school_year_id }}&district={{ selected_district_id }}"
+        class="btn btn-outline-primary mr-2">
+        <i class="fas fa-download"></i> Download Excel
+      </a>
+
+
+      </div>
+    </div>
+  </div>
+
+  {% include 'includes/messages.html' %}
+
+  <!-- FILTER ROW -->
+<form method="get" class="form-inline mb-3">
+  <div class="form-group mr-3">
+    <label for="school_year" class="mr-2"><strong>School Year:</strong></label>
+    <select name="school_year" id="school_year" class="form-control form-control-sm" onchange="this.form.submit()">
+      <option value="all" {% if selected_school_year_id == 'all' %}selected{% endif %}>All</option>
+      {% for sy in school_years %}
+        <option value="{{ sy.id }}" {% if selected_school_year_id|stringformat:'s' == sy.id|stringformat:'s' %}selected{% endif %}>
+          {{ sy.sy_start.year }} - {{ sy.sy_end.year }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="form-group mr-3">
+    <label for="district" class="mr-2"><strong>District:</strong></label>
+    <select name="district" id="district" class="form-control form-control-sm" onchange="this.form.submit()">
+      <option value="all" {% if selected_district_id == 'all' %}selected{% endif %}>All</option>
+      {% for d in districts %}
+        <option value="{{ d.id }}" {% if selected_district_id|stringformat:'s' == d.id|stringformat:'s' %}selected{% endif %}>
+          {{ d.districtname }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+</form>
+
+
+
+  <!-- TABLE -->
+  <div class="row">
+    <div class="col-sm-12">
+      <div class="card card-table">
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-hover table-center mb-0 datatable">
+              <thead class="table-dark text-center">
+                <tr>
+                  <th>Faculty</th>
+                  <th>District</th>
+                  <th>Total</th>
+                  <th>Male</th>
+                  <th>Female</th>
+                  <th>Potential</th>
+                  <th>Registered</th>
+                  <th>Enrolled in LIS</th>
+                  <th>Completer</th>
+                  <th>Non-Completer</th>
+                  <th>A&amp;E Registrants</th>
+                  <th>A&amp;E Takers</th>
+                  <th>Passer</th>
+                  <th>Non-Passer</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for f in faculty_summary %}
+                <tr>
+                  <!-- <td>
+                    <h2 class="table-avatar">
+                      {% if f.learning_center_id__faculty_id__profile_pic %}
+                      <a href="#" class="avatar avatar-sm mr-2">
+                        <img class="avatar-img rounded-circle" src="/{{ f.learning_center_id__faculty_id__profile_pic }}" alt="Faculty">
+                      </a>
+                      {% else %}
+                      <a href="#" class="avatar avatar-sm mr-2">
+                        <img class="avatar-img rounded-circle" src="{% static 'assets/img/noimage.png' %}" alt="No Image">
+                      </a>
+                      {% endif %}
+                      {{ f.learning_center_id__faculty_id__last_name|upper }}, {{ f.learning_center_id__faculty_id__first_name|upper }}
+                    </h2>
+                  </td> -->
+                  <td>
+                      <h2 class="table-avatar">
+                          {% if f.faculty_id__profile_pic %}
+                          <a href="#" class="avatar avatar-sm mr-2">
+                              <img class="avatar-img rounded-circle" src="/{{ f.faculty_id__profile_pic }}" alt="Faculty">
+                          </a>
+                          {% else %}
+                          <a href="#" class="avatar avatar-sm mr-2">
+                              <img class="avatar-img rounded-circle" src="{% static 'assets/img/noimage.png' %}" alt="No Image">
+                          </a>
+                          {% endif %}
+
+                          {{ f.faculty_id__last_name|upper }}, {{ f.faculty_id__first_name|upper }}
+
+                          <br>
+                    
+                      </h2>
+                  </td>
+
+
+                  <!-- ✅ New District Column -->
+                <td class="text-center">
+                        <small class="text-muted">
+                              {{ f.faculty_id__teacher__district_id__districtname }}
+                          </small>
+                </td>
+
+                  <td class="text-center">{{ f.total_students }}</td>
+                  <td class="text-center">{{ f.male_students }}</td>
+                  <td class="text-center">{{ f.female_students }}</td>
+                  <td class="text-center">{{ f.potential }}</td>
+                  <td class="text-center">{{ f.registered }}</td>
+                  <td class="text-center">{{ f.enrolled_in_lis }}</td>
+                  <td class="text-center">{{ f.completer }}</td>
+                  <td class="text-center">{{ f.noncompleter }}</td>
+                  <td class="text-center">{{ f.aeregistrants }}</td>
+                  <td class="text-center">{{ f.aetakers }}</td>
+                  <td class="text-center">{{ f.passer }}</td>
+                  <td class="text-center">{{ f.nonpasser }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                  <td colspan="13" class="text-center text-muted">No data available for this selection.</td>
+                </tr>
+                {% endfor %}
+                <tfoot>
+                <tr class="table-secondary fw-bold text-center">
+                  <td></td>
+                  <td class="text-end">Total:</td>
+                  <td>{{ total_students }}</td>
+                  <td>{{ total_male }}</td>
+                  <td>{{ total_female }}</td>
+                  <td>{{ total_potential }}</td>
+                  <td>{{ total_registered }}</td>
+                  <td>{{ total_enrolled_in_lis }}</td>
+                  <td>{{ total_completer }}</td>
+                  <td>{{ total_noncompleter }}</td>
+                  <td>{{ total_aeregistrants }}</td>
+                  <td>{{ total_aetakers }}</td>
+                  <td>{{ total_passer }}</td>
+                  <td>{{ total_nonpasser }}</td>
+                </tr>
+              </tfoot>
+
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

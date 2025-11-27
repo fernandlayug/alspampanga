@@ -1,0 +1,119 @@
+
+def HOME(request):
+    user = request.user  # logged-in teacher
+
+    # ----------------- Admissions Filter -----------------
+    school_years = School_Year.objects.all().order_by("-sy_start")
+    selected_school_year_id = request.GET.get("school_year")
+
+    if selected_school_year_id:
+        selected_school_year = School_Year.objects.get(id=selected_school_year_id)
+        # Filter admissions for this teacher and selected SY
+        admissions = Admission.objects.filter(
+            learning_center_id__faculty_id=user,
+            sy_id=selected_school_year
+        )
+    else:
+        # All admissions for this teacher
+        admissions = Admission.objects.filter(learning_center_id__faculty_id=user)
+        selected_school_year = None
+
+    # Student counts
+    student_counts = admissions.aggregate(
+        total=Count('id'),
+        enrolled=Count('id', filter=Q(admission_status="Enrolled")),
+        dropped=Count('id', filter=Q(admission_status="Dropped")),
+        completed=Count('id', filter=Q(admission_status="Completed")),
+        registered=Count('id', filter=Q(admission_status="Registered")),
+        # high_risk=Count('id', filter=Q(retention_rate__lte=30)),
+        # moderate_risk=Count('id', filter=Q(retention_rate__gt=30, retention_rate__lte=70)),
+        # low_risk=Count('id', filter=Q(retention_rate__gt=70, retention_rate__lte=100))
+    )
+
+    # Admissions per program by gender
+    programs = ProgramType.objects.filter(program_id=55)
+    admissions_per_program = {
+        program.programtype_name: {
+            'total': admissions.filter(programtype_id=program).count(),
+            'male': admissions.filter(programtype_id=program, gender=1).count(),
+            'female': admissions.filter(programtype_id=program, gender=0).count(),
+        }
+        for program in programs
+    }
+
+    # ----------------- Livelihood Filter -----------------
+    livelihood_years = (
+        Livelihood.objects.filter(faculty_id=user)
+        .annotate(year=ExtractYear("program_start"))
+        .values_list("year", flat=True)
+        .distinct()
+        .order_by("-year")
+    )
+
+    selected_livelihood_year = request.GET.get("livelihood_year")
+    if selected_livelihood_year and selected_livelihood_year != "all":
+        livelihood_qs = Livelihood.objects.filter(
+            faculty_id=user,
+            program_start__year=selected_livelihood_year
+        )
+    else:
+        livelihood_qs = Livelihood.objects.filter(faculty_id=user)
+        selected_livelihood_year = "all"
+
+    # Livelihood chart data
+    total_participants_per_month = livelihood_qs.annotate(
+        month=TruncMonth("program_start")
+    ).values("month").annotate(
+        total_male=Sum("participant_male"),
+        total_female=Sum("participant_female")
+    ).order_by("month")
+
+    chart_data = {
+        "months": [entry["month"].strftime("%Y-%m-%dT%H:%M:%S.%fZ") for entry in total_participants_per_month],
+        "total_males": [entry["total_male"] or 0 for entry in total_participants_per_month],
+        "total_females": [entry["total_female"] or 0 for entry in total_participants_per_month],
+    }
+        # Livelihood per program name (Boys vs Girls)
+    livelihood_per_program = (
+        livelihood_qs.values("livelihood_name")
+        .annotate(
+            boys=Sum("participant_male"),
+            girls=Sum("participant_female")
+        )
+        .order_by("livelihood_name")
+    )
+
+    livelihood_per_program_dict = {
+        entry["livelihood_name"]: {
+            "boys": entry["boys"] or 0,
+            "girls": entry["girls"] or 0,
+        }
+        for entry in livelihood_per_program
+    }
+
+    # Fetch school years
+    school_year = School_Year.objects.all()
+
+    context = {
+        'school_year': school_year,
+        'school_years': school_years,
+        'selected_school_year': selected_school_year.id if selected_school_year else None,
+
+        'student_count': student_counts['total'],
+        'student_count_enrolled': student_counts['enrolled'],
+        'student_count_dropped': student_counts['dropped'],
+        'student_count_completed': student_counts['completed'],
+        'student_count_registered': student_counts['registered'],
+        # 'student_count_high_risk': student_counts['high_risk'],
+        # 'student_count_moderate_risk': student_counts['moderate_risk'],
+        # 'student_count_low_risk': student_counts['low_risk'],
+
+        'admissions_per_program': admissions_per_program,
+
+        'livelihood_years': livelihood_years,
+        'selected_livelihood_year': selected_livelihood_year,
+        'chart_data': chart_data,
+        'livelihood_per_program': livelihood_per_program_dict,
+    }
+
+    return render(request, 'teacher/home.html', context)

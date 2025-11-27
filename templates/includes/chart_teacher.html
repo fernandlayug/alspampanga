@@ -1,0 +1,208 @@
+<script>
+$(document).ready(function() {
+    if ($('#apexcharts-area').length > 0) {
+
+        var student_potential = {{ student_count_potential }};
+        var student_registered = {{ student_count_registered }};
+        var student_enrolled_in_lis = {{ student_count_enrolled_in_lis }};
+        var student_completer = {{ student_count_completer }};
+        var student_noncompleter = {{ student_count_noncompleter }};
+        var student_aeregistrants = {{ student_count_aeregistrants }};
+        var student_aetakers = {{ student_count_aetakers }};   
+        var student_passer = {{ student_count_passer }};
+        var student_nonpasser = {{ student_count_nonpasser }};
+
+        var options = {
+            series: [
+                student_potential, 
+                student_registered, 
+                student_enrolled_in_lis, 
+                student_completer, 
+                student_noncompleter, 
+                student_aeregistrants, 
+                student_aetakers, 
+                student_passer, 
+                student_nonpasser
+            ],
+            chart: {
+                width: 500,
+                type: 'pie'
+            },
+            labels: [
+                'Potential', 
+                'Registered', 
+                'Enrolled in LIS', 
+                'Completer', 
+                'Non-Completer', 
+                'A&E Registrants', 
+                'A&E Takers', 
+                'Passer', 
+                'Non-Passer'
+            ],
+            colors: [
+                '#008000', '#FFA500', '#FF0000', 
+                '#1E90FF', '#800080', '#FFD700', 
+                '#00CED1', '#DC143C', '#808080'
+            ],
+            responsive: [{
+                breakpoint: 480,
+                options: {
+                    chart: { width: 200 },
+                    legend: { position: 'bottom' }
+                }
+            }]
+        };
+
+        var chart = new ApexCharts(
+            document.querySelector("#apexcharts-area"),
+            options
+        );
+        chart.render();
+    }
+
+    // ===================== BAR CHART (Students per Learning Center) =====================
+    if ($('#apexcharts-center').length > 0) {
+        var center_labels = [];
+        var male_counts = [];
+        var female_counts = [];
+
+        {% for item in students_per_center %}
+            center_labels.push('{{ item.learning_center_id__lc_name|escapejs }}');
+            male_counts.push({{ item.male_students }});
+            female_counts.push({{ item.female_students }});
+        {% endfor %}
+
+        var optionsCenter = {
+            series: [
+                { name: 'Male', data: male_counts },
+                { name: 'Female', data: female_counts }
+            ],
+            chart: {
+                type: 'bar',
+                height: 400
+            },
+            plotOptions: {
+                bar: {
+                    borderRadius: 5,
+                    horizontal: false,
+                    columnWidth: '45%'
+                }
+            },
+            dataLabels: {
+                enabled: true,
+                offsetY: -20,
+                style: {
+                    fontSize: '12px',
+                    colors: ["#304758"]
+                }
+            },
+            xaxis: {
+                categories: center_labels,
+                title: { text: 'Learning Centers' }
+            },
+            yaxis: {
+                title: { text: 'Number of Students' }
+            },
+            legend: {
+                position: 'top'
+            }
+        };
+
+        var chartCenter = new ApexCharts(document.querySelector("#apexcharts-center"), optionsCenter);
+        chartCenter.render();
+    }
+
+    // ===================== BAR CHART (ALS EST Participants) =====================
+    if ($('#livelihood_gender_bar').length > 0) {
+
+        var program_labels = [];
+        var boys = [];
+        var girls = [];
+
+        {% for item in als_est_participants %}
+            program_labels.push('{{ item.livelihoodprogram_id__program_name|escapejs }}');  // Program name
+            boys.push({{ item.total_male|default:0 }});                  // Male participants
+            girls.push({{ item.total_female|default:0 }});               // Female participants
+        {% endfor %}
+
+        var options = {
+            series: [
+                { name: 'Boys', data: boys },
+                { name: 'Girls', data: girls }
+            ],
+            chart: {
+                type: 'bar',
+                height: 430
+            },
+            colors: ['#19affb', '#fdbb38'],
+            plotOptions: {
+                bar: {
+                    horizontal: true,
+                    dataLabels: { position: 'top' },
+                }
+            },
+            dataLabels: {
+                enabled: true,
+                offsetX: -6,
+                style: {
+                    fontSize: '12px',
+                    colors: ['#fff']
+                }
+            },
+            stroke: { show: true, width: 1, colors: ['#fff'] },
+            tooltip: { shared: true, intersect: false },
+            xaxis: { categories: program_labels },
+        };
+
+        var chart = new ApexCharts(document.querySelector('#livelihood_gender_bar'), options);
+        chart.render();
+    }
+
+    // ===================== BAR CHART (ALS LCL Participants) =====================
+    if ($('#livelihood_gender_bar_lcl').length > 0) {
+
+        var program_labels = [];
+        var boys = [];
+        var girls = [];
+
+        {% for item in als_lcl_participants %}
+            program_labels.push('{{ item.livelihoodprogram_id__program_name|escapejs }}');  // Program name
+            boys.push({{ item.total_male|default:0 }});                  // Male participants
+            girls.push({{ item.total_female|default:0 }});               // Female participants
+        {% endfor %}
+
+        var options = {
+            series: [
+                { name: 'Boys', data: boys },
+                { name: 'Girls', data: girls }
+            ],
+            chart: {
+                type: 'bar',
+                height: 430
+            },
+            colors: ['#19affb', '#fdbb38'],
+            plotOptions: {
+                bar: {
+                    horizontal: true,
+                    dataLabels: { position: 'top' },
+                }
+            },
+            dataLabels: {
+                enabled: true,
+                offsetX: -6,
+                style: {
+                    fontSize: '12px',
+                    colors: ['#fff']
+                }
+            },
+            stroke: { show: true, width: 1, colors: ['#fff'] },
+            tooltip: { shared: true, intersect: false },
+            xaxis: { categories: program_labels },
+        };
+
+        var chart = new ApexCharts(document.querySelector('#livelihood_gender_bar_lcl'), options);
+        chart.render();
+    }
+
+});
+</script>

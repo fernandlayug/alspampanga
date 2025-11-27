@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row">
+  <div class="col-sm-12">
+    <div class="card">
+      <div class="card-body">
+        <form method="post" action="{% url 'edit_livelihood_program' program.id %}">
+          {% csrf_token %}
+          <div class="row">
+            <div class="col-12">
+              <h5 class="form-title">
+                <span>Edit Livelihood Program</span>
+              </h5>
+            </div>
+
+            {% include 'includes/messages.html' %}
+
+            <!-- Category -->
+            <div class="col-12 col-sm-6">
+              <div class="form-group">
+                <label>Livelihood Category</label>
+                <select class="form-control" name="category_id" required>
+                  <option value="">Select Category</option>
+                  {% for c in categories %}
+                    <option value="{{ c.id }}" {% if c.id == program.category.id %}selected{% endif %}>
+                      {{ c.livelihoodcategory_name }}
+                    </option>
+                  {% endfor %}
+                </select>
+              </div>
+            </div>
+
+            <!-- Program Name -->
+            <div class="col-12 col-sm-6">
+              <div class="form-group">
+                <label>Program Name</label>
+                <input type="text"
+                       class="form-control"
+                       name="program_name"
+                       value="{{ program.program_name }}"
+                       required>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <button type="submit" class="btn btn-primary">Update Program</button>
+              <a href="{% url 'add_livelihood_program' %}" class="btn btn-secondary">Cancel</a>
+            </div>
+
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

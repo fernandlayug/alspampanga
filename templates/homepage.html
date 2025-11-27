@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alternative Learning System</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <style>
+    .video-container {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 aspect ratio */
+      height: 0;
+      overflow: hidden;
+      max-width: 720px; /* Optional: Set a max-width if needed */
+      margin: auto; /* Optional: Center the container */
+  }
+
+  .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+  }
+    body {
+      background-color: #fcfcfc;
+    }
+
+
+    .navbar-scrolled {
+     background-color: #000 !important; /* Black */
+    }
+    .navbar-brand,
+    .navbar-nav .nav-link {
+      color: #333; /* Dark Grey */
+      line-height: 80px; /* Vertically align text within the navbar */
+      transition: color 0.5s ease; /* Smooth color transition */
+    }
+    .navbar-brand:hover,
+    .navbar-nav .nav-link:hover {
+      color: #000; /* Black */
+    }
+    .navbar-brand img {
+      height: 50px; /* Adjust image height to fit the navbar */
+      margin-right: 10px;
+    }
+    .navbar-nav .nav-link {
+      font-size: 1.25rem; /* Increase font size */
+    }
+    .navbar .btn {
+      margin-top: calc((80px - 36px) / 2); /* Vertically center buttons based on their height (36px default) */
+      transition: color 0.5s ease, border-color 0.5s ease; /* Smooth transition for buttons */
+      color: #333; /* Dark Grey */
+      border-color: #333; /* Dark Grey */
+    }
+    .navbar-scrolled .btn {
+      color: #fff; /* Light text on buttons when scrolled */
+      border-color: #fff; /* Light border on buttons when scrolled */
+    }
+    .jumbotron {
+      background-color: #007bff;
+      color: #fff;
+    }
+
+        /* Smooth edges and box shadow for carousel items */
+        .carousel-item img {
+          border-radius: 15px;
+          box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+      }
+
+
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container">
+    <a class="navbar-brand" href="#"><img src="static/assets/img/deped.png" alt="Brand Logo" style="height: 40px; width: auto; margin-right: 10px;"><img src="static/assets/img/logo.png" alt="Brand Logo" style="height: 40px; width: auto; margin-right: 10px;"></a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav mr-auto">
+        <li class="nav-item active">
+          <a class="nav-link" href="#">Home <span class="sr-only">(current)</span></a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#about">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#program">Program</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#howtoregister">How to Register</a>
+        </li>
+      </ul>
+      <a href="{% url 'registration_bypass' %}" class="btn btn-outline-primary my-2 my-sm-0">Register</a>
+      <a href="{% url 'registration_teacher' %}" class="btn btn-outline-primary my-2 my-sm-0">Register Teacher</a>
+      &nbsp;
+      <a href="{% url 'login' %}" class="btn btn-outline-primary my-2 my-sm-0">Login</a>
+  
+    </div>
+  </div>
+</nav>
+
+
+
+
+  <header>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <div id="carouselExampleSlidesOnly" class="carousel slide" data-ride="carousel">
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <img src="static/assets/img/ALS_def1.png" alt="Brand Logo" class="img-fluid" style="max-height: 500px; width: auto; margin-right: 10px;">
+              </div>
+              <div class="carousel-item">
+                <img src="static/assets/img/ALS_def2.png" alt="Brand Logo" class="img-fluid" style="max-height: 500px; width: auto; margin-right: 10px;">
+              </div>
+              <div class="carousel-item">
+                <img src="static/assets/img/ALS_def3.png" alt="Brand Logo" class="img-fluid" style="max-height: 500px; width: auto; margin-right: 10px;">
+              </div>
+              <div class="carousel-item">
+                <img src="static/assets/img/ALS_def4.png" alt="Brand Logo" class="img-fluid" style="max-height: 500px; width: auto; margin-right: 10px;">
+              </div>
+            </div>
+            <a class="carousel-control-prev" href="#carouselExampleSlidesOnly" role="button" data-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="sr-only">Previous</span>
+            </a>
+            <a class="carousel-control-next" href="#carouselExampleSlidesOnly" role="button" data-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="sr-only">Next</span>
+            </a>
+            
+            
+            </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  
+  
+  <hr> <!-- Divider -->
+  
+  <section id="about">
+    <div class="container">
+      <div class="row">
+  
+        <div class="row">
+          <div class="col text-center">
+            <h2>About ALS</h2>
+          </div>
+        </div>
+        
+        <div class="field-items">
+          <div class="field-item even">
+          <h4><strong>What is Alternative Learning System or ALS?</strong></h4>
+          <p>It is a parallel learning system in the Philippines that provides a practical option to the existing formal instruction. When one does not have or cannot access formal education in schools, ALS is an alternate or substitute. ALS includes both the non-formal and informal sources of knowledge and skills.</p>
+          <hr />
+          <h4><strong>Why is there a need for Alternative Learning System in the Philippines?</strong></h4>
+          <p>Many Filipinos do not have a chance to attend and finish formal basic education (Grades 1-6 and Year 1-4) due to many reasons. Some drop out from schools while some do not have schools in their communities. Since every Filipino has a right to free basic education, the Government establishes ALS to provide all Filipinos the chance to have access to and complete basic education in a mode that fits their distinct situations and needs.</p>
+          <hr />
+          <h4><strong>What is the basis of ALS implementation in the Philippines?</strong></h4>
+          <p>The 1987 Philippine Constitution provides for the recognition and promotion of other forms of education other than formal education. Article XIV, Section 2, Paragraph (1) declares that the State shall establish, maintain and support a complete, adequate and integrated system of education relevant to the needs of the people and society; and paragraph (4) concisely encourages non-formal, informal and indigenous learning systems as well as self-learning, independent and out-of-school study programs particularly those that respond to community needs.</p>
+          <p>The Governance Act for Basic Education otherwise known as the Republic Act 9155 stipulates the establishment of the Alternative Learning System (ALS) to provide out-of-school children, youth and adults population with basic education.</p>
+          <hr />
+          <h4><strong>How does ALS work?</strong></h4>
+          <p>There are two major programs on ALS that are being implemented by the Department of Education, through the Bureau of Alternative Learning System (BALS). One is the Basic Literacy Program and the other is the Continuing Education Program &#8211; Accreditation and Equivalency (A&amp;E).  Both programs are modular and flexible. This means that learning can take place anytime and any place, depending on the convenience and availability of the learners.</p>
+          <hr />
+          <h4><strong>What is the difference between the Formal Education System and the Alternative Learning System (ALS) Non-formal Education?</strong></h4>
+          <p>Formal Education system is classroom-based, managed by trained formal school teachers.</p>
+          <p>ALS Non-formal Education happens outside the classroom, community-based, usually conducted at community learning centers, barangay multi-purpose hall, libraries or at home, managed by ALS learning facilitators, such as mobile teachers, district ALS Coordinators, instructional managers at an agreed schedule and venue between the learners and facilitators.</p>
+          </div>
+          </div>
+    
+  </section>
+  <hr> <!-- Divider -->
+  
+  <section id="program">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+
+          <div class="text-center">
+            <div class="video-container">
+              <iframe src="https://www.youtube.com/embed/videoseries?si=3CdtCGXShmoENz-T&amp;list=PLJ2rS7n2zo40xSUtd53mt9A--u2QyBGFc" 
+                      title="YouTube video player" 
+                      frameborder="0" 
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                      referrerpolicy="strict-origin-when-cross-origin" 
+                      allowfullscreen>
+              </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <hr> <!-- Divider -->
+  
+  <section id="howtoregister">
+    
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+
+      
+          <h2>How to Register</h2>
+          <div class="text-center"> <!-- Centering the image -->
+            <img src="static/assets/img/guide_1.png" class="img-fluid" alt="Description of the image" class="img-fluid">
+            <img src="static/assets/img/guide_2.png" class="img-fluid" alt="Description of the image" class="img-fluid">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+<footer class="footer mt-auto py-3 bg-dark text-white">
+  <div class="container text-center">
+    <span>&copy; 2024 Alternative Learning System</span>
+  </div>
+</footer>
+
+<!-- Bootstrap JS and dependencies -->
+<!-- Bootstrap JS and dependencies -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+<!-- Script to handle navbar color change on scroll -->
+<script>
+  document.addEventListener('scroll', function() {
+    var navbar = document.querySelector('.navbar');
+    var navLinks = navbar.querySelectorAll('.nav-link'); // Select all navbar links
+  
+    if (window.scrollY > 50) {
+      navbar.classList.add('navbar-scrolled');
+      
+      // Change font color of navbar links to white
+      navLinks.forEach(function(link) {
+        link.style.color = '#fff';
+      });
+    } else {
+      navbar.classList.remove('navbar-scrolled');
+      
+      // Reset font color of navbar links to the original color
+      navLinks.forEach(function(link) {
+        link.style.color = '#333'; // Or whatever your original color is
+      });
+    }
+  });
+  
+</script>
+
+
+</body>
+</html>
+
